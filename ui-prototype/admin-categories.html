@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Kategori Menu | Nubek Coffee</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23285A19'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23EEEBDD'%3EN%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&amp;family=Schoolbell&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/nubek.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Persistent Desktop Sidebar -->
+    <aside id="admin-sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-screen bg-light-surface-container-low border-r border-light-outline-variant justify-between">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="px-2.5 py-1.5 rounded-lg bg-light-primary-container text-light-on-primary font-display font-extrabold tracking-tight text-title-md leading-none shrink-0">
+              NUBEK<sup class="text-[9px] ml-0.5">©</sup>
+            </span>
+            <span class="font-accent text-accent-sm text-light-primary-container">admin</span>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Tutup navigasi admin" class="lg:hidden w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Navigasi Admin" class="flex flex-col gap-gutter-xs">
+          <a href="admin-dashboard.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="admin-menu.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant_menu</span>
+            <span>Kelola Menu</span>
+          </a>
+          <a href="admin-categories.html" aria-current="page" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+            <span>Kategori Menu</span>
+          </a>
+          <a href="admin-reservations.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_seat</span>
+            <span>Reservasi</span>
+          </a>
+          <a href="admin-gallery.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+            <span>Kelola Galeri</span>
+          </a>
+          <a href="admin-reviews.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rate_review</span>
+            <span>Kelola Ulasan</span>
+          </a>
+          <a href="admin-settings.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+            <span>Pengaturan Toko</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-light-outline-variant">
+        <a href="login.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-error hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-gutter-lg h-20 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="open-sidebar-btn" type="button" aria-label="Buka navigasi admin" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-md text-light-on-surface">Kategori Menu</h1>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-xl max-w-4xl w-full mx-auto">
+        <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface">Kelola Kategori Produk</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Tambah, ubah nama, atau hapus kategori jika Nubek Coffee menambah lini baru seperti Seasonal Menu atau Beans.</p>
+          </div>
+
+          <form id="add-category-form" class="flex flex-col sm:flex-row gap-gutter-sm">
+            <label for="new-category-name" class="sr-only">Nama kategori baru</label>
+            <input id="new-category-name" type="text" required placeholder="Contoh: Seasonal Menu atau Beans" class="flex-1 rounded-full border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <button type="submit" class="shrink-0 whitespace-nowrap px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+              Tambah Kategori
+            </button>
+          </form>
+
+          <div id="category-list" class="divide-y divide-light-outline-variant"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Rename Category Modal -->
+  <div id="rename-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="rename-modal-title">
+    <div class="w-full max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+      <h2 id="rename-modal-title" class="font-headline text-headline-md text-light-on-surface">Ubah Nama Kategori</h2>
+      <form id="rename-form" class="flex flex-col gap-gutter-md">
+        <input type="hidden" id="rename-cat-id" value="">
+        <input id="rename-cat-input" type="text" required class="w-full rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button id="cancel-rename-btn" type="button" class="px-gutter-lg py-2 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">Batal</button>
+          <button type="submit" class="px-gutter-lg py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/store.js"></script>
+  <script>
+    (function () {
+      const store = window.NubekStore;
+      const esc = store.escapeHtml;
+      store.initAdminSidebar();
+
+      const form = document.getElementById('add-category-form');
+      const input = document.getElementById('new-category-name');
+      const list = document.getElementById('category-list');
+      const renameModal = document.getElementById('rename-modal');
+      const renameForm = document.getElementById('rename-form');
+      const renameIdInput = document.getElementById('rename-cat-id');
+      const renameNameInput = document.getElementById('rename-cat-input');
+
+      function renderCategories() {
+        const st = store.getState();
+        list.innerHTML = st.categories.map((cat) => {
+          const count = st.menu.filter((m) => m.category === cat.name).length;
+          return `
+            <div class="py-3.5 flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface">${esc(cat.name)}</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">${count} menu terdaftar</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" data-action="rename" data-id="${esc(cat.id)}" class="px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high font-label text-label-sm">Ubah Nama</button>
+                ${count === 0 ? `<button type="button" data-action="delete" data-id="${esc(cat.id)}" class="px-3 py-1.5 rounded-full bg-light-error-container text-light-on-error-container hover:opacity-90 font-label text-label-sm">Hapus</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = input.value.trim();
+        if (!name) return;
+        const st = store.getState();
+        if (!st.categories.some((c) => c.name.toLowerCase() === name.toLowerCase())) {
+          st.categories.push({ id: store.slugify(name) + '-' + Date.now(), name: name });
+          store.saveState(st);
+          renderCategories();
+        }
+        input.value = '';
+      });
+
+      list.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+        const st = store.getState();
+        const idx = st.categories.findIndex((c) => c.id === id);
+        if (idx === -1) return;
+
+        if (action === 'rename') {
+          renameIdInput.value = id;
+          renameNameInput.value = st.categories[idx].name;
+          renameModal.classList.remove('hidden');
+          renameNameInput.focus();
+        } else if (action === 'delete') {
+          st.categories.splice(idx, 1);
+          store.saveState(st);
+          renderCategories();
+        }
+      });
+
+      document.getElementById('cancel-rename-btn').addEventListener('click', () => renameModal.classList.add('hidden'));
+      renameModal.addEventListener('click', (e) => { if (e.target === renameModal) renameModal.classList.add('hidden'); });
+
+      renameForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = renameIdInput.value;
+        const newName = renameNameInput.value.trim();
+        if (!newName) return;
+        const st = store.getState();
+        const cat = st.categories.find((c) => c.id === id);
+        if (cat) {
+          const oldName = cat.name;
+          cat.name = newName;
+          st.menu.forEach((m) => {
+            if (m.category === oldName) m.category = newName;
+          });
+          store.saveState(st);
+          renderCategories();
+        }
+        renameModal.classList.add('hidden');
+      });
+
+      renderCategories();
+    })();
+  </script>
+</body>
+</html>
