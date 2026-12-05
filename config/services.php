@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'google_maps' => [
+        'embed_key' => env('GOOGLE_MAPS_EMBED_KEY'),
+        'place_query' => 'Nubek Coffee, Gg. Sari Bunga No.7, Sanur Kaja, Denpasar Selatan, Kota Denpasar, Bali 80239',
+        'share_url' => 'https://maps.app.goo.gl/69tnLEzPW99nGZCSA?g_st=iw',
+        'directions_url' => 'https://www.google.com/maps/dir/?api=1&destination=Nubek+Coffee,+Gg.+Sari+Bunga+No.7,+Sanur+Kaja,+Denpasar+Selatan,+Kota+Denpasar,+Bali+80239',
+    ],
+
 ];
