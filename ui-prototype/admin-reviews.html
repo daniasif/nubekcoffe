@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Kelola Ulasan | Nubek Coffee</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23285A19'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23EEEBDD'%3EN%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&amp;family=Schoolbell&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/nubek.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Persistent Desktop Sidebar -->
+    <aside id="admin-sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-screen bg-light-surface-container-low border-r border-light-outline-variant justify-between">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="px-2.5 py-1.5 rounded-lg bg-light-primary-container text-light-on-primary font-display font-extrabold tracking-tight text-title-md leading-none shrink-0">
+              NUBEK<sup class="text-[9px] ml-0.5">©</sup>
+            </span>
+            <span class="font-accent text-accent-sm text-light-primary-container">admin</span>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Tutup navigasi admin" class="lg:hidden w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Navigasi Admin" class="flex flex-col gap-gutter-xs">
+          <a href="admin-dashboard.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="admin-menu.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant_menu</span>
+            <span>Kelola Menu</span>
+          </a>
+          <a href="admin-categories.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+            <span>Kategori Menu</span>
+          </a>
+          <a href="admin-reservations.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_seat</span>
+            <span>Reservasi</span>
+          </a>
+          <a href="admin-gallery.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+            <span>Kelola Galeri</span>
+          </a>
+          <a href="admin-reviews.html" aria-current="page" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rate_review</span>
+            <span>Kelola Ulasan</span>
+          </a>
+          <a href="admin-settings.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+            <span>Pengaturan Toko</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-light-outline-variant">
+        <a href="login.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-error hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-gutter-lg h-20 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="open-sidebar-btn" type="button" aria-label="Buka navigasi admin" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-md text-light-on-surface">Kelola Ulasan</h1>
+        </div>
+
+        <a href="index.html#reviews" class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+          <span class="hidden sm:inline">Lihat di Beranda</span>
+          <span class="sm:hidden">Beranda</span>
+        </a>
+      </header>
+
+      <main class="flex-1 p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-xl max-w-6xl w-full mx-auto">
+        <!-- Ringkasan Ulasan -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="p-gutter-lg rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Tampil di Beranda</span>
+              <span id="stat-published" class="font-title text-headline-lg font-extrabold text-light-primary tabular-nums">0</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Aktif di bagian Reviews</span>
+            </div>
+            <span class="w-11 h-11 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">public</span>
+            </span>
+          </article>
+
+          <article class="p-gutter-lg rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Menunggu Moderasi</span>
+              <span id="stat-pending" class="font-title text-headline-lg font-extrabold text-light-on-surface tabular-nums">0</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Kiriman member baru</span>
+            </div>
+            <span class="w-11 h-11 rounded-full bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">pending_actions</span>
+            </span>
+          </article>
+
+          <article class="p-gutter-lg rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Rata-Rata Rating</span>
+              <span id="stat-avg-rating" class="font-title text-headline-lg font-extrabold text-light-on-surface tabular-nums">5.0</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Dari semua ulasan member</span>
+            </div>
+            <span class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+            </span>
+          </article>
+        </div>
+
+        <!-- Daftar Moderasi Ulasan -->
+        <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+          <div class="p-gutter-lg border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-title text-title-lg text-light-on-surface">Moderasi Ulasan Member</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Pilih ulasan terbaik dari pengunjung untuk ditampilkan pada bagian Reviews di Landing Page.</p>
+            </div>
+            <div>
+              <label for="filter-review-status" class="sr-only">Filter Status Ulasan</label>
+              <select id="filter-review-status" class="rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm px-4 py-2 focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="all">Semua Ulasan</option>
+                <option value="Tampil">Tampil di Beranda</option>
+                <option value="Menunggu">Menunggu Moderasi</option>
+                <option value="Disembunyikan">Disembunyikan</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th class="py-3.5 px-gutter-lg font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap">Pengunjung</th>
+                  <th class="py-3.5 px-gutter-md font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap">Rating</th>
+                  <th class="py-3.5 px-gutter-md font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider min-w-[240px]">Isi Ulasan</th>
+                  <th class="py-3.5 px-gutter-md font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap">Status</th>
+                  <th class="py-3.5 px-gutter-lg font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider text-right whitespace-nowrap">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="reviews-table-body" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/store.js"></script>
+  <script>
+    (function () {
+      const store = window.NubekStore;
+      const esc = store.escapeHtml;
+      store.initAdminSidebar();
+
+      const tbody = document.getElementById('reviews-table-body');
+      const filterSelect = document.getElementById('filter-review-status');
+      const statPublished = document.getElementById('stat-published');
+      const statPending = document.getElementById('stat-pending');
+      const statAvg = document.getElementById('stat-avg-rating');
+
+      function statusBadge(status) {
+        if (status === 'Tampil') {
+          return `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" role="status"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span><span>Tampil di Beranda</span></span>`;
+        }
+        if (status === 'Menunggu') {
+          return `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm" role="status"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span><span>Menunggu</span></span>`;
+        }
+        return `<span class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm" role="status"><span>Disembunyikan</span></span>`;
+      }
+
+      function renderReviews() {
+        const st = store.getState();
+        const reviews = st.reviews;
+        statPublished.textContent = String(reviews.filter((r) => r.status === 'Tampil').length);
+        statPending.textContent = String(reviews.filter((r) => r.status === 'Menunggu').length);
+        const avg = reviews.length
+          ? (reviews.reduce((sum, r) => sum + (Number(r.rating) || 5), 0) / reviews.length).toFixed(1)
+          : '0.0';
+        statAvg.textContent = avg;
+
+        const filter = filterSelect.value || 'all';
+        const filtered = reviews.filter((r) => filter === 'all' || r.status === filter);
+
+        tbody.innerHTML = filtered.length === 0
+          ? `<tr><td colspan="5" class="py-8 text-center font-body text-body-md text-light-on-surface-variant">Tidak ada ulasan pada filter ini.</td></tr>`
+          : filtered.map((item) => {
+            const isPublished = item.status === 'Tampil';
+            const toggleLabel = isPublished ? 'Sembunyikan' : 'Tampilkan';
+            const toggleClass = isPublished
+              ? 'bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high'
+              : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container';
+
+            return `
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="py-4 px-gutter-lg align-top whitespace-nowrap">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface whitespace-nowrap">${esc(item.name)}</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">${esc(item.date)}</span>
+                  </div>
+                </td>
+                <td class="py-4 px-gutter-md align-top whitespace-nowrap">
+                  <div class="flex flex-col gap-1">
+                    <span class="inline-flex items-center gap-1 font-mono text-mono-md text-light-primary tabular-nums">
+                      <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+                      ${esc(item.rating)}
+                    </span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">${esc(item.menu)}</span>
+                  </div>
+                </td>
+                <td class="py-4 px-gutter-md align-top max-w-md">
+                  <p class="font-body text-body-sm text-light-on-surface text-pretty">"${esc(item.quote)}"</p>
+                </td>
+                <td class="py-4 px-gutter-md align-top whitespace-nowrap">${statusBadge(item.status)}</td>
+                <td class="py-4 px-gutter-lg align-top text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-gutter-xs">
+                    <button type="button" data-action="toggle" data-id="${item.id}" class="px-3.5 py-1.5 rounded-full font-label text-label-sm transition-colors ${toggleClass}">${toggleLabel}</button>
+                    <button type="button" data-action="delete" data-id="${item.id}" aria-label="Hapus ulasan" class="w-8 h-8 rounded-full text-light-error hover:bg-light-error-container hover:text-light-on-error-container inline-flex items-center justify-center transition-colors">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('');
+      }
+
+      tbody.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const id = Number(btn.dataset.id);
+        const action = btn.dataset.action;
+        const st = store.getState();
+        const idx = st.reviews.findIndex((r) => r.id === id);
+        if (idx === -1) return;
+
+        if (action === 'toggle') {
+          st.reviews[idx].status = st.reviews[idx].status === 'Tampil' ? 'Disembunyikan' : 'Tampil';
+        } else if (action === 'delete') {
+          st.reviews.splice(idx, 1);
+        }
+        store.saveState(st);
+        renderReviews();
+      });
+
+      filterSelect.addEventListener('change', renderReviews);
+      renderReviews();
+    })();
+  </script>
+</body>
+</html>
