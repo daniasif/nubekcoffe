@@ -4,8 +4,8 @@
         <div class="links" id="links">
             <a href="{{ route('home') }}#beranda">Home</a>
             <a href="{{ route('places') }}" class="{{ request()->routeIs('places') ? 'act' : '' }}">Places</a>
-            <a href="{{ route('home') }}#menu">Menu</a>
             <a href="{{ route('home') }}#cerita">Story</a>
+            <a href="{{ route('home') }}#menu">Menu</a>
             <a href="{{ route('home') }}#review">Reviews</a>
             <a href="{{ route('home') }}#lokasi">Location</a>
         </div>
