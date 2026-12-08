@@ -8,13 +8,8 @@
   <meta property="og:title" content="Nubek Coffee — Your Cozy Corner in Sanur Kaja">
   <meta property="og:description" content="Kedai kopi rumahan di dalam gang tenang Denpasar Selatan. WFC-ready, Wi-Fi stabil, colokan di tiap meja, mulai 15K aja.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/images/hero_cozy_cafe.jpg">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23285A19'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23EEEBDD'%3EN%3C/text%3E%3C/svg%3E">
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="assets/js/tailwind-config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&amp;family=Schoolbell&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/nubek.css">
+  <meta property="og:image" content="{{ asset('assets/images/hero_cozy_cafe.jpg') }}">
+  @include('partials.head-assets')
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
   <div class="min-h-screen flex flex-col">
@@ -46,7 +41,7 @@
             <span data-design-text-token="label-lg">Book a spot</span>
           </button>
 
-          <a id="nav-account-link" href="login.html" aria-label="Login Member" title="Login Member (Ulasan &amp; Reservasi)" class="inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-light-on-surface bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change">
+          <a id="nav-account-link" href="{{ route('login') }}" aria-label="Login Member" title="Login Member (Ulasan &amp; Reservasi)" class="inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-light-on-surface bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
           </a>
 
@@ -69,7 +64,7 @@
             <button type="button" data-open-booking="true" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg border-2 border-light-on-surface">
               <span>Book a spot</span>
             </button>
-            <a href="login.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg border-2 border-light-on-surface">
+            <a href="{{ route('login') }}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg border-2 border-light-on-surface">
               <span>Masuk Member</span>
             </a>
           </div>
@@ -118,7 +113,7 @@
           <!-- Hero Photo + Editorial Zine Stickers -->
           <div class="lg:col-span-5 relative flex flex-col gap-gutter-md">
             <div class="rounded-xl overflow-hidden border-2 border-light-on-surface shadow-[6px_6px_0_#1A1A16] bg-light-surface-container-lowest">
-              <img src="assets/images/hero_cozy_cafe.jpg" alt="Suasana cozy di dalam Nubek Coffee Sanur Kaja dengan pencahayaan hangat dan meja kayu untuk WFC" class="w-full h-72 md:h-80 object-cover">
+              <img src="/assets/images/hero_cozy_cafe.jpg" alt="Suasana cozy di dalam Nubek Coffee Sanur Kaja dengan pencahayaan hangat dan meja kayu untuk WFC" class="w-full h-72 md:h-80 object-cover">
             </div>
             <div class="grid grid-cols-2 gap-gutter-md">
               <div class="p-gutter-md rounded-lg bg-light-surface text-light-on-surface border-2 border-light-on-surface shadow-[4px_4px_0_#1A1A16] -rotate-1">
@@ -153,7 +148,7 @@
               Berawal dari rumah keluarga di sudut Gg. Sari Bunga No.7, Nubek Coffee hadir sebagai ruang singgah yang adem dan nggak bikin kantong jebol. Cocok buat kamu yang butuh fokus kerja remote atau sekadar rehat sore.
             </p>
             <div class="rounded-xl overflow-hidden border-2 border-light-on-surface shadow-[5px_5px_0_#1A1A16] mt-2 bg-light-surface-container-lowest">
-              <img src="assets/images/about_pour_over.jpg" alt="Penyajian kopi manual brew segar di Nubek Coffee" class="w-full h-56 object-cover">
+              <img src="/assets/images/about_pour_over.jpg" alt="Penyajian kopi manual brew segar di Nubek Coffee" class="w-full h-56 object-cover">
             </div>
           </div>
 
@@ -262,7 +257,7 @@
                 Cerita jujur dari teman-teman yang sudah mampir ngopi &amp; WFC di Sanur Kaja.
               </p>
             </div>
-            <a href="login.html" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full border-2 border-light-on-surface bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <a href="{{ route('login') }}" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full border-2 border-light-on-surface bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rate_review</span>
               <span data-design-text-token="label-lg">Tulis Ulasan</span>
             </a>
@@ -465,7 +460,7 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
-          <a href="login.html" class="font-label text-label-sm text-light-primary hover:underline">
+          <a href="{{ route('login') }}" class="font-label text-label-sm text-light-primary hover:underline">
             Sudah punya akun? Masuk Member →
           </a>
           <button type="submit" class="px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg border-2 border-light-on-surface hover:bg-light-primary-container transition-colors">
@@ -476,7 +471,7 @@
     </div>
   </div>
 
-  <script src="assets/js/store.js"></script>
+  <script src="{{ asset('assets/js/store.js') }}"></script>
   <script>
     (function () {
       const store = window.NubekStore;
@@ -504,7 +499,7 @@
       const session = store.getSession();
       const navAcc = document.getElementById('nav-account-link');
       if (session && navAcc) {
-        navAcc.href = session.role === 'admin' ? 'admin-dashboard.html' : 'member.html';
+        navAcc.href = session.role === 'admin' ? "{{ route('admin.dashboard') }}" : "{{ route('member') }}";
         navAcc.title = session.role === 'admin' ? 'Dashboard Admin' : `Portal Member (${session.name})`;
       }
 
@@ -579,7 +574,7 @@
 
           return `
             <li class="menu-item flex items-center gap-3 py-4 border-b border-light-outline-variant">
-              <img src="${esc(item.image || 'assets/images/menu_kopi_susu.jpg')}" alt="${esc(item.name)}" class="${imgCls}" loading="lazy">
+              <img src="${esc(item.image || '/assets/images/menu_kopi_susu.jpg')}" alt="${esc(item.name)}" class="${imgCls}" loading="lazy">
               <div class="flex-1 min-w-0 flex flex-col gap-0.5">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="${titleCls} truncate">${esc(item.name)}</span>

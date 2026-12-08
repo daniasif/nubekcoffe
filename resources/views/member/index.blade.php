@@ -4,12 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nubek Coffee — Ulasan &amp; Reservasi Member</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23285A19'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23EEEBDD'%3EN%3C/text%3E%3C/svg%3E">
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="assets/js/tailwind-config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&amp;family=Schoolbell&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/nubek.css">
+  @include('partials.head-assets')
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
   <div class="min-h-screen flex flex-col">
@@ -17,7 +12,7 @@
     <!-- Sticky Member Header -->
     <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
       <div class="max-w-6xl mx-auto px-gutter-lg h-20 flex items-center justify-between gap-gutter-md">
-        <a href="index.html" class="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+        <a href="{{ route('home') }}" class="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
           <span class="px-3 py-1.5 rounded-lg bg-light-primary-container text-light-on-primary font-display font-extrabold tracking-tight text-title-lg leading-none transition-transform duration-state-change group-hover:-rotate-2" data-design-text-token="title-lg">
             NUBEK<sup class="text-label-sm ml-0.5">©</sup>
           </span>
@@ -30,12 +25,12 @@
             <span id="member-header-name" class="font-label text-label-lg text-light-on-surface">Nadya Pratiwi</span>
           </div>
 
-          <a href="index.html" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+          <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
             <span class="hidden sm:inline" data-design-text-token="label-lg">Beranda</span>
           </a>
 
-          <a id="member-logout-btn" href="login.html" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-lg hover:bg-light-error-container hover:text-light-on-error-container transition-colors duration-state-change">
+          <a id="member-logout-btn" href="{{ route('login') }}" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-lg hover:bg-light-error-container hover:text-light-on-error-container transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
             <span data-design-text-token="label-lg">Keluar</span>
           </a>
@@ -252,7 +247,7 @@
     </main>
   </div>
 
-  <script src="assets/js/store.js"></script>
+  <script src="{{ asset('assets/js/store.js') }}"></script>
   <script>
     (function () {
       const store = window.NubekStore;

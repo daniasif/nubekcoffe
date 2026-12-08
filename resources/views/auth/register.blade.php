@@ -4,12 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nubek Coffee — Daftar Akun</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23285A19'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23EEEBDD'%3EN%3C/text%3E%3C/svg%3E">
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="assets/js/tailwind-config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&amp;family=Schoolbell&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/nubek.css">
+  @include('partials.head-assets')
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
   <main class="min-h-screen flex flex-col items-center justify-center px-gutter-md py-gutter-xl">
@@ -27,7 +22,7 @@
 
       <!-- Mode Switcher: Masuk / Daftar Baru -->
       <div role="tablist" aria-label="Pilih Masuk atau Daftar" class="grid grid-cols-2 gap-gutter-xs p-1 rounded-full bg-light-surface-container-low border border-light-outline-variant">
-        <a href="login.html" role="tab" aria-selected="false" class="py-2 px-gutter-md rounded-full bg-transparent text-light-on-surface-variant font-label text-label-lg text-center transition-colors duration-state-change hover:text-light-on-surface">
+        <a href="{{ route('login') }}" role="tab" aria-selected="false" class="py-2 px-gutter-md rounded-full bg-transparent text-light-on-surface-variant font-label text-label-lg text-center transition-colors duration-state-change hover:text-light-on-surface">
           <span data-design-text-token="label-lg">Masuk</span>
         </a>
         <button id="tab-daftar" type="button" role="tab" aria-selected="true" class="py-2 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
@@ -85,7 +80,7 @@
 
       <!-- Footer Links -->
       <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
-        <a href="index.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline">
+        <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline">
           <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
           <span data-design-text-token="label-lg">Kembali ke Beranda</span>
         </a>
@@ -94,7 +89,7 @@
     </div>
   </main>
 
-  <script src="assets/js/store.js"></script>
+  <script src="{{ asset('assets/js/store.js') }}"></script>
   <script>
     (function () {
       const store = window.NubekStore;
@@ -160,7 +155,7 @@
         regFeedback.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
 
         setTimeout(() => {
-          window.location.href = 'member.html';
+          window.location.href = "{{ route('member') }}";
         }, 600);
       });
     })();

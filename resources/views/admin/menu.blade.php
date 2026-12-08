@@ -4,74 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin — Kelola Menu | Nubek Coffee</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23285A19'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23EEEBDD'%3EN%3C/text%3E%3C/svg%3E">
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="assets/js/tailwind-config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&amp;family=Schoolbell&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/nubek.css">
+  @include('partials.head-assets')
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-screen flex flex-col lg:flex-row">
 
-    <!-- Persistent Desktop Sidebar -->
-    <aside id="admin-sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-screen bg-light-surface-container-low border-r border-light-outline-variant justify-between">
-      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <div class="flex items-center gap-gutter-sm">
-            <span class="px-2.5 py-1.5 rounded-lg bg-light-primary-container text-light-on-primary font-display font-extrabold tracking-tight text-title-md leading-none shrink-0">
-              NUBEK<sup class="text-[9px] ml-0.5">©</sup>
-            </span>
-            <span class="font-accent text-accent-sm text-light-primary-container">admin</span>
-          </div>
-          <button id="close-sidebar-btn" type="button" aria-label="Tutup navigasi admin" class="lg:hidden w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
-          </button>
-        </div>
-
-        <nav aria-label="Navigasi Admin" class="flex flex-col gap-gutter-xs">
-          <a href="admin-dashboard.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
-            <span>Dashboard</span>
-          </a>
-          <a href="admin-menu.html" aria-current="page" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant_menu</span>
-            <span>Kelola Menu</span>
-          </a>
-          <a href="admin-categories.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
-            <span>Kategori Menu</span>
-          </a>
-          <a href="admin-reservations.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_seat</span>
-            <span>Reservasi</span>
-          </a>
-          <a href="admin-gallery.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
-            <span>Kelola Galeri</span>
-          </a>
-          <a href="admin-reviews.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rate_review</span>
-            <span>Kelola Ulasan</span>
-          </a>
-          <a href="admin-settings.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
-            <span>Pengaturan Toko</span>
-          </a>
-        </nav>
-      </div>
-
-      <div class="p-gutter-lg border-t border-light-outline-variant flex flex-col gap-1">
-        <a href="index.html#menu" class="w-full flex items-center gap-gutter-sm px-3.5 py-2 rounded-lg text-light-primary hover:bg-light-secondary-container font-label text-label-sm transition-colors">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
-          <span>Lihat Menu di Beranda</span>
-        </a>
-        <a href="login.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-error hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-lg transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
-          <span>Logout</span>
-        </a>
-      </div>
-    </aside>
+    @include('partials.admin-sidebar', ['active' => 'menu'])
 
     <!-- Main Content Shell -->
     <div class="flex-1 flex flex-col min-w-0">
@@ -137,12 +75,12 @@
         <div class="flex flex-col gap-gutter-xs">
           <label for="menu-image-select" class="font-label text-label-lg text-light-on-surface">Foto Produk</label>
           <select id="menu-image-select" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            <option value="assets/images/menu_kopi_susu.jpg">Es Kopi Susu / Mocha / Black Orange</option>
-            <option value="assets/images/about_pour_over.jpg">Espresso / Americano / Signature Black</option>
-            <option value="assets/images/hero_cozy_cafe.jpg">Latte / Cappucino / Piccolo</option>
-            <option value="assets/images/menu_matcha_latte.jpg">Matcha / Lemon Tea / Berry Candy</option>
-            <option value="assets/images/menu_butter_croissant.jpg">Butter / Almond Croissant</option>
-            <option value="assets/images/menu_chicken_katsu_don.jpg">Chicken Katsu Don</option>
+            <option value="/assets/images/menu_kopi_susu.jpg">Es Kopi Susu / Mocha / Black Orange</option>
+            <option value="/assets/images/about_pour_over.jpg">Espresso / Americano / Signature Black</option>
+            <option value="/assets/images/hero_cozy_cafe.jpg">Latte / Cappucino / Piccolo</option>
+            <option value="/assets/images/menu_matcha_latte.jpg">Matcha / Lemon Tea / Berry Candy</option>
+            <option value="/assets/images/menu_butter_croissant.jpg">Butter / Almond Croissant</option>
+            <option value="/assets/images/menu_chicken_katsu_don.jpg">Chicken Katsu Don</option>
           </select>
         </div>
 
@@ -186,7 +124,7 @@
     </div>
   </div>
 
-  <script src="assets/js/store.js"></script>
+  <script src="{{ asset('assets/js/store.js') }}"></script>
   <script>
     (function () {
       const store = window.NubekStore;
@@ -264,7 +202,7 @@
         if (item) {
           modalTitle.textContent = 'Edit Menu';
           editIdInput.value = String(item.id);
-          imgSelect.value = item.image || 'assets/images/menu_kopi_susu.jpg';
+          imgSelect.value = item.image || '/assets/images/menu_kopi_susu.jpg';
           nameInput.value = item.name;
           priceInput.value = String(item.price);
           catInput.value = item.category;

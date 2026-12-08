@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'nubek_coffee_state_v3';
+  const STORAGE_KEY = 'nubek_coffee_state_v4';
   const SESSION_KEY = 'nubek_coffee_session_v1';
 
   const DEFAULT_STATE = {
@@ -20,7 +20,7 @@
         category: 'Espresso Based',
         price: 20000,
         description: 'Single / double shot house-blend pilihan',
-        image: 'assets/images/about_pour_over.jpg',
+        image: '/assets/images/about_pour_over.jpg',
         bestSeller: false,
         available: true
       },
@@ -30,7 +30,7 @@
         category: 'Espresso Based',
         price: 23000,
         description: 'Espresso segar dengan air mineral dingin / panas',
-        image: 'assets/images/about_pour_over.jpg',
+        image: '/assets/images/about_pour_over.jpg',
         bestSeller: false,
         available: true
       },
@@ -40,7 +40,7 @@
         category: 'Espresso Based',
         price: 27000,
         description: 'Ristretto kuat berpadu susu micro-foam hangat',
-        image: 'assets/images/hero_cozy_cafe.jpg',
+        image: '/assets/images/hero_cozy_cafe.jpg',
         bestSeller: false,
         available: true
       },
@@ -50,7 +50,7 @@
         category: 'Espresso Based',
         price: 27000,
         description: 'Espresso klasik dengan busa susu tebal nan lembut',
-        image: 'assets/images/hero_cozy_cafe.jpg',
+        image: '/assets/images/hero_cozy_cafe.jpg',
         bestSeller: false,
         available: true
       },
@@ -60,7 +60,7 @@
         category: 'Espresso Based',
         price: 27000,
         description: 'Espresso seimbang dengan steamed fresh milk creamy',
-        image: 'assets/images/hero_cozy_cafe.jpg',
+        image: '/assets/images/hero_cozy_cafe.jpg',
         bestSeller: true,
         available: true
       },
@@ -70,7 +70,7 @@
         category: 'Espresso Based',
         price: 30000,
         description: 'Perpaduan espresso, cokelat pekat, dan susu segar',
-        image: 'assets/images/menu_kopi_susu.jpg',
+        image: '/assets/images/menu_kopi_susu.jpg',
         bestSeller: false,
         available: true
       },
@@ -81,7 +81,7 @@
         category: 'Non Coffee',
         price: 28000,
         description: 'Minuman cokelat kaya rasa, nikmat panas maupun dingin',
-        image: 'assets/images/menu_kopi_susu.jpg',
+        image: '/assets/images/menu_kopi_susu.jpg',
         bestSeller: false,
         available: true
       },
@@ -91,7 +91,7 @@
         category: 'Non Coffee',
         price: 28000,
         description: 'Matcha seremonial lembut dengan susu segar',
-        image: 'assets/images/menu_matcha_latte.jpg',
+        image: '/assets/images/menu_matcha_latte.jpg',
         bestSeller: true,
         available: true
       },
@@ -101,7 +101,7 @@
         category: 'Non Coffee',
         price: 15000,
         description: 'Seduhan teh pilihan yang ringan dan menenangkan',
-        image: 'assets/images/about_pour_over.jpg',
+        image: '/assets/images/about_pour_over.jpg',
         bestSeller: false,
         available: true
       },
@@ -111,7 +111,7 @@
         category: 'Non Coffee',
         price: 18000,
         description: 'Teh segar dengan perasan lemon asli yang menyegarkan',
-        image: 'assets/images/menu_matcha_latte.jpg',
+        image: '/assets/images/menu_matcha_latte.jpg',
         bestSeller: false,
         available: true
       },
@@ -122,7 +122,7 @@
         category: 'Signature',
         price: 30000,
         description: 'Racikan signature espresso gelap beraroma khas Nubek',
-        image: 'assets/images/about_pour_over.jpg',
+        image: '/assets/images/about_pour_over.jpg',
         bestSeller: true,
         available: true
       },
@@ -132,7 +132,7 @@
         category: 'Signature',
         price: 30000,
         description: 'Espresso dingin berpadu segarnya perasan jeruk manis',
-        image: 'assets/images/menu_kopi_susu.jpg',
+        image: '/assets/images/menu_kopi_susu.jpg',
         bestSeller: false,
         available: true
       },
@@ -142,7 +142,7 @@
         category: 'Signature',
         price: 30000,
         description: 'Espresso double shot di atas tonic water dingin berkilau',
-        image: 'assets/images/about_pour_over.jpg',
+        image: '/assets/images/about_pour_over.jpg',
         bestSeller: false,
         available: true
       },
@@ -152,7 +152,7 @@
         category: 'Signature',
         price: 30000,
         description: 'Kopi hitam segar dengan sentuhan lemonade citrus',
-        image: 'assets/images/about_pour_over.jpg',
+        image: '/assets/images/about_pour_over.jpg',
         bestSeller: false,
         available: true
       },
@@ -162,7 +162,7 @@
         category: 'Signature',
         price: 25000,
         description: 'Kopi susu andalan Nubek dengan gula aren seimbang',
-        image: 'assets/images/menu_kopi_susu.jpg',
+        image: '/assets/images/menu_kopi_susu.jpg',
         bestSeller: true,
         available: true
       },
@@ -172,7 +172,7 @@
         category: 'Signature',
         price: 25000,
         description: 'Minuman signature berry manis-segar tanpa kopi',
-        image: 'assets/images/menu_matcha_latte.jpg',
+        image: '/assets/images/menu_matcha_latte.jpg',
         bestSeller: false,
         available: true
       },
@@ -183,7 +183,7 @@
         category: 'Pastry & Snack',
         price: 24000,
         description: 'Dipanggang hangat tiap pagi dengan butter Prancis',
-        image: 'assets/images/menu_butter_croissant.jpg',
+        image: '/assets/images/menu_butter_croissant.jpg',
         bestSeller: true,
         available: true
       },
@@ -193,7 +193,7 @@
         category: 'Pastry & Snack',
         price: 26000,
         description: 'Pastry cokelat & irisan almond panggang',
-        image: 'assets/images/menu_butter_croissant.jpg',
+        image: '/assets/images/menu_butter_croissant.jpg',
         bestSeller: false,
         available: false
       },
@@ -203,7 +203,7 @@
         category: 'Main Course',
         price: 38000,
         description: 'Nasi hangat, ayam katsu renyah & saus wijen',
-        image: 'assets/images/menu_chicken_katsu_don.jpg',
+        image: '/assets/images/menu_chicken_katsu_don.jpg',
         bestSeller: true,
         available: true
       }
@@ -213,42 +213,42 @@
         id: 1,
         title: 'Courtyard Semi-Outdoor',
         alt: 'Area duduk courtyard semi-outdoor di Nubek Coffee',
-        image: 'assets/images/gallery_courtyard_seating.jpg',
+        image: '/assets/images/gallery_courtyard_seating.jpg',
         status: 'Aktif'
       },
       {
         id: 2,
         title: 'Indoor WFC Corner',
         alt: 'Suasana indoor WFC-friendly dengan Wi-Fi dan colokan',
-        image: 'assets/images/hero_cozy_cafe.jpg',
+        image: '/assets/images/hero_cozy_cafe.jpg',
         status: 'Aktif'
       },
       {
         id: 3,
         title: 'Manual Brew Bar',
         alt: 'Proses seduh manual pour-over di bar Nubek Coffee',
-        image: 'assets/images/about_pour_over.jpg',
+        image: '/assets/images/about_pour_over.jpg',
         status: 'Aktif'
       },
       {
         id: 4,
         title: 'Es Kopi Susu',
         alt: 'Es Kopi Susu andalan Nubek Coffee',
-        image: 'assets/images/menu_kopi_susu.jpg',
+        image: '/assets/images/menu_kopi_susu.jpg',
         status: 'Aktif'
       },
       {
         id: 5,
         title: 'Matcha',
         alt: 'Matcha dingin di atas tatakan kayu Nubek Coffee',
-        image: 'assets/images/menu_matcha_latte.jpg',
+        image: '/assets/images/menu_matcha_latte.jpg',
         status: 'Aktif'
       },
       {
         id: 6,
         title: 'Butter Croissant Pagi',
         alt: 'Croissant hangat pendamping kopi pagi di Nubek Coffee',
-        image: 'assets/images/menu_butter_croissant.jpg',
+        image: '/assets/images/menu_butter_croissant.jpg',
         status: 'Arsip'
       }
     ],

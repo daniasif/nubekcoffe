@@ -4,70 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin — Kelola Galeri | Nubek Coffee</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23285A19'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23EEEBDD'%3EN%3C/text%3E%3C/svg%3E">
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="assets/js/tailwind-config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&amp;family=Schoolbell&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/nubek.css">
+  @include('partials.head-assets')
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-screen flex flex-col lg:flex-row">
 
-    <!-- Persistent Desktop Sidebar -->
-    <aside id="admin-sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-screen bg-light-surface-container-low border-r border-light-outline-variant justify-between">
-      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <div class="flex items-center gap-gutter-sm">
-            <span class="px-2.5 py-1.5 rounded-lg bg-light-primary-container text-light-on-primary font-display font-extrabold tracking-tight text-title-md leading-none shrink-0">
-              NUBEK<sup class="text-[9px] ml-0.5">©</sup>
-            </span>
-            <span class="font-accent text-accent-sm text-light-primary-container">admin</span>
-          </div>
-          <button id="close-sidebar-btn" type="button" aria-label="Tutup navigasi admin" class="lg:hidden w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
-          </button>
-        </div>
-
-        <nav aria-label="Navigasi Admin" class="flex flex-col gap-gutter-xs">
-          <a href="admin-dashboard.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
-            <span>Dashboard</span>
-          </a>
-          <a href="admin-menu.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant_menu</span>
-            <span>Kelola Menu</span>
-          </a>
-          <a href="admin-categories.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
-            <span>Kategori Menu</span>
-          </a>
-          <a href="admin-reservations.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_seat</span>
-            <span>Reservasi</span>
-          </a>
-          <a href="admin-gallery.html" aria-current="page" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
-            <span>Kelola Galeri</span>
-          </a>
-          <a href="admin-reviews.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rate_review</span>
-            <span>Kelola Ulasan</span>
-          </a>
-          <a href="admin-settings.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
-            <span>Pengaturan Toko</span>
-          </a>
-        </nav>
-      </div>
-
-      <div class="p-gutter-lg border-t border-light-outline-variant">
-        <a href="login.html" class="w-full flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg text-light-error hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-lg transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
-          <span>Logout</span>
-        </a>
-      </div>
-    </aside>
+    @include('partials.admin-sidebar', ['active' => 'gallery'])
 
     <!-- Main Content Shell -->
     <div class="flex-1 flex flex-col min-w-0">
@@ -79,7 +21,7 @@
           <h1 class="font-headline text-headline-md text-light-on-surface">Kelola Galeri</h1>
         </div>
 
-        <a href="index.html#gallery" class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container">
+        <a href="{{ route('home') }}#gallery" class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
           <span class="hidden sm:inline">Lihat di Beranda</span>
           <span class="sm:hidden">Beranda</span>
@@ -143,12 +85,12 @@
             <div class="flex flex-col gap-gutter-xs">
               <label for="slide-photo-select" class="font-label text-label-sm text-light-on-surface">Pilih Foto Kedai</label>
               <select id="slide-photo-select" class="rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md px-3.5 py-2.5 focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-                <option value="assets/images/gallery_courtyard_seating.jpg">Courtyard Semi-Outdoor</option>
-                <option value="assets/images/hero_cozy_cafe.jpg">Indoor WFC Corner</option>
-                <option value="assets/images/about_pour_over.jpg">Manual &amp; Espresso Bar</option>
-                <option value="assets/images/menu_kopi_susu.jpg">Es Kopi Susu</option>
-                <option value="assets/images/menu_matcha_latte.jpg">Matcha</option>
-                <option value="assets/images/menu_butter_croissant.jpg">Pendamping Ngopi Pagi</option>
+                <option value="/assets/images/gallery_courtyard_seating.jpg">Courtyard Semi-Outdoor</option>
+                <option value="/assets/images/hero_cozy_cafe.jpg">Indoor WFC Corner</option>
+                <option value="/assets/images/about_pour_over.jpg">Manual &amp; Espresso Bar</option>
+                <option value="/assets/images/menu_kopi_susu.jpg">Es Kopi Susu</option>
+                <option value="/assets/images/menu_matcha_latte.jpg">Matcha</option>
+                <option value="/assets/images/menu_butter_croissant.jpg">Pendamping Ngopi Pagi</option>
               </select>
             </div>
 
@@ -194,7 +136,7 @@
     </div>
   </div>
 
-  <script src="assets/js/store.js"></script>
+  <script src="{{ asset('assets/js/store.js') }}"></script>
   <script>
     (function () {
       const store = window.NubekStore;
