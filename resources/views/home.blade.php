@@ -513,16 +513,17 @@
       const locNote = document.getElementById('loc-holiday-note');
       const footerIg = document.getElementById('footer-ig-link');
 
+      const waNormalized = store.normalizeWhatsApp(s.waNumber);
+      const igInfo = store.normalizeInstagram(s.igHandle);
       if (heroHoursText) heroHoursText.textContent = `Buka Hari Ini • ${s.weekdayHours}`;
       if (heroWfcStatus) heroWfcStatus.textContent = `WFC: ${s.wfcStatus}`;
-      if (heroWaLink) heroWaLink.href = `https://wa.me/${encodeURIComponent(s.waNumber)}?text=${encodeURIComponent('Halo Nubek Coffee, saya ingin tanya menu atau meja.')}`;
+      if (heroWaLink) heroWaLink.href = `https://wa.me/${encodeURIComponent(waNormalized)}?text=${encodeURIComponent('Halo Nubek Coffee, saya ingin tanya menu atau meja.')}`;
       if (locWeekday) locWeekday.textContent = s.weekdayHours;
       if (locWeekend) locWeekend.textContent = s.weekendHours;
       if (locNote) locNote.textContent = s.holidayNote;
       if (footerIg) {
-        const handle = s.igHandle.startsWith('@') ? s.igHandle : '@' + s.igHandle;
-        footerIg.textContent = handle;
-        footerIg.href = `https://instagram.com/${encodeURIComponent(handle.replace(/^@/, ''))}`;
+        footerIg.textContent = igInfo.handle;
+        footerIg.href = igInfo.url;
       }
 
       // Dynamic Menu Filter Tabs & Ledger List
@@ -834,7 +835,7 @@
 
           bookingSuccessText.textContent = `Reservasi ${code} atas nama ${name} berhasil dikirim!`;
           const waMsg = `Halo Nubek Coffee! Saya ${name} ingin konfirmasi reservasi ${code} pada ${dateIso} pukul ${time} (${guests} orang, ${area})${note ? '. Catatan: ' + note : ''}.`;
-          bookingWaBtn.href = `https://wa.me/${encodeURIComponent(latest.settings.waNumber)}?text=${encodeURIComponent(waMsg)}`;
+          bookingWaBtn.href = `https://wa.me/${encodeURIComponent(store.normalizeWhatsApp(latest.settings.waNumber))}?text=${encodeURIComponent(waMsg)}`;
           bookingSuccess.classList.remove('hidden');
           bookingForm.reset();
         });

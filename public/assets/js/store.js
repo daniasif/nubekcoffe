@@ -489,10 +489,33 @@
       .replace(/^-|-$/g, '') || 'cat';
   }
 
+  function normalizeWhatsApp(raw) {
+    let digits = String(raw || '').replace(/\D+/g, '');
+    if (!digits) return '6281234567890';
+    if (digits.startsWith('0')) {
+      digits = '62' + digits.slice(1);
+    } else if (digits.startsWith('8')) {
+      digits = '62' + digits;
+    }
+    return digits;
+  }
+
+  function normalizeInstagram(raw) {
+    let val = String(raw || '').trim();
+    val = val.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').split(/[?#]/)[0].replace(/\/+$/, '');
+    val = val.replace(/^@+/, '');
+    if (!val) val = 'nubekcoffee';
+    return {
+      handle: '@' + val,
+      url: 'https://instagram.com/' + encodeURIComponent(val)
+    };
+  }
+
   function initAdminSidebar() {
     const sidebar = global.document.getElementById('admin-sidebar');
     const openBtn = global.document.getElementById('open-sidebar-btn');
     const closeBtn = global.document.getElementById('close-sidebar-btn');
+    const logoutBtn = global.document.getElementById('admin-logout-btn');
     if (openBtn && sidebar) {
       openBtn.addEventListener('click', function () {
         sidebar.classList.remove('hidden');
@@ -503,6 +526,11 @@
       closeBtn.addEventListener('click', function () {
         sidebar.classList.add('hidden');
         sidebar.classList.remove('fixed', 'inset-y-0', 'left-0', 'z-50');
+      });
+    }
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', function () {
+        clearSession();
       });
     }
   }
@@ -516,6 +544,8 @@
     clearSession: clearSession,
     formatRupiah: formatRupiah,
     formatShortK: formatShortK,
+    normalizeWhatsApp: normalizeWhatsApp,
+    normalizeInstagram: normalizeInstagram,
     escapeHtml: escapeHtml,
     getInitials: getInitials,
     slugify: slugify,

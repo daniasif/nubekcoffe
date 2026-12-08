@@ -12,23 +12,32 @@
 
       <!-- Brand Header -->
       <header class="flex flex-col items-center text-center gap-gutter-sm">
-        <span class="px-4 py-1.5 rounded-lg bg-light-primary-container text-light-on-primary font-display font-extrabold tracking-tight text-title-lg leading-none" data-design-text-token="title-lg">
+        <a href="{{ route('home') }}" class="px-4 py-1.5 rounded-lg bg-light-primary-container text-light-on-primary font-display font-extrabold tracking-tight text-title-lg leading-none transition-transform duration-state-change hover:-rotate-2" data-design-text-token="title-lg">
           NUBEK<sup class="text-label-sm ml-0.5">©</sup>
-        </span>
+        </a>
         <h1 class="font-headline text-headline-md text-light-on-surface mt-1" data-design-text-token="headline-md">
           Portal Akun Nubek Coffee
         </h1>
       </header>
 
-      <!-- Mode Switcher: Masuk / Daftar Baru -->
-      <div role="tablist" aria-label="Pilih Masuk atau Daftar" class="grid grid-cols-2 gap-gutter-xs p-1 rounded-full bg-light-surface-container-low border border-light-outline-variant">
-        <button id="tab-masuk" type="button" role="tab" aria-selected="true" class="py-2 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
-          <span data-design-text-token="label-lg">Masuk</span>
-        </button>
-        <a id="tab-daftar" href="{{ route('register') }}" role="tab" aria-selected="false" class="py-2 px-gutter-md rounded-full bg-transparent text-light-on-surface-variant font-label text-label-lg text-center transition-colors duration-state-change hover:text-light-on-surface">
-          <span data-design-text-token="label-lg">Daftar Baru</span>
-        </a>
+      <!-- Active Session Banner (Visible when already signed in) -->
+      <div id="active-session-banner" class="hidden rounded-lg border border-light-primary bg-light-secondary-container p-gutter-md flex flex-col gap-gutter-sm">
+        <p id="active-session-text" class="font-body text-body-sm text-light-on-secondary-container font-medium"></p>
+        <div class="flex items-center gap-gutter-xs">
+          <a id="active-session-link" href="{{ route('member') }}" class="px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">Buka Portal</a>
+          <button id="active-session-logout" type="button" class="px-3.5 py-1.5 rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-error-container hover:text-light-on-error-container">Keluar Sesi</button>
+        </div>
       </div>
+
+      <!-- Mode Switcher: Masuk / Daftar Baru -->
+      <nav aria-label="Pilih Masuk atau Daftar" class="grid grid-cols-2 gap-gutter-xs p-1 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+        <span aria-current="page" class="py-2 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg text-center">
+          Masuk
+        </span>
+        <a href="{{ route('register') }}" class="py-2 px-gutter-md rounded-full bg-transparent text-light-on-surface-variant font-label text-label-lg text-center transition-colors duration-state-change hover:text-light-on-surface">
+          Daftar Baru
+        </a>
+      </nav>
 
       <!-- Auth Form -->
       <form id="user-auth-form" class="flex flex-col gap-gutter-md" novalidate>
@@ -47,15 +56,15 @@
             </button>
           </div>
           <div class="relative">
-            <input id="user-password" type="password" placeholder="Masukkan password" autocomplete="current-password" required class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-3 pr-11 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
-            <button id="toggle-password" type="button" aria-label="Tampilkan atau sembunyikan password" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container flex items-center justify-center">
+            <input id="user-password" type="password" placeholder="Minimal 6 karakter" autocomplete="current-password" required class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-3 pr-11 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+            <button id="toggle-password" type="button" aria-pressed="false" aria-label="Tampilkan atau sembunyikan password" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container flex items-center justify-center">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
             </button>
           </div>
         </div>
 
-        <button id="submit-auth-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-[0.98]">
-          <span id="submit-auth-label" data-design-text-token="label-lg">Masuk</span>
+        <button id="submit-auth-btn" type="submit" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-[0.98]">
+          <span id="submit-auth-label">Masuk</span>
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
         </button>
 
@@ -64,7 +73,7 @@
 
       <!-- Demo Helper Box -->
       <div class="rounded-lg border border-dashed border-light-outline bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
-        <span class="font-label text-label-sm text-light-on-surface-variant">Akses Demo Cepat:</span>
+        <span class="font-label text-label-sm text-light-on-surface-variant">Akses Demo Cepat (Simulasi Prototipe):</span>
         <div class="grid grid-cols-2 gap-gutter-xs">
           <button id="demo-member-btn" type="button" class="px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface hover:bg-light-secondary-container transition-colors">
             Demo Member
@@ -79,9 +88,9 @@
       <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
         <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline">
           <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
-          <span data-design-text-token="label-lg">Kembali ke Beranda</span>
+          <span>Kembali ke Beranda</span>
         </a>
-        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sanur Kaja</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant">Sanur Kaja</span>
       </footer>
     </div>
   </main>
@@ -90,6 +99,7 @@
   <script>
     (function () {
       const store = window.NubekStore;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       const emailInput = document.getElementById('user-email');
       const passwordInput = document.getElementById('user-password');
       const togglePassword = document.getElementById('toggle-password');
@@ -98,6 +108,21 @@
       const forgotPwdBtn = document.getElementById('forgot-pwd-btn');
       const demoMemberBtn = document.getElementById('demo-member-btn');
       const demoAdminBtn = document.getElementById('demo-admin-btn');
+
+      // Active session banner
+      const session = store.getSession();
+      const sessionBanner = document.getElementById('active-session-banner');
+      if (session && sessionBanner) {
+        const isAdmin = session.role === 'admin';
+        document.getElementById('active-session-text').textContent = `Kamu sudah masuk sebagai ${session.name} (${isAdmin ? 'Admin' : 'Member'}).`;
+        document.getElementById('active-session-link').href = isAdmin ? "{{ route('admin.dashboard') }}" : "{{ route('member') }}";
+        document.getElementById('active-session-link').textContent = isAdmin ? 'Ke Dashboard Admin' : 'Ke Member Corner';
+        sessionBanner.classList.remove('hidden');
+        document.getElementById('active-session-logout').addEventListener('click', () => {
+          store.clearSession();
+          sessionBanner.classList.add('hidden');
+        });
+      }
 
       function showMessage(text, isError) {
         authFeedback.textContent = text;
@@ -113,6 +138,7 @@
         togglePassword.addEventListener('click', () => {
           const isPassword = passwordInput.type === 'password';
           passwordInput.type = isPassword ? 'text' : 'password';
+          togglePassword.setAttribute('aria-pressed', String(isPassword));
           const icon = togglePassword.querySelector('.material-symbols-outlined');
           if (icon) icon.textContent = isPassword ? 'visibility_off' : 'visibility';
         });
@@ -121,8 +147,8 @@
       if (forgotPwdBtn) {
         forgotPwdBtn.addEventListener('click', () => {
           const emailVal = emailInput.value.trim();
-          if (!emailVal) {
-            showMessage('Masukkan email terlebih dahulu untuk mengirim tautan reset password.', true);
+          if (!emailRegex.test(emailVal)) {
+            showMessage('Masukkan alamat email yang valid terlebih dahulu untuk reset password.', true);
             emailInput.focus();
             return;
           }
@@ -134,12 +160,14 @@
         demoMemberBtn.addEventListener('click', () => {
           emailInput.value = 'nadya.pratiwi@gmail.com';
           passwordInput.value = 'nubekcozy123';
+          showMessage('Akun demo Member terisi. Klik tombol Masuk untuk melanjutkan.', false);
         });
       }
       if (demoAdminBtn) {
         demoAdminBtn.addEventListener('click', () => {
           emailInput.value = 'owner@nubekcoffee.com';
           passwordInput.value = 'nubekadmin123';
+          showMessage('Akun demo Admin terisi. Klik tombol Masuk untuk melanjutkan.', false);
         });
       }
 
@@ -148,12 +176,14 @@
           e.preventDefault();
           const emailVal = emailInput.value.trim().toLowerCase();
           const pwdVal = passwordInput.value;
-          if (!emailVal || !emailVal.includes('@')) {
+          if (!emailRegex.test(emailVal)) {
             showMessage('Masukkan alamat email yang valid.', true);
+            emailInput.focus();
             return;
           }
-          if (!pwdVal || pwdVal.length < 4) {
-            showMessage('Password minimal 4 karakter.', true);
+          if (!pwdVal || pwdVal.length < 6) {
+            showMessage('Password minimal 6 karakter.', true);
+            passwordInput.focus();
             return;
           }
 
