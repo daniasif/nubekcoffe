@@ -820,10 +820,10 @@ body[data-view=masuk] footer { display: none; }
   justify-content: space-between;
   gap: 24px;
   padding: 20px 14px;
-  position: sticky;
+  position: fixed;
+  left: 0;
   top: 66px;
-  align-self: flex-start;
-  max-height: calc(100dvh - 66px);
+  bottom: 0;
   overflow-y: auto;
   z-index: 30;
 }
@@ -857,7 +857,16 @@ body[data-view=masuk] footer { display: none; }
   align-items: center;
   justify-content: center;
 }
-.stitch-nav { display: flex; flex-direction: column; gap: 4px; }
+nav.stitch-nav {
+  position: static;
+  top: auto;
+  z-index: auto;
+  background: transparent;
+  border-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
 .stitch-nav-link {
   display: flex;
   align-items: center;
@@ -907,7 +916,7 @@ body[data-view=masuk] footer { display: none; }
 }
 .stitch-foot-logout:hover { background: rgba(179, 64, 42, .1); }
 
-.stitch-main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #faf8f1; }
+.stitch-main { flex: 1; min-width: 0; margin-left: 256px; display: flex; flex-direction: column; background: #faf8f1; }
 .stitch-topbar {
   position: sticky;
   top: 66px;
@@ -975,6 +984,7 @@ body[data-view=masuk] footer { display: none; }
   letter-spacing: -.01em;
 }
 body[data-view=admin]:has(.stitch-shell) footer {
+  margin-left: 256px;
   padding: 12px 0;
   font-size: .86rem;
 }
@@ -1002,6 +1012,8 @@ body[data-view=admin]:has(.stitch-shell) footer .logo {
     box-shadow: 12px 0 32px rgba(26, 26, 22, .16);
   }
   .stitch-aside.open { transform: translateX(0); }
+  .stitch-main { margin-left: 0; }
+  body[data-view=admin]:has(.stitch-shell) footer { margin-left: 0; }
   .stitch-backdrop.open {
     display: block;
     position: fixed;
