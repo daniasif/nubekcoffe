@@ -4,7 +4,7 @@
 @section('view', 'admin')
 
 @section('content')
-<section class="view admin">
+<section class="view admin ui-scope">
     <div class="wrap">
         @include('admin.partials.nav', ['active' => 'gallery', 'heading' => 'Admin gallery'])
         <div class="stats" id="galStats"></div>

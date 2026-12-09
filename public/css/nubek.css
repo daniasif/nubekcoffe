@@ -547,6 +547,202 @@ option { background: var(--bg); color: var(--ink); }
 .demo-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .btn.alt.sm.demo-highlight { background: var(--green); color: var(--on-green); border-color: var(--green); }
 
+/* Scoped modern light Nubek theme for our Login & Admin pages */
+.ui-scope {
+  --bg: #eeebdd;
+  --ink: #1a1a16;
+  --card: #faf8f1;
+  --green: #285a19;
+  --on-green: #eeebdd;
+  --line: rgba(26, 26, 22, .14);
+  --muted: #5f5d52;
+  --warn: #b3402a;
+  background: linear-gradient(180deg, #f4f1e6 0%, #eeebdd 100%);
+  color: var(--ink);
+  min-height: calc(100vh - 72px);
+}
+.ui-scope input,
+.ui-scope select,
+.ui-scope textarea {
+  background: #fcfbf7;
+  color: var(--ink);
+  border: 1.5px solid rgba(26, 26, 22, .18);
+  border-radius: 12px;
+  padding: 10px 13px;
+  font-size: .96rem;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.ui-scope input:focus,
+.ui-scope select:focus,
+.ui-scope textarea:focus {
+  outline: none;
+  border-color: var(--green);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(40, 90, 25, .14);
+}
+.ui-scope .form label { font-size: .9rem; font-weight: 700; color: var(--ink); gap: 6px; }
+.ui-scope .btn { border-radius: 999px; font-weight: 700; }
+.ui-scope .btn.alt { color: var(--ink); border: 1.5px solid rgba(26, 26, 22, .25); background: #faf8f1; }
+.ui-scope .btn.alt:hover { background: #efecdf; border-color: var(--ink); }
+
+.view.masuk.ui-scope .auth { min-height: calc(100vh - 72px); }
+.view.masuk.ui-scope .auth .side {
+  background: radial-gradient(circle at 18% 12%, #357423 0%, #285a19 54%, #1d4412 100%);
+  justify-content: space-between;
+  padding: 36px 42px;
+}
+.side-top { display: grid; gap: 14px; }
+.side-badge {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(238, 235, 221, .16);
+  border: 1px solid rgba(238, 235, 221, .28);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.side-copy { display: grid; gap: 10px; max-width: 44ch; }
+.view.masuk.ui-scope .auth .side p { font-size: 2.35rem; }
+.side-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.side-pills span {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(26, 26, 22, .22);
+  border: 1px solid rgba(238, 235, 221, .22);
+  font-size: .8rem;
+  font-weight: 600;
+}
+.view.masuk.ui-scope .collage { margin-top: 10px; gap: 14px; }
+.view.masuk.ui-scope .collage .ph {
+  border-radius: 14px;
+  border: 3px solid #f7f5ec;
+  box-shadow: 0 12px 24px rgba(16, 24, 12, .28);
+  height: 120px;
+}
+.view.masuk.ui-scope .auth .pane {
+  padding: 28px 24px;
+  background: radial-gradient(circle at 85% 15%, rgba(40, 90, 25, .07), transparent 48%), #eeebdd;
+}
+.view.masuk.ui-scope .authcard {
+  max-width: 460px;
+  background: #ffffff;
+  border: 1.5px solid rgba(26, 26, 22, .12);
+  border-radius: 22px;
+  padding: 26px 28px;
+  box-shadow: 0 18px 42px rgba(26, 26, 22, .08);
+  gap: 14px;
+}
+.auth-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.view.masuk.ui-scope .back { font-size: .9rem; font-weight: 600; color: var(--muted); transition: color .15s; }
+.view.masuk.ui-scope .back:hover { color: var(--green); }
+.view.masuk.ui-scope .seg {
+  padding: 3px;
+  background: #f2efe3;
+  border: 1.5px solid rgba(26, 26, 22, .14);
+  min-width: 196px;
+}
+.view.masuk.ui-scope .seg button { padding: 7px 14px; font-size: .9rem; color: var(--muted); transition: all .18s; }
+.view.masuk.ui-scope .seg button.on {
+  background: var(--green);
+  color: var(--on-green);
+  box-shadow: 0 2px 8px rgba(40, 90, 25, .25);
+}
+.auth-head { display: grid; gap: 6px; }
+.view.masuk.ui-scope .authcard h3 {
+  font-family: 'League Spartan', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  margin: 0;
+  color: var(--ink);
+}
+.auth-note {
+  margin: 0;
+  font-size: .92rem;
+  line-height: 1.45;
+  color: var(--muted);
+  background: #f6f4ea;
+  border-left: 3px solid var(--green);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.label-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.view.masuk.ui-scope .pw button {
+  background: #eeebdd;
+  color: var(--green);
+  border-radius: 8px;
+  top: 5px;
+  bottom: 5px;
+  right: 5px;
+  padding: 0 12px;
+  font-size: .82rem;
+}
+.auth-submit {
+  width: 100%;
+  justify-content: center;
+  min-height: 46px;
+  font-size: 1rem;
+  border-color: var(--green);
+  box-shadow: 0 6px 16px rgba(40, 90, 25, .2);
+}
+.auth-google { width: 100%; justify-content: center; gap: 10px; min-height: 44px; }
+.demo-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(26, 26, 22, .16);
+}
+.demo-bar .btn.alt.sm { padding: 5px 12px; font-size: .82rem; }
+.demo-bar .btn.alt.sm.demo-highlight { background: var(--green); color: var(--on-green); border-color: var(--green); }
+
+.view.admin.ui-scope { padding-bottom: 64px; }
+.view.admin.ui-scope h2 { font-family: 'League Spartan', sans-serif; font-weight: 800; letter-spacing: -.02em; }
+.view.admin.ui-scope .stat {
+  background: #ffffff;
+  color: var(--ink);
+  border: 1.5px solid rgba(26, 26, 22, .12);
+  border-top: 4px solid var(--green);
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(26, 26, 22, .05);
+}
+.view.admin.ui-scope .stat b {
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 800;
+  font-size: 2rem;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+.view.admin.ui-scope .card,
+.view.admin.ui-scope .admin-card {
+  background: #ffffff;
+  border: 1.5px solid rgba(26, 26, 22, .12);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(26, 26, 22, .05);
+}
+.view.admin.ui-scope .atabs button,
+.view.admin.ui-scope .atabs a {
+  border-width: 1.5px;
+  border-color: rgba(26, 26, 22, .22);
+  background: #faf8f1;
+  color: var(--ink);
+  font-weight: 600;
+}
+.view.admin.ui-scope .atabs button.on,
+.view.admin.ui-scope .atabs a.on {
+  background: var(--green);
+  color: var(--on-green);
+  border-color: var(--green);
+}
+.view.admin.ui-scope .gal-preview,
+.view.admin.ui-scope .gal-thumb { border-radius: 12px; border-width: 1.5px; border-color: rgba(26, 26, 22, .16); }
+
 .lang {
   border: 2px solid var(--ink);
   background: transparent;
@@ -668,6 +864,8 @@ option { background: var(--bg); color: var(--ink); }
   .mapf { height: 260px; }
   .form { padding: 18px; }
   .authcard h3 { font-size: 2.3rem; }
+  .view.masuk.ui-scope .authcard { padding: 20px 18px; border-radius: 18px; }
+  .view.masuk.ui-scope .authcard h3 { font-size: 1.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

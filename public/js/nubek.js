@@ -1391,6 +1391,9 @@ const ID = {
   "Enter your email above to receive a reset link.": "Masukkan email di atas untuk menerima tautan reset.",
   "Demo Admin filled. Click Sign in.": "Akun Demo Admin terisi. Klik Masuk.",
   "Demo User filled. Click Sign in.": "Akun Demo User terisi. Klik Masuk.",
+  "Fast Wi-Fi": "Wi-Fi Kencang",
+  "AC & Cozy Room": "Ruang AC & Nyaman",
+  "Instant Booking": "Reservasi Cepat",
 };
 
 const RX = [
@@ -1530,7 +1533,7 @@ function authUI() {
   $('#auNameL').style.display = reg ? 'grid' : 'none';
   if ($('#auPass2L')) $('#auPass2L').style.display = reg ? 'grid' : 'none';
   $('#auRoleL').style.display = reg ? 'none' : 'grid';
-  if ($('#auForgot')) $('#auForgot').parentElement.style.display = reg ? 'none' : 'flex';
+  if ($('#auForgot')) $('#auForgot').style.display = reg ? 'none' : 'inline-block';
   if ($('#auDemoAdmin')) $('#auDemoAdmin').classList.toggle('demo-highlight', !reg && needsAdmin);
   if ($('#auPass')) $('#auPass').setAttribute('autocomplete', reg ? 'new-password' : 'current-password');
   if ($('#auPassHint')) $('#auPassHint').textContent = 'Minimum 6 characters';
