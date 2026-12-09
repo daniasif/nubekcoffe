@@ -406,29 +406,109 @@ function sync() {
   }
   drawAcc();
 }
+let accFilter = 'all';
+let accCancelConfirm = null;
 function drawAcc() {
   const hello = $('#accHello');
   const myres = $('#myres');
   if (!hello && !myres) return;
   if (hello) hello.textContent = S.user ? `Signed in as ${S.user.name} (${S.user.mail})` : '';
-  const mine = S.res.filter(r => S.user && r.u == S.user.mail);
-  if (myres) {
-    myres.innerHTML = mine.length
-      ? mine.map(r => `<div class="card"><div><b>${spots[r.spot].n}</b><br>${r.date} · ${pad(r.h)}.00 · ${r.g} guests</div><span class="badge ${r.st}">${r.st}</span><div>${r.st == 'Pending' || r.st == 'Confirmed' ? `<button class="btn alt sm" data-x="${r.id}">Cancel</button>` : ''}${r.st == 'Completed' ? `<a class="btn g sm" href="${R.home}#review">Write a review</a>` : ''}</div></div>`).join('')
-      : `<div class="card">No reservations yet. <a class="btn g sm" href="${R.places}">Book a spot</a></div>`;
+  if ($('#accAvatar')) $('#accAvatar').textContent = S.user ? S.user.name[0].toUpperCase() : 'U';
+  if ($('#accNameInput') && S.user && document.activeElement !== $('#accNameInput')) {
+    $('#accNameInput').value = S.user.name;
   }
+  if ($('#accEmailInput') && S.user) $('#accEmailInput').value = S.user.mail;
+  if ($('#accWa')) {
+    $('#accWa').href = 'https://wa.me/' + S.wa + '?text=' + encodeURIComponent('Halo Nubek, saya ingin konfirmasi reservasi.');
+  }
+  const mine = S.res.filter(r => S.user && r.u == S.user.mail);
+  if ($('#accStats')) {
+    const activeCount = mine.filter(r => r.st === 'Pending' || r.st === 'Confirmed').length;
+    const doneCount = mine.filter(r => r.st === 'Completed').length;
+    $('#accStats').innerHTML = `
+      <div class="stat"><b>${activeCount}</b>Active bookings</div>
+      <div class="stat"><b>${doneCount}</b>Completed visits</div>
+      <div class="stat"><b>${mine.length}</b>Total bookings</div>
+    `;
+  }
+  const list = mine.filter(r => {
+    if (accFilter === 'active') return r.st === 'Pending' || r.st === 'Confirmed';
+    if (accFilter === 'Completed' || accFilter === 'Cancelled') return r.st === accFilter;
+    return true;
+  });
+  if (myres) {
+    if (!mine.length) {
+      myres.innerHTML = `<div class="card"><span>No reservations yet.</span> <a class="btn g sm" href="${R.places}">Book a spot</a></div>`;
+      return;
+    }
+    myres.innerHTML = list.length
+      ? list.map(r => {
+        const confirming = String(accCancelConfirm) === String(r.id);
+        return `<div class="card">
+          <div>
+            <b>${spots[r.spot].n}</b>
+            <br><small>${r.date} · ${pad(r.h)}.00 · ${r.g} guests</small>
+            ${r.note ? `<br><small class="hint">Note: ${esc(r.note)}</small>` : ''}
+          </div>
+          <span class="badge ${r.st}">${r.st}</span>
+          <div class="tog">
+            ${r.st == 'Pending' || r.st == 'Confirmed' ? `<button type="button" data-x="${r.id}">${confirming ? 'Confirm cancel' : 'Cancel'}</button>` : ''}
+            ${r.st == 'Completed' ? `<a class="btn g sm" href="${R.home}#review">Write a review</a>` : ''}
+            ${r.st == 'Cancelled' ? `<a class="btn alt sm" href="${R.places}">Book again</a>` : ''}
+          </div>
+        </div>`;
+      }).join('')
+      : '<div class="card"><span class="hint">No reservations match this filter.</span></div>';
+  }
+}
+if ($('#accFilter')) {
+  $('#accFilter').onclick = e => {
+    const b = e.target.closest('button[data-af]');
+    if (!b) return;
+    accFilter = b.dataset.af;
+    accCancelConfirm = null;
+    $$('#accFilter button').forEach(x => x.classList.toggle('on', x === b));
+    drawAcc();
+  };
+}
+if ($('#accProfileForm')) {
+  $('#accProfileForm').onsubmit = e => {
+    e.preventDefault();
+    if (!S.user) return;
+    const name = $('#accNameInput').value.trim();
+    const msg = $('#accMsg');
+    if (!name) {
+      msg.className = 'msg';
+      msg.textContent = 'Please enter your name.';
+      return;
+    }
+    S.user.name = name;
+    saveState();
+    sync();
+    msg.className = 'msg ok';
+    msg.textContent = 'Name updated';
+    toast('Name updated');
+  };
 }
 if ($('#myres')) {
   $('#myres').onclick = e => {
     const b = e.target.closest('[data-x]');
     if (b) {
-      const target = S.res.find(r => r.id == b.dataset.x);
+      const id = b.dataset.x;
+      if (String(accCancelConfirm) !== String(id)) {
+        accCancelConfirm = id;
+        drawAcc();
+        return;
+      }
+      accCancelConfirm = null;
+      const target = S.res.find(r => r.id == id);
       if (target) {
         target.st = 'Cancelled';
         saveState();
         drawAcc();
         drawAdmin();
         drawSlots();
+        toast('Reservation cancelled');
       }
     }
   };
@@ -1407,6 +1487,23 @@ const ID = {
   "Preview location": "Pratinjau lokasi",
   "Preview reviews": "Pratinjau ulasan",
   "Preview gallery": "Pratinjau galeri",
+  "Reservation history": "Riwayat reservasi",
+  "Active bookings": "Reservasi aktif",
+  "Completed visits": "Kunjungan selesai",
+  "Total bookings": "Total reservasi",
+  "Completed": "Selesai",
+  "Cancelled": "Dibatalkan",
+  "Account details": "Detail akun",
+  "Display name": "Nama tampilan",
+  "Update name": "Perbarui nama",
+  "Name updated": "Nama diperbarui",
+  "Quick links": "Tautan cepat",
+  "Browse spaces": "Lihat ruangan",
+  "Contact WhatsApp": "Hubungi WhatsApp",
+  "Confirm cancel": "Konfirmasi batal",
+  "Book again": "Pesan lagi",
+  "No reservations match this filter.": "Tidak ada reservasi yang cocok dengan filter.",
+  "Reservation cancelled": "Reservasi dibatalkan",
 };
 
 const RX = [

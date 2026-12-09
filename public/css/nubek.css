@@ -941,7 +941,8 @@ nav.stitch-nav {
 .stitch-body .admin-grid { margin-top: 0; }
 .admin-toolbar-card { padding: 14px 18px; }
 
-.view.admin.ui-scope .stat {
+.stitch-shell .stat,
+.account-shell .stat {
   background: #ffffff;
   color: var(--ink);
   border: 1.5px solid rgba(26, 26, 22, .11);
@@ -949,69 +950,103 @@ nav.stitch-nav {
   border-radius: 14px;
   box-shadow: 0 4px 14px rgba(26, 26, 22, .04);
 }
-.view.admin.ui-scope .stat b {
+.stitch-shell .stat b,
+.account-shell .stat b {
   font-family: 'League Spartan', sans-serif;
   font-weight: 800;
   font-size: 1.95rem;
   color: var(--green);
   margin-bottom: 4px;
 }
-.view.admin.ui-scope .card,
-.view.admin.ui-scope .admin-card {
+.stitch-shell .card,
+.stitch-shell .admin-card,
+.account-shell .card,
+.account-shell .admin-card {
   background: #ffffff;
   border: 1.5px solid rgba(26, 26, 22, .11);
   border-radius: 16px;
   box-shadow: 0 6px 20px rgba(26, 26, 22, .04);
 }
-.view.admin.ui-scope .atabs button,
-.view.admin.ui-scope .atabs a {
+.stitch-shell .atabs button,
+.stitch-shell .atabs a,
+.account-shell .atabs button {
   border-width: 1.5px;
   border-color: rgba(26, 26, 22, .2);
   background: #faf8f1;
   color: var(--ink);
   font-weight: 600;
 }
-.view.admin.ui-scope .atabs button.on,
-.view.admin.ui-scope .atabs a.on {
+.stitch-shell .atabs button.on,
+.stitch-shell .atabs a.on,
+.account-shell .atabs button.on {
   background: var(--green);
   color: var(--on-green);
   border-color: var(--green);
 }
-.view.admin.ui-scope .tog button {
+.stitch-shell .tog button,
+.account-shell .tog button {
   border: 1.5px solid rgba(26, 26, 22, .2);
   background: #faf8f1;
   color: var(--ink);
   padding: 5px 12px;
   font-weight: 600;
 }
-.view.admin.ui-scope .tog button.on {
+.stitch-shell .tog button.on,
+.account-shell .tog button.on {
   background: var(--green);
   color: var(--on-green);
   border-color: var(--green);
 }
-.view.admin.ui-scope .badge { border-width: 1.5px; border-color: rgba(26, 26, 22, .22); }
-.view.admin.ui-scope .admin-card .card {
+.stitch-shell .badge,
+.account-shell .badge { border-width: 1.5px; border-color: rgba(26, 26, 22, .22); }
+.stitch-shell .admin-card .card,
+.account-shell .admin-card .card {
   margin: 0 !important;
   background: #faf8f1;
   border-radius: 12px;
   box-shadow: none;
   padding: 12px 14px;
 }
-#ares, #amenu { display: grid; gap: 10px; }
+#ares, #amenu, #myres { display: grid; gap: 10px; }
 .view.admin.ui-scope .gal-preview,
 .view.admin.ui-scope .gal-thumb { border-radius: 12px; border-width: 1.5px; border-color: rgba(26, 26, 22, .16); }
-.view.admin.ui-scope h3 {
+.stitch-shell h3,
+.account-shell h3 {
   font-family: 'League Spartan', sans-serif;
   font-weight: 700;
   font-size: 1.2rem;
   letter-spacing: -.01em;
 }
-body[data-view=admin]:has(.stitch-shell) footer {
-  margin-left: 256px;
+.view.akun.ui-scope.account-shell { padding: 28px 0 48px; min-height: calc(100dvh - 118px); }
+.account-wrap { display: flex; flex-direction: column; gap: 18px; }
+.account-wrap .stats,
+.account-wrap .admin-grid { margin-top: 0; }
+.account-hero { margin: 0 !important; padding: 20px 24px; gap: 16px; }
+.account-hero h2 { font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em; }
+.account-ident { display: flex; align-items: center; gap: 14px; }
+.account-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--on-green);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.35rem;
+  flex: none;
+}
+.account-hero-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.account-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.account-links .btn { justify-content: flex-start; }
+body[data-view=admin]:has(.stitch-shell) footer { margin-left: 256px; }
+body[data-view=admin]:has(.stitch-shell) footer,
+body[data-view=akun]:has(.account-shell) footer {
   padding: 12px 0;
   font-size: .86rem;
 }
-body[data-view=admin]:has(.stitch-shell) footer .logo {
+body[data-view=admin]:has(.stitch-shell) footer .logo,
+body[data-view=akun]:has(.account-shell) footer .logo {
   width: 92px;
 }
 
