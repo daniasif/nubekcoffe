@@ -1444,14 +1444,14 @@ if ($('#auForm')) {
     };
     saveState();
     sync();
+    const pending = readJSON(sessionStorage, PENDING_KEY, null);
+    const redir = readJSON(sessionStorage, AUTH_REDIRECT_KEY, null);
     if (ad) {
       writeJSON(sessionStorage, PENDING_KEY, null);
       writeJSON(sessionStorage, AUTH_REDIRECT_KEY, null);
-      location.href = R.admin;
+      location.href = (redir && redir.ret && redir.ret.includes('/admin')) ? redir.ret : R.admin;
       return;
     }
-    const pending = readJSON(sessionStorage, PENDING_KEY, null);
-    const redir = readJSON(sessionStorage, AUTH_REDIRECT_KEY, null);
     if (pending) {
       writeJSON(sessionStorage, PENDING_KEY, null);
       writeJSON(sessionStorage, AUTH_REDIRECT_KEY, null);
@@ -1593,7 +1593,10 @@ function fx() {
 function guardRoute() {
   const v = document.body.dataset.view;
   if (v === 'admin' && !(S.user && S.user.role === 'admin')) {
-    writeJSON(sessionStorage, AUTH_REDIRECT_KEY, { ret: R.admin, noteMsg: 'Admin area. Sign in as admin.' });
+    writeJSON(sessionStorage, AUTH_REDIRECT_KEY, {
+      ret: location.pathname + location.search,
+      noteMsg: 'Admin area. Sign in as admin.',
+    });
     location.replace(R.login);
     return false;
   }

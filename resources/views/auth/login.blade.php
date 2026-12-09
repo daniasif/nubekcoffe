@@ -21,6 +21,13 @@
                 </div>
                 <h3 id="auTitle">Welcome back</h3>
                 <p class="hint" id="auNote" style="margin:0"></p>
+                <div class="demo-box">
+                    <small class="hint" style="margin:0">Quick demo fill</small>
+                    <div class="demo-actions">
+                        <button type="button" class="btn alt sm" id="auDemoUser">Demo User</button>
+                        <button type="button" class="btn alt sm" id="auDemoAdmin">Demo Admin</button>
+                    </div>
+                </div>
                 <form class="form" id="auForm" novalidate>
                     <label id="auNameL" style="display:none">Name<input id="auName" autocomplete="name" placeholder="Your name"></label>
                     <label id="auRoleL">I am a
@@ -51,13 +58,6 @@
                 </form>
                 <div class="or">or</div>
                 <button class="btn alt" type="button" id="auG">Continue with Google</button>
-                <div class="demo-box">
-                    <small class="hint" style="margin:0">Quick demo fill</small>
-                    <div class="demo-actions">
-                        <button type="button" class="btn alt sm" id="auDemoUser">Demo User</button>
-                        <button type="button" class="btn alt sm" id="auDemoAdmin">Demo Admin</button>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
