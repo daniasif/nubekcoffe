@@ -45,4 +45,12 @@ class PageController extends Controller
     {
         return view('admin.index');
     }
+
+    /**
+     * Display the Nubek Coffee admin dashboard page.
+     */
+    public function adminDashboard(): View
+    {
+        return view('admin.dashboard');
+    }
 }
