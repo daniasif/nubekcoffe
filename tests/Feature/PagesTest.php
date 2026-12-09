@@ -18,3 +18,15 @@ it('renders the home page with navbar, footer, and home sections', function (str
     'account' => ['account', 'akun', 'My reservations'],
     'admin' => ['admin', 'admin', 'Admin panel'],
 ]);
+
+it('renders the admin dashboard page', function () {
+    $response = get(route('admin.dashboard'));
+
+    $response->assertSuccessful()
+        ->assertSee('Nubek Coffee — Admin Dashboard')
+        ->assertSee('admin-ui/css/nubek.css', false)
+        ->assertSee('admin-ui/js/tailwind-config.js', false)
+        ->assertSee('admin-ui/js/store.js', false)
+        ->assertSee('Reservasi Terdekat')
+        ->assertSee('Pantauan Stok Menu');
+});
