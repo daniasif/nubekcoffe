@@ -38,40 +38,45 @@
                 </div>
 
                 <form class="form" id="auForm" novalidate>
-                    <label id="auNameL" style="display:none">
-                        <span>Name</span>
-                        <input id="auName" autocomplete="name" placeholder="Your name">
-                    </label>
-                    <label id="auRoleL">
-                        <span>I am a</span>
-                        <select id="auRole">
-                            <option value="user">User</option>
-                            <option value="admin">Admin</option>
-                        </select>
-                    </label>
-                    <label>
-                        <span>Email</span>
-                        <input id="auMail" type="email" required autocomplete="email" placeholder="you@email.com">
-                    </label>
-                    <label>
-                        <span class="label-row">
-                            <span>Password</span>
-                            <button type="button" class="link-btn" id="auForgot">Forgot password?</button>
-                        </span>
-                        <span class="pw">
-                            <input id="auPass" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••••">
-                            <button type="button" id="auEye" aria-pressed="false">Show</button>
-                        </span>
-                        <small class="hint" id="auPassHint">Minimum 6 characters</small>
-                    </label>
-                    <label id="auPass2L" style="display:none">
-                        <span>Confirm password</span>
-                        <span class="pw">
-                            <input id="auPass2" type="password" minlength="6" autocomplete="new-password" placeholder="••••••••">
-                            <button type="button" id="auEye2" aria-pressed="false">Show</button>
-                        </span>
-                        <small class="hint" id="auPass2Hint"></small>
-                    </label>
+                    <div class="auth-pair">
+                        <label id="auNameL" style="display:none">
+                            <span>Name</span>
+                            <input id="auName" autocomplete="name" placeholder="Your name">
+                        </label>
+                        <label id="auRoleL">
+                            <span>I am a</span>
+                            <select id="auRole">
+                                <option value="user">User</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span>Email</span>
+                            <input id="auMail" type="email" required autocomplete="email" placeholder="you@email.com">
+                        </label>
+                    </div>
+
+                    <div class="auth-pair-pw">
+                        <label>
+                            <span class="label-row">
+                                <span>Password</span>
+                                <button type="button" class="link-btn" id="auForgot">Forgot password?</button>
+                            </span>
+                            <span class="pw">
+                                <input id="auPass" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••••">
+                                <button type="button" id="auEye" aria-pressed="false">Show</button>
+                            </span>
+                            <small class="hint" id="auPassHint">Minimum 6 characters</small>
+                        </label>
+                        <label id="auPass2L" style="display:none">
+                            <span>Confirm password</span>
+                            <span class="pw">
+                                <input id="auPass2" type="password" minlength="6" autocomplete="new-password" placeholder="••••••••">
+                                <button type="button" id="auEye2" aria-pressed="false">Show</button>
+                            </span>
+                            <small class="hint" id="auPass2Hint"></small>
+                        </label>
+                    </div>
 
                     <div class="msg" id="auMsg" role="alert"></div>
                     <button class="btn g auth-submit" type="submit" id="auBtn">Sign in</button>

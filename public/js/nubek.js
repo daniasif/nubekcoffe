@@ -1394,6 +1394,13 @@ const ID = {
   "Fast Wi-Fi": "Wi-Fi Kencang",
   "AC & Cozy Room": "Ruang AC & Nyaman",
   "Instant Booking": "Reservasi Cepat",
+  "View public site": "Lihat beranda publik",
+  "View on site": "Lihat di beranda",
+  "Close menu": "Tutup menu",
+  "Manage WhatsApp contact, Instagram, operating hours, live seat status, and store story.": "Atur kontak WhatsApp, Instagram, jam operasional, status kursi, dan cerita kedai.",
+  "Updates sync directly with the public home page & booking hours.": "Perubahan langsung tersinkron ke beranda publik & jam reservasi.",
+  "Moderate customer reviews, filter by rating, and publish short replies from Nubek.": "Moderasi ulasan pelanggan, filter per bintang, dan balas ulasan dari kedai.",
+  "Curate photos, reorder active slides, and keep Corners of Nubek updated.": "Kelola foto, atur urutan slide aktif, dan perbarui galeri Corners of Nubek.",
 };
 
 const RX = [
@@ -1528,6 +1535,7 @@ function authUI() {
   const redir = readJSON(sessionStorage, AUTH_REDIRECT_KEY, null);
   const note = (pending && pending.noteMsg) || (redir && redir.noteMsg) || '';
   const needsAdmin = Boolean(redir && redir.ret && redir.ret.includes('/admin'));
+  $('#auForm').classList.toggle('is-reg', reg);
   $('#auTitle').textContent = reg ? 'Create account' : 'Welcome back';
   $('#auBtn').textContent = reg ? 'Create account' : 'Sign in';
   $('#auNameL').style.display = reg ? 'grid' : 'none';
@@ -1600,6 +1608,23 @@ function fillDemoAuth(role) {
 }
 if ($('#auDemoUser')) $('#auDemoUser').onclick = () => fillDemoAuth('user');
 if ($('#auDemoAdmin')) $('#auDemoAdmin').onclick = () => fillDemoAuth('admin');
+if ($('#stitchAside')) {
+  const closeDrawer = () => {
+    $('#stitchAside').classList.remove('open');
+    if ($('#stitchBackdrop')) $('#stitchBackdrop').classList.remove('open');
+  };
+  if ($('#stitchOpenNav')) {
+    $('#stitchOpenNav').onclick = () => {
+      $('#stitchAside').classList.add('open');
+      if ($('#stitchBackdrop')) $('#stitchBackdrop').classList.add('open');
+    };
+  }
+  if ($('#stitchCloseNav')) $('#stitchCloseNav').onclick = closeDrawer;
+  if ($('#stitchBackdrop')) $('#stitchBackdrop').onclick = closeDrawer;
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeDrawer();
+  });
+}
 if ($('#auG')) {
   $('#auG').onclick = () => toast('Google sign-in will be added with Laravel Socialite.');
 }
