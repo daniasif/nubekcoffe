@@ -1,34 +1,82 @@
-<section id="review" class="pub">
-    <div class="wrap">
-        <h2>What people say</h2>
-        <div class="tog" id="rsrc" style="margin-top:16px">
-            <button class="on" data-r="own">Nubek reviews</button>
-            <button data-r="g">Google Maps</button>
-        </div>
-        <div id="ownbox">
-            <div class="revs" id="revs"></div>
-        </div>
-        <div id="gbox" style="display:none">
-            <p style="margin:18px 0 0"><b class="star" style="font-size:1.4rem" id="grat"></b> <span id="gcnt"></span> <small class="hint">(sample data until the Laravel API is connected)</small></p>
-            <div class="revs" id="grevs"></div>
-            <a class="btn alt" target="_blank" rel="noopener" href="https://search.google.com/local/writereview?placeid=GANTI_PLACE_ID">Write a review on Google Maps</a>
-        </div>
-        <form class="form" id="vform" style="max-width:560px;border-color:var(--ink)">
-            <b>Write a review</b>
-            <div class="row">
-                <label>Favorite menu<select id="vitem"></select></label>
-                <label>Stars
-                    <select id="vstar">
-                        <option>5</option>
-                        <option>4</option>
-                        <option>3</option>
-                        <option>2</option>
-                        <option>1</option>
-                    </select>
-                </label>
+<!-- Section 5: Ulasan Pengunjung (#reviews) -->
+<section id="reviews" class="py-16 md:py-20 bg-light-surface-container-low border-b border-light-outline-variant">
+    <div class="max-w-6xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md nubek-reveal">
+            <div>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+                    Reviews
+                </h2>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-1">
+                    Cerita jujur dari teman-teman yang sudah mampir ngopi &amp; WFC di Sanur Kaja.
+                </p>
             </div>
-            <label>Your story<textarea id="vtext" rows="3" required></textarea></label>
-            <button class="btn" type="submit">Send review</button>
-        </form>
+            <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+                <a href="https://www.google.com/maps/search/?api=1&query=Nubek+Coffee+Sanur+Kaja" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full border-2 border-light-on-surface bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-150">
+                    <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">star_rate</span>
+                    <span>Lihat Google Reviews</span>
+                </a>
+                <a href="{{ route('login') }}" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full border-2 border-light-on-surface bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-150">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rate_review</span>
+                    <span>Tulis Ulasan</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- 3 Published Visitor Reviews -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch nubek-reveal">
+            <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border-2 border-light-on-surface shadow-[4px_4px_0_#1A1A16] flex flex-col justify-between gap-gutter-md h-full transition-transform duration-150 hover:-translate-y-0.5">
+                <div class="flex flex-col gap-gutter-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1 font-mono text-mono-md text-light-primary">
+                            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>5.0
+                        </span>
+                        <span class="font-accent text-accent-sm text-light-primary">wfc friendly</span>
+                    </div>
+                    <p class="font-body text-body-md text-light-on-surface text-pretty">
+                        "Tempatnya tenang banget di dalam gang, cocok buat WFC pagi-pagi sambil minum matcha latte dan croissant hangat."
+                    </p>
+                </div>
+                <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                    <span class="font-title text-title-md text-light-on-surface">Nadya Pratiwi</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Uji Matcha Latte</span>
+                </footer>
+            </article>
+
+            <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border-2 border-light-on-surface shadow-[4px_4px_0_#1A1A16] flex flex-col justify-between gap-gutter-md h-full transition-transform duration-150 hover:-translate-y-0.5">
+                <div class="flex flex-col gap-gutter-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1 font-mono text-mono-md text-light-primary">
+                            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>5.0
+                        </span>
+                        <span class="font-accent text-accent-sm text-light-primary">harga ramah</span>
+                    </div>
+                    <p class="font-body text-body-md text-light-on-surface text-pretty">
+                        "Kopi susu aren-nya balance, nggak kemanisan. Area courtyard sore hari adem banget buat ngobrol santai."
+                    </p>
+                </div>
+                <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                    <span class="font-title text-title-md text-light-on-surface">Raka Mahendra</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Es Kopi Susu</span>
+                </footer>
+            </article>
+
+            <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border-2 border-light-on-surface shadow-[4px_4px_0_#1A1A16] flex flex-col justify-between gap-gutter-md h-full transition-transform duration-150 hover:-translate-y-0.5">
+                <div class="flex flex-col gap-gutter-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1 font-mono text-mono-md text-light-primary">
+                            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>5.0
+                        </span>
+                        <span class="font-accent text-accent-sm text-light-primary">tenang &amp; cozy</span>
+                    </div>
+                    <p class="font-body text-body-md text-light-on-surface text-pretty">
+                        "Hidden gem Sanur Kaja! Harga mahasiswa tapi rasanya niat banget. Colokan banyak dan Wi-Fi stabil buat meeting."
+                    </p>
+                </div>
+                <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                    <span class="font-title text-title-md text-light-on-surface">Sinta Dewi</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Chicken Katsu Don</span>
+                </footer>
+            </article>
+        </div>
     </div>
 </section>

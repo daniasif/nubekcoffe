@@ -2,8 +2,179 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    /* Colors - Light */
+    --color-light-primary: #285A19;
+    --color-light-on-primary: #EEEBDD;
+    --color-light-primary-container: #285A19;
+    --color-light-on-primary-container: #EEEBDD;
+    --color-light-secondary: #1A1A16;
+    --color-light-on-secondary: #EEEBDD;
+    --color-light-secondary-container: #DCE6CE;
+    --color-light-on-secondary-container: #1A2E12;
+    --color-light-tertiary: #3A6B29;
+    --color-light-on-tertiary: #EEEBDD;
+    --color-light-tertiary-container: #E5E2D2;
+    --color-light-on-tertiary-container: #1A1A16;
+    --color-light-error: #B3402A;
+    --color-light-on-error: #FFFFFF;
+    --color-light-error-container: #F9DDD6;
+    --color-light-on-error-container: #7A2212;
+    --color-light-background: #EEEBDD;
+    --color-light-on-background: #1A1A16;
+    --color-light-surface: #EEEBDD;
+    --color-light-surface-dim: #E2DEC9;
+    --color-light-surface-bright: #F7F5EC;
+    --color-light-surface-container-lowest: #F7F5EC;
+    --color-light-surface-container-low: #F3F0E4;
+    --color-light-surface-container: #E9E5D5;
+    --color-light-surface-container-high: #E1DDD0;
+    --color-light-surface-container-highest: #D8D4C5;
+    --color-light-on-surface: #1A1A16;
+    --color-light-surface-variant: #E3DFCF;
+    --color-light-on-surface-variant: #5B5A50;
+    --color-light-outline: #7A786B;
+    --color-light-outline-variant: #C9C5B5;
+    --color-light-inverse-surface: #1A1A16;
+    --color-light-inverse-on-surface: #EEEBDD;
+    --color-light-inverse-primary: #8DD97A;
+
+    /* Fonts */
+    --font-display: "Schoolbell", sans-serif;
+    --font-headline: "Schoolbell", sans-serif;
+    --font-title: "League Spartan", sans-serif;
+    --font-accent: "Schoolbell", sans-serif;
+    --font-body: "League Spartan", sans-serif;
+    --font-label: "League Spartan", sans-serif;
+    --font-mono: "Source Code Pro", monospace;
+
+    /* Spacing */
+    --spacing-gutter-xs: 4px;
+    --spacing-gutter-sm: 8px;
+    --spacing-gutter-md: 16px;
+    --spacing-gutter-lg: 24px;
+    --spacing-gutter-xl: 32px;
+    --spacing-section: 64px;
+    --spacing-page-margin: 24px;
+
+    /* Typography */
+    --text-display-lg: 54px;
+    --text-display-lg--line-height: 58px;
+    --text-display-lg-mobile: 36px;
+    --text-display-lg-mobile--line-height: 40px;
+    --text-headline-lg: 44px;
+    --text-headline-lg--line-height: 48px;
+    --text-headline-lg-mobile: 32px;
+    --text-headline-lg-mobile--line-height: 36px;
+    --text-headline-md: 28px;
+    --text-headline-md--line-height: 34px;
+    --text-title-lg: 20px;
+    --text-title-lg--line-height: 26px;
+    --text-title-md: 17px;
+    --text-title-md--line-height: 22px;
+    --text-accent-md: 20px;
+    --text-accent-md--line-height: 26px;
+    --text-accent-sm: 16px;
+    --text-accent-sm--line-height: 22px;
+    --text-body-lg: 18px;
+    --text-body-lg--line-height: 26px;
+    --text-body-md: 16px;
+    --text-body-md--line-height: 24px;
+    --text-body-sm: 14px;
+    --text-body-sm--line-height: 20px;
+    --text-label-lg: 15px;
+    --text-label-lg--line-height: 20px;
+    --text-label-sm: 12px;
+    --text-label-sm--line-height: 16px;
+    --text-mono-md: 14px;
+    --text-mono-md--line-height: 20px;
+}
+
+html {
+    scroll-padding-top: 5.5rem;
+}
+
+/* Material Symbols */
+.material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+}
+
+/* Marquee */
+@keyframes nubek-marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+}
+
+.nubek-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: nubek-marquee 26s linear infinite;
+}
+
+.nubek-marquee-track:hover {
+    animation-play-state: paused;
+}
+
+/* Smooth Scroll Reveal Animations */
+.nubek-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.nubek-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Smooth Carousel */
+.nubek-carousel-track {
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.nubek-carousel-slide {
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+}
+
+/* Chatbot Widget Animation */
+@keyframes nubek-float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+}
+
+.nubek-chatbot-fab {
+    animation: nubek-float 3.5s ease-in-out infinite;
+}
+
+.nubek-chatbot-panel {
+    transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: bottom right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nubek-marquee-track,
+    .nubek-chatbot-fab {
+        animation: none;
+    }
+    .nubek-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .nubek-carousel-track,
+    .nubek-carousel-slide {
+        transition: none;
+    }
 }
