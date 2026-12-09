@@ -818,10 +818,13 @@ body[data-view=masuk] footer { display: none; }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 24px;
   padding: 20px 14px;
   position: sticky;
   top: 66px;
-  height: calc(100dvh - 66px);
+  align-self: flex-start;
+  max-height: calc(100dvh - 66px);
+  overflow-y: auto;
   z-index: 30;
 }
 .stitch-aside-top { display: flex; flex-direction: column; gap: 22px; }
@@ -965,6 +968,19 @@ body[data-view=masuk] footer { display: none; }
 }
 .view.admin.ui-scope .gal-preview,
 .view.admin.ui-scope .gal-thumb { border-radius: 12px; border-width: 1.5px; border-color: rgba(26, 26, 22, .16); }
+.view.admin.ui-scope h3 {
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -.01em;
+}
+body[data-view=admin]:has(.stitch-shell) footer {
+  padding: 12px 0;
+  font-size: .86rem;
+}
+body[data-view=admin]:has(.stitch-shell) footer .logo {
+  width: 92px;
+}
 
 @media (max-height: 620px) {
   .view.masuk.ui-scope .auth { height: auto; overflow: visible; }
