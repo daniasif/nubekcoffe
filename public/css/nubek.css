@@ -975,6 +975,27 @@ nav.stitch-nav {
   color: var(--on-green);
   border-color: var(--green);
 }
+.view.admin.ui-scope .tog button {
+  border: 1.5px solid rgba(26, 26, 22, .2);
+  background: #faf8f1;
+  color: var(--ink);
+  padding: 5px 12px;
+  font-weight: 600;
+}
+.view.admin.ui-scope .tog button.on {
+  background: var(--green);
+  color: var(--on-green);
+  border-color: var(--green);
+}
+.view.admin.ui-scope .badge { border-width: 1.5px; border-color: rgba(26, 26, 22, .22); }
+.view.admin.ui-scope .admin-card .card {
+  margin: 0 !important;
+  background: #faf8f1;
+  border-radius: 12px;
+  box-shadow: none;
+  padding: 12px 14px;
+}
+#ares, #amenu { display: grid; gap: 10px; }
 .view.admin.ui-scope .gal-preview,
 .view.admin.ui-scope .gal-thumb { border-radius: 12px; border-width: 1.5px; border-color: rgba(26, 26, 22, .16); }
 .view.admin.ui-scope h3 {

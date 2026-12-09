@@ -12,7 +12,7 @@
                 'heading' => 'Admin gallery',
                 'subtitle' => 'Curate photos, reorder active slides, and keep Corners of Nubek updated.',
                 'previewHref' => route('home') . '#beranda',
-                'previewLabel' => 'View on site',
+                'previewLabel' => 'Preview gallery',
             ])
             <div class="stitch-body">
                 <div class="stats" id="galStats"></div>

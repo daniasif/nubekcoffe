@@ -12,7 +12,7 @@
                 'heading' => 'Admin settings',
                 'subtitle' => 'Manage WhatsApp contact, Instagram, operating hours, live seat status, and store story.',
                 'previewHref' => route('home') . '#lokasi',
-                'previewLabel' => 'View on site',
+                'previewLabel' => 'Preview location',
             ])
             <div class="stitch-body">
                 <div class="stats" id="setStats"></div>

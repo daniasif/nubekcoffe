@@ -1401,6 +1401,10 @@ const ID = {
   "Updates sync directly with the public home page & booking hours.": "Perubahan langsung tersinkron ke beranda publik & jam reservasi.",
   "Moderate customer reviews, filter by rating, and publish short replies from Nubek.": "Moderasi ulasan pelanggan, filter per bintang, dan balas ulasan dari kedai.",
   "Curate photos, reorder active slides, and keep Corners of Nubek updated.": "Kelola foto, atur urutan slide aktif, dan perbarui galeri Corners of Nubek.",
+  "Preview menu": "Pratinjau menu",
+  "Preview location": "Pratinjau lokasi",
+  "Preview reviews": "Pratinjau ulasan",
+  "Preview gallery": "Pratinjau galeri",
 };
 
 const RX = [

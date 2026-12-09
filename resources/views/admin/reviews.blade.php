@@ -12,7 +12,7 @@
                 'heading' => 'Admin reviews',
                 'subtitle' => 'Moderate customer reviews, filter by rating, and publish short replies from Nubek.',
                 'previewHref' => route('home') . '#review',
-                'previewLabel' => 'View on site',
+                'previewLabel' => 'Preview reviews',
             ])
             <div class="stitch-body">
                 <div class="stats" id="revStats"></div>
