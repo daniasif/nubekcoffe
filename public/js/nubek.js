@@ -593,7 +593,7 @@ function drawAdminSettings() {
       <div class="live-row"><span>WhatsApp</span><a href="https://wa.me/${esc(S.wa)}" target="_blank" rel="noopener">wa.me/${esc(S.wa)}</a></div>
       <div class="live-row"><span>Instagram</span><b>@${esc(S.ig)}</b></div>
       <div class="live-row"><span>Seat availability</span><span class="badge Active">${wfcLabel(S.wfc)}</span></div>
-      <div class="live-row"><span>Story</span><small>${S.story ? 'Custom story active' : 'Default story active'}</small></div>
+      <div class="live-row"><span>Story</span><small>${S.story ? esc(S.story.slice(0, 60) + (S.story.length > 60 ? '…' : '')) : 'Default story active'}</small></div>
     `;
   }
   if ($('#setClosedList')) {
@@ -1083,7 +1083,9 @@ if ($('#galAdminList')) {
       $('#galFormTitle').textContent = 'Edit gallery photo';
       $('#galSubmit').textContent = 'Update photo';
       $('#galCancel').style.display = '';
+      if ($('#galMsg')) $('#galMsg').textContent = '';
       drawAdminGallery();
+      $('#galForm').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       $('#galTitle').focus();
       return;
     }
@@ -1547,7 +1549,19 @@ function authUI() {
   $('#auRoleL').style.display = reg ? 'none' : 'grid';
   if ($('#auForgot')) $('#auForgot').style.display = reg ? 'none' : 'inline-block';
   if ($('#auDemoAdmin')) $('#auDemoAdmin').classList.toggle('demo-highlight', !reg && needsAdmin);
-  if ($('#auPass')) $('#auPass').setAttribute('autocomplete', reg ? 'new-password' : 'current-password');
+  if ($('#auPass')) {
+    $('#auPass').setAttribute('autocomplete', reg ? 'new-password' : 'current-password');
+    $('#auPass').type = 'password';
+  }
+  if ($('#auPass2')) $('#auPass2').type = 'password';
+  if ($('#auEye')) {
+    $('#auEye').textContent = 'Show';
+    $('#auEye').setAttribute('aria-pressed', 'false');
+  }
+  if ($('#auEye2')) {
+    $('#auEye2').textContent = 'Show';
+    $('#auEye2').setAttribute('aria-pressed', 'false');
+  }
   if ($('#auPassHint')) $('#auPassHint').textContent = 'Minimum 6 characters';
   if ($('#auPass2Hint')) $('#auPass2Hint').textContent = '';
   if (reg && $('#auMail') && ($('#auMail').value === 'user@nubek.id' || $('#auMail').value === 'admin@nubek.id')) {

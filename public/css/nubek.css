@@ -516,7 +516,8 @@ option { background: var(--bg); color: var(--ink); }
 }
 .chip button { border: 0; background: transparent; cursor: pointer; font-weight: 800; color: var(--warn); padding: 0 2px; }
 .rev-admin-card { margin: 10px 0; align-items: start; }
-.rev-admin-card .rev-quote { margin: 6px 0 0; font-family: Schoolbell, cursive; font-size: 1.15rem; line-height: 1.35; }
+.rev-admin-card > div:first-child { flex: 1 1 320px; min-width: 0; }
+.rev-admin-card .rev-quote { margin: 6px 0 0; font-family: Schoolbell, cursive; font-size: 1.15rem; line-height: 1.35; overflow-wrap: anywhere; }
 .rev-reply { margin: 8px 0 0; padding: 7px 10px; border-left: 3px solid var(--green); background: var(--bg); font-size: .9rem; }
 .rev-reply-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
 .rev-reply-form input { flex: 1; min-width: 180px; }
@@ -541,6 +542,7 @@ option { background: var(--bg); color: var(--ink); }
 }
 .gal-actions button.on { background: var(--green); color: var(--on-green); border-color: var(--green); }
 .gal-actions button.danger { color: var(--warn); border-color: var(--warn); }
+.gal-actions button:disabled { opacity: .42; cursor: not-allowed; }
 .auth-meta { display: flex; justify-content: flex-end; }
 .link-btn { border: 0; background: transparent; color: var(--green); font-weight: 700; cursor: pointer; padding: 0; text-decoration: underline; }
 
