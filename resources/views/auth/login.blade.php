@@ -49,6 +49,7 @@
                             <input id="auPass2" type="password" minlength="6" autocomplete="new-password" placeholder="••••••••">
                             <button type="button" id="auEye2" aria-pressed="false">Show</button>
                         </span>
+                        <small class="hint" id="auPass2Hint"></small>
                     </label>
                     <div class="auth-meta">
                         <button type="button" class="link-btn" id="auForgot">Forgot password?</button>

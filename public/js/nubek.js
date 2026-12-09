@@ -79,6 +79,7 @@ const normalizeRev = (r, i) => {
       star: Number(r[3]) || 5,
       status: 'published',
       date: today,
+      reply: '',
     };
   }
   return {
@@ -89,6 +90,7 @@ const normalizeRev = (r, i) => {
     star: Number(r.star) || 5,
     status: r.status === 'hidden' ? 'hidden' : 'published',
     date: r.date || today,
+    reply: String(r.reply || ''),
   };
 };
 
@@ -184,7 +186,7 @@ const img = (i, k, alt) => `<img src="${ph(i, k)}" alt="${alt || ''}" loading="l
 function toast(t) {
   const e = $('#toast');
   if (!e) return;
-  e.textContent = t;
+  e.textContent = lang === 'id' ? trn(t) : t;
   e.classList.add('show');
   clearTimeout(toast.t);
   toast.t = setTimeout(() => e.classList.remove('show'), 3200);
@@ -445,7 +447,7 @@ function drawRevs() {
   if ($('#revs')) {
     const pub = S.revs.filter(r => r.status !== 'hidden');
     $('#revs').innerHTML = pub.map(r =>
-      `<div class="rev"><span class="star">${'★'.repeat(r.star)}${'☆'.repeat(5 - r.star)}</span><q>${esc(r.text)}</q><small>${esc(r.name)} · ${esc(r.item)}</small></div>`
+      `<div class="rev"><span class="star">${'★'.repeat(r.star)}${'☆'.repeat(5 - r.star)}</span><q>${esc(r.text)}</q>${r.reply ? `<p class="rev-reply"><b>Nubek:</b> ${esc(r.reply)}</p>` : ''}<small>${esc(r.name)} · ${esc(r.item)}</small></div>`
     ).join('');
   }
 }
@@ -573,12 +575,25 @@ function drawAdminSettings() {
   $('#setClose').value = String(S.hours.close);
   $('#setWfc').value = S.wfc;
   $('#setStory').value = S.story;
+  if ($('#setCloseDate')) $('#setCloseDate').min = today;
   syncSettingPreviews();
   if ($('#setStats')) {
     $('#setStats').innerHTML = `
       <div class="stat"><b>${pad(S.hours.open)}.00–${pad(S.hours.close)}.00</b>Opening hours</div>
       <div class="stat"><b>${S.closed.length}</b>Closed dates</div>
       <div class="stat"><b>${wfcLabel(S.wfc)}</b>Live seat status</div>
+    `;
+  }
+  if ($('#setLivePreview')) {
+    const now = new Date();
+    const isOpen = now.getDay() != 1 && !S.closed.includes(iso(now)) && now.getHours() >= S.hours.open && now.getHours() < S.hours.close;
+    $('#setLivePreview').innerHTML = `
+      <div class="live-row"><span>Status now</span><span class="badge ${isOpen ? 'Active' : 'Archived'}">${isOpen ? 'Open now' : 'Closed now'}</span></div>
+      <div class="live-row"><span>Hours</span><b>Tue–Sun · ${pad(S.hours.open)}.00–${pad(S.hours.close)}.00</b></div>
+      <div class="live-row"><span>WhatsApp</span><a href="https://wa.me/${esc(S.wa)}" target="_blank" rel="noopener">wa.me/${esc(S.wa)}</a></div>
+      <div class="live-row"><span>Instagram</span><b>@${esc(S.ig)}</b></div>
+      <div class="live-row"><span>Seat availability</span><span class="badge Active">${wfcLabel(S.wfc)}</span></div>
+      <div class="live-row"><span>Story</span><small>${S.story ? 'Custom story active' : 'Default story active'}</small></div>
     `;
   }
   if ($('#setClosedList')) {
@@ -588,8 +603,20 @@ function drawAdminSettings() {
   }
 }
 if ($('#setForm')) {
+  const checkHoursInline = () => {
+    const msg = $('#setMsg');
+    if (!msg) return;
+    if (+$('#setOpen').value >= +$('#setClose').value) {
+      msg.className = 'msg';
+      msg.textContent = 'Closing hour must be later than opening hour.';
+    } else if (msg.textContent === 'Closing hour must be later than opening hour.') {
+      msg.textContent = '';
+    }
+  };
   $('#setWa').oninput = syncSettingPreviews;
   $('#setIg').oninput = syncSettingPreviews;
+  $('#setOpen').onchange = checkHoursInline;
+  $('#setClose').onchange = checkHoursInline;
   $('#setForm').onsubmit = e => {
     e.preventDefault();
     const wa = normalizeWa($('#setWa').value);
@@ -625,14 +652,14 @@ if ($('#setCloseAdd')) {
   $('#setCloseAdd').onclick = () => {
     const val = $('#setCloseDate').value;
     if (!val) return toast('Pick a closure date first');
-    if (!S.closed.includes(val)) {
-      S.closed.push(val);
-      S.closed.sort();
-      saveState();
-      drawAdminSettings();
-      drawHours();
-      drawSlots();
-    }
+    if (val < today) return toast('Pick today or a future date');
+    if (S.closed.includes(val)) return toast('Date is already in closure list');
+    S.closed.push(val);
+    S.closed.sort();
+    saveState();
+    drawAdminSettings();
+    drawHours();
+    drawSlots();
     $('#setCloseDate').value = '';
     toast('Closure date added');
   };
@@ -693,8 +720,11 @@ if ($('#setReset')) {
 
 /* admin reviews */
 let revFilter = 'all';
+let revStarFilter = 'all';
+let revSort = 'newest';
 let revQuery = '';
 let revDelConfirm = null;
+let revReplyOpenId = null;
 function drawAdminReviews() {
   if (!$('#revAdminList')) return;
   const pubCount = S.revs.filter(r => r.status !== 'hidden').length;
@@ -710,24 +740,33 @@ function drawAdminReviews() {
     `;
   }
   const q = revQuery.trim().toLowerCase();
-  const list = S.revs.filter(r => {
+  let list = S.revs.filter(r => {
     if (revFilter === 'published' && r.status === 'hidden') return false;
     if (revFilter === 'hidden' && r.status !== 'hidden') return false;
-    if (q && !(r.name + ' ' + r.item + ' ' + r.text).toLowerCase().includes(q)) return false;
+    if (revStarFilter === '5' && r.star !== 5) return false;
+    if (revStarFilter === '4' && r.star !== 4) return false;
+    if (revStarFilter === 'low' && r.star > 3) return false;
+    if (q && !(r.name + ' ' + r.item + ' ' + r.text + ' ' + (r.reply || '')).toLowerCase().includes(q)) return false;
     return true;
   });
+  if (revSort === 'high') list = [...list].sort((a, b) => b.star - a.star);
+  if (revSort === 'low') list = [...list].sort((a, b) => a.star - b.star);
   $('#revAdminList').innerHTML = list.length
     ? list.map(r => {
       const isHidden = r.status === 'hidden';
       const confirming = String(revDelConfirm) === String(r.id);
+      const replying = String(revReplyOpenId) === String(r.id);
       return `<div class="card rev-admin-card">
         <div>
           <span class="star">${'★'.repeat(r.star)}${'☆'.repeat(5 - r.star)}</span>
           <b>${esc(r.name)}</b> · ${esc(r.item)} · <small>${esc(r.date || today)}</small>
           <p class="rev-quote">“${esc(r.text)}”</p>
+          ${r.reply ? `<p class="rev-reply"><b>Reply:</b> ${esc(r.reply)}</p>` : ''}
+          ${replying ? `<form class="rev-reply-form" data-rr-form="${r.id}"><input type="text" name="reply" value="${esc(r.reply || '')}" placeholder="Write a short shop reply..."><button class="btn sm" type="submit">Save reply</button></form>` : ''}
         </div>
         <span class="badge ${isHidden ? 'Hidden' : 'Published'}">${isHidden ? 'Hidden' : 'Published'}</span>
         <span class="tog">
+          <button type="button" data-rr="${r.id}">${r.reply ? 'Edit reply' : 'Reply'}</button>
           <button type="button" class="${!isHidden ? 'on' : ''}" data-rt="${r.id}">${isHidden ? 'Publish' : 'Hide'}</button>
           <button type="button" data-rd="${r.id}">${confirming ? 'Confirm delete' : 'Delete'}</button>
         </span>
@@ -744,6 +783,18 @@ if ($('#revFilter')) {
     drawAdminReviews();
   };
 }
+if ($('#revStarFilter')) {
+  $('#revStarFilter').onchange = () => {
+    revStarFilter = $('#revStarFilter').value;
+    drawAdminReviews();
+  };
+}
+if ($('#revSort')) {
+  $('#revSort').onchange = () => {
+    revSort = $('#revSort').value;
+    drawAdminReviews();
+  };
+}
 if ($('#revSearch')) {
   $('#revSearch').oninput = () => {
     revQuery = $('#revSearch').value;
@@ -751,7 +802,31 @@ if ($('#revSearch')) {
   };
 }
 if ($('#revAdminList')) {
+  $('#revAdminList').onsubmit = e => {
+    const form = e.target.closest('[data-rr-form]');
+    if (!form) return;
+    e.preventDefault();
+    const target = S.revs.find(r => String(r.id) === String(form.dataset.rrForm));
+    if (target) {
+      target.reply = form.elements.reply.value.trim();
+      revReplyOpenId = null;
+      saveState();
+      drawAdminReviews();
+      drawRevs();
+      toast(target.reply ? 'Reply saved' : 'Reply cleared');
+    }
+  };
   $('#revAdminList').onclick = e => {
+    const rep = e.target.closest('[data-rr]');
+    if (rep) {
+      const id = rep.dataset.rr;
+      revReplyOpenId = String(revReplyOpenId) === String(id) ? null : id;
+      revDelConfirm = null;
+      drawAdminReviews();
+      const inp = $('#revAdminList input[name="reply"]');
+      if (inp) inp.focus();
+      return;
+    }
     const tog = e.target.closest('[data-rt]');
     if (tog) {
       const target = S.revs.find(r => String(r.id) === String(tog.dataset.rt));
@@ -822,6 +897,13 @@ function resetGalForm() {
   $('#galSubmit').textContent = 'Add photo';
   $('#galCancel').style.display = 'none';
 }
+function filteredGallery() {
+  return S.gallery.filter(g => {
+    if (galFilter === 'active') return g.status === 'active';
+    if (galFilter === 'archived') return g.status !== 'active';
+    return true;
+  });
+}
 function drawAdminGallery() {
   if (!$('#galAdminList')) return;
   const activeCount = S.gallery.filter(g => g.status === 'active').length;
@@ -833,17 +915,15 @@ function drawAdminGallery() {
       <div class="stat"><b>${S.gallery.length}</b>Total photos</div>
     `;
   }
-  const items = S.gallery.filter(g => {
-    if (galFilter === 'active') return g.status === 'active';
-    if (galFilter === 'archived') return g.status !== 'active';
-    return true;
-  });
+  const items = filteredGallery();
+  const editingId = $('#galEditId') ? $('#galEditId').value : '';
   $('#galAdminList').innerHTML = items.length
-    ? items.map(g => {
+    ? items.map((g, pos) => {
       const idx = S.gallery.findIndex(x => String(x.id) === String(g.id));
       const active = g.status === 'active';
       const confirming = String(galDelConfirm) === String(g.id);
-      return `<div class="card gal-item">
+      const isEditing = editingId && String(editingId) === String(g.id);
+      return `<div class="card gal-item${isEditing ? ' is-editing' : ''}">
         <div class="gal-thumb"><img src="${esc(g.src)}" alt="${esc(g.title)}"></div>
         <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
           <div>
@@ -853,8 +933,8 @@ function drawAdminGallery() {
           <span class="badge ${active ? 'Active' : 'Archived'}">${active ? 'Active' : 'Archived'}</span>
         </div>
         <div class="gal-actions">
-          <button type="button" data-gm="up|${g.id}" ${idx === 0 ? 'disabled' : ''}>Up</button>
-          <button type="button" data-gm="down|${g.id}" ${idx === S.gallery.length - 1 ? 'disabled' : ''}>Down</button>
+          <button type="button" data-gm="up|${g.id}" ${pos === 0 ? 'disabled' : ''}>Up</button>
+          <button type="button" data-gm="down|${g.id}" ${pos === items.length - 1 ? 'disabled' : ''}>Down</button>
           <button type="button" data-ge="${g.id}">Edit</button>
           <button type="button" class="${active ? 'on' : ''}" data-gt="${g.id}">${active ? 'Archive' : 'Show'}</button>
           <button type="button" class="danger" data-gd="${g.id}">${confirming ? 'Confirm' : 'Delete'}</button>
@@ -863,10 +943,20 @@ function drawAdminGallery() {
     }).join('')
     : '<div class="card"><span class="hint">No photos in this filter.</span></div>';
 }
+if ($('#galImgPreview')) {
+  $('#galImgPreview').onerror = () => {
+    $('#galImgPreview').src = '/assets/images/hero_cozy_cafe.jpg';
+    if ($('#galMsg')) {
+      $('#galMsg').className = 'msg';
+      $('#galMsg').textContent = 'Could not load image file';
+    }
+  };
+}
 if ($('#galPreset')) {
   $('#galPreset').onchange = () => {
     if ($('#galPreset').value !== 'custom') {
       galCustomData = '';
+      if ($('#galFile')) $('#galFile').value = '';
       $('#galImgPreview').src = $('#galPreset').value;
     } else if (galCustomData) {
       $('#galImgPreview').src = galCustomData;
@@ -881,7 +971,13 @@ if ($('#galFile')) {
       galCustomData = await resizeImageFile(file);
       $('#galPreset').value = 'custom';
       $('#galImgPreview').src = galCustomData;
+      if ($('#galMsg')) $('#galMsg').textContent = '';
     } catch (err) {
+      $('#galFile').value = '';
+      if ($('#galMsg')) {
+        $('#galMsg').className = 'msg';
+        $('#galMsg').textContent = 'Could not load image file';
+      }
       toast('Could not load image file');
     }
   };
@@ -890,6 +986,7 @@ if ($('#galCancel')) {
   $('#galCancel').onclick = () => {
     resetGalForm();
     if ($('#galMsg')) $('#galMsg').textContent = '';
+    drawAdminGallery();
   };
 }
 if ($('#galForm')) {
@@ -950,14 +1047,19 @@ if ($('#galAdminList')) {
     const mv = e.target.closest('[data-gm]');
     if (mv) {
       const [dir, id] = mv.dataset.gm.split('|');
-      const idx = S.gallery.findIndex(g => String(g.id) === String(id));
-      const swap = dir === 'up' ? idx - 1 : idx + 1;
-      if (idx >= 0 && swap >= 0 && swap < S.gallery.length) {
-        [S.gallery[idx], S.gallery[swap]] = [S.gallery[swap], S.gallery[idx]];
-        galDelConfirm = null;
-        saveState();
-        drawAdminGallery();
-        drawMedia();
+      const visible = filteredGallery();
+      const visPos = visible.findIndex(g => String(g.id) === String(id));
+      const targetVisPos = dir === 'up' ? visPos - 1 : visPos + 1;
+      if (visPos >= 0 && targetVisPos >= 0 && targetVisPos < visible.length) {
+        const idx = S.gallery.findIndex(g => String(g.id) === String(visible[visPos].id));
+        const swap = S.gallery.findIndex(g => String(g.id) === String(visible[targetVisPos].id));
+        if (idx >= 0 && swap >= 0) {
+          [S.gallery[idx], S.gallery[swap]] = [S.gallery[swap], S.gallery[idx]];
+          galDelConfirm = null;
+          saveState();
+          drawAdminGallery();
+          drawMedia();
+        }
       }
       return;
     }
@@ -981,6 +1083,7 @@ if ($('#galAdminList')) {
       $('#galFormTitle').textContent = 'Edit gallery photo';
       $('#galSubmit').textContent = 'Update photo';
       $('#galCancel').style.display = '';
+      drawAdminGallery();
       $('#galTitle').focus();
       return;
     }
@@ -1224,6 +1327,70 @@ const ID = {
   "Confirm password": "Konfirmasi kata sandi",
   "Forgot password?": "Lupa kata sandi?",
   "Quick demo fill": "Isi cepat akun demo",
+  "Opening hours": "Jam operasional",
+  "Closed dates": "Tanggal libur",
+  "Live store preview": "Pratinjau info kedai",
+  "Status now": "Status sekarang",
+  "Open now": "Buka sekarang",
+  "Closed now": "Sedang tutup",
+  "Hours": "Jam buka",
+  "Seat availability": "Ketersediaan kursi",
+  "Custom story active": "Cerita kustom aktif",
+  "Default story active": "Cerita default aktif",
+  "Leave blank to use the default story, or write a custom story...": "Kosongkan untuk memakai cerita default, atau tulis cerita kustom...",
+  "Blocked dates cannot be selected on the reservation calendar.": "Tanggal yang diblokir tidak bisa dipilih di kalender reservasi.",
+  "No special closure dates set.": "Belum ada tanggal libur khusus.",
+  "Click again within 4s to confirm.": "Klik lagi dalam 4 detik untuk konfirmasi.",
+  "Restore default menu flags, reservations, reviews, gallery slides, and store info stored in this browser.": "Kembalikan status menu, reservasi, ulasan, galeri, dan info kedai ke bawaan awal di browser ini.",
+  "Pick a closure date first": "Pilih tanggal libur dulu",
+  "Pick today or a future date": "Pilih hari ini atau tanggal mendatang",
+  "Date is already in closure list": "Tanggal sudah ada di daftar libur",
+  "Closure date added": "Tanggal libur ditambahkan",
+  "Closure date removed": "Tanggal libur dihapus",
+  "Enter a valid WhatsApp number.": "Masukkan nomor WhatsApp yang valid.",
+  "Closing hour must be later than opening hour.": "Jam tutup harus lebih malam dari jam buka.",
+  "All stars": "Semua bintang",
+  "5 stars": "5 bintang",
+  "4 stars": "4 bintang",
+  "3 stars or lower": "3 bintang atau kurang",
+  "Newest": "Terbaru",
+  "Highest rating": "Rating tertinggi",
+  "Lowest rating": "Rating terendah",
+  "Reply": "Balas",
+  "Edit reply": "Edit balasan",
+  "Save reply": "Simpan balasan",
+  "Write a short shop reply...": "Tulis balasan singkat dari kedai...",
+  "Reply saved": "Balasan disimpan",
+  "Reply cleared": "Balasan dihapus",
+  "Review hidden": "Ulasan disembunyikan",
+  "Review published": "Ulasan ditampilkan",
+  "Review deleted": "Ulasan dihapus",
+  "No reviews match your filter.": "Tidak ada ulasan yang cocok dengan filter.",
+  "Uploaded photos are resized locally so they fit browser storage.": "Foto yang diunggah diperkecil otomatis agar muat di penyimpanan browser.",
+  "No photos in this filter.": "Belum ada foto di filter ini.",
+  "Up": "Naik",
+  "Down": "Turun",
+  "Edit": "Edit",
+  "Archive": "Arsipkan",
+  "Confirm": "Konfirmasi",
+  "Photo added": "Foto ditambahkan",
+  "Photo updated": "Foto diperbarui",
+  "Photo activated": "Foto diaktifkan",
+  "Photo archived": "Foto diarsipkan",
+  "Photo deleted": "Foto dihapus",
+  "Could not load image file": "Gagal memuat file gambar",
+  "Enter a caption first.": "Isi judul foto terlebih dahulu.",
+  "Pick a shop photo or upload an image.": "Pilih foto kedai atau unggah gambar.",
+  "Passwords match": "Kata sandi cocok",
+  "Passwords do not match": "Kata sandi belum cocok",
+  "Password ready": "Kata sandi memenuhi syarat",
+  "Please enter your name.": "Silakan masukkan nama kamu.",
+  "Please enter a valid email address.": "Silakan masukkan alamat email yang valid.",
+  "Password must be at least 6 characters.": "Kata sandi minimal 6 karakter.",
+  "Password confirmation does not match.": "Konfirmasi kata sandi tidak cocok.",
+  "Enter your email above to receive a reset link.": "Masukkan email di atas untuk menerima tautan reset.",
+  "Demo Admin filled. Click Sign in.": "Akun Demo Admin terisi. Klik Masuk.",
+  "Demo User filled. Click Sign in.": "Akun Demo User terisi. Klik Masuk.",
 };
 
 const RX = [
@@ -1357,13 +1524,22 @@ function authUI() {
   const pending = readJSON(sessionStorage, PENDING_KEY, null);
   const redir = readJSON(sessionStorage, AUTH_REDIRECT_KEY, null);
   const note = (pending && pending.noteMsg) || (redir && redir.noteMsg) || '';
+  const needsAdmin = Boolean(redir && redir.ret && redir.ret.includes('/admin'));
   $('#auTitle').textContent = reg ? 'Create account' : 'Welcome back';
   $('#auBtn').textContent = reg ? 'Create account' : 'Sign in';
   $('#auNameL').style.display = reg ? 'grid' : 'none';
   if ($('#auPass2L')) $('#auPass2L').style.display = reg ? 'grid' : 'none';
   $('#auRoleL').style.display = reg ? 'none' : 'grid';
   if ($('#auForgot')) $('#auForgot').parentElement.style.display = reg ? 'none' : 'flex';
+  if ($('#auDemoAdmin')) $('#auDemoAdmin').classList.toggle('demo-highlight', !reg && needsAdmin);
   if ($('#auPass')) $('#auPass').setAttribute('autocomplete', reg ? 'new-password' : 'current-password');
+  if ($('#auPassHint')) $('#auPassHint').textContent = 'Minimum 6 characters';
+  if ($('#auPass2Hint')) $('#auPass2Hint').textContent = '';
+  if (reg && $('#auMail') && ($('#auMail').value === 'user@nubek.id' || $('#auMail').value === 'admin@nubek.id')) {
+    $('#auMail').value = '';
+    if ($('#auPass')) $('#auPass').value = '';
+    if ($('#auPass2')) $('#auPass2').value = '';
+  }
   $('#auTabIn').classList.toggle('on', !reg);
   $('#auTabUp').classList.toggle('on', reg);
   $('#auNote').textContent = note || 'Sign in to book a spot and write reviews.';
@@ -1372,6 +1548,20 @@ function authUI() {
 }
 if ($('#auTabIn')) $('#auTabIn').onclick = () => { reg = false; authUI(); };
 if ($('#auTabUp')) $('#auTabUp').onclick = () => { reg = true; authUI(); };
+function updateAuthLiveHints() {
+  const pass = $('#auPass') ? $('#auPass').value : '';
+  const hint = $('#auPassHint');
+  if (hint) {
+    hint.textContent = !pass ? 'Minimum 6 characters' : (pass.length >= 6 ? 'Password ready' : 'Password must be at least 6 characters.');
+  }
+  const pass2 = $('#auPass2') ? $('#auPass2').value : '';
+  const hint2 = $('#auPass2Hint');
+  if (hint2) {
+    hint2.textContent = !reg || !pass2 ? '' : (pass2 === pass ? 'Passwords match' : 'Passwords do not match');
+  }
+}
+if ($('#auPass')) $('#auPass').oninput = updateAuthLiveHints;
+if ($('#auPass2')) $('#auPass2').oninput = updateAuthLiveHints;
 function toggleEye(inputEl, btnEl) {
   if (!inputEl || !btnEl) return;
   const show = inputEl.type === 'password';

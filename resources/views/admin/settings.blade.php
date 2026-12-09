@@ -62,7 +62,7 @@
 
                 <label for="setStory">
                     <span>Nubek story</span>
-                    <textarea id="setStory" rows="4" placeholder="Short story about Nubek Coffee..."></textarea>
+                    <textarea id="setStory" rows="4" placeholder="Leave blank to use the default story, or write a custom story..."></textarea>
                 </label>
 
                 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
@@ -72,6 +72,11 @@
             </form>
 
             <div class="admin-stack">
+                <div class="card admin-card">
+                    <h3>Live store preview</h3>
+                    <div class="live-preview" id="setLivePreview"></div>
+                </div>
+
                 <div class="card admin-card">
                     <h3>Special closure dates</h3>
                     <p class="hint">Blocked dates cannot be selected on the reservation calendar.</p>
