@@ -8,7 +8,7 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-light-secondary-container inline-block animate-pulse" aria-hidden="true"></span>
                 <div>
                     <p class="font-title text-title-md leading-tight">Nubek Assistant</p>
-                    <p class="font-body text-body-sm text-light-on-primary/80 leading-tight">Online • Menu &amp; Reservasi</p>
+                    <p id="chatbot-subtitle" class="font-body text-body-sm text-light-on-primary/80 leading-tight">Online • Menu &amp; Reservasi</p>
                 </div>
             </div>
             <button id="chatbot-close" type="button" aria-label="Tutup chat" class="w-8 h-8 rounded-full border border-light-on-primary/40 inline-flex items-center justify-center hover:bg-light-on-primary/15 transition-colors">
@@ -19,7 +19,7 @@
         <!-- Messages -->
         <div id="chatbot-messages" class="p-4 h-72 overflow-y-auto flex flex-col gap-3 bg-light-surface-container-low">
             <div class="self-start max-w-[85%] rounded-lg rounded-tl-none border-2 border-light-on-surface bg-light-surface-container-lowest px-3.5 py-2.5">
-                <p class="font-body text-body-sm text-light-on-surface">
+                <p id="chatbot-welcome" class="font-body text-body-sm text-light-on-surface">
                     Halo! Selamat datang di <strong>Nubek Coffee</strong> ☕<br>
                     Mau tanya rekomendasi <strong>menu</strong>, atau butuh arahan <strong>reservasi meja</strong> untuk WFC?
                 </p>

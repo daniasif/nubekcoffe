@@ -1,5 +1,5 @@
 <!-- Section 2: Tentang Kami (#about) -->
-<section id="about" class="py-16 md:py-20 border-b border-light-outline-variant">
+<section id="about" class="scroll-mt-24 py-16 md:py-20 border-b border-light-outline-variant">
     <div class="max-w-6xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         <div class="lg:col-span-5 flex flex-col gap-gutter-md nubek-reveal">
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">

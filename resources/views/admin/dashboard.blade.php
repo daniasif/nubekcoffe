@@ -4,17 +4,18 @@
 @section('heading', 'Dashboard')
 
 @section('header-actions')
-  <div class="flex items-center gap-gutter-sm">
+  <div class="flex items-center gap-2 sm:gap-gutter-sm min-w-0">
     <label for="quick-wfc-select" class="sr-only">Status Kursi WFC</label>
-    <select id="quick-wfc-select" class="hidden sm:block rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm px-3.5 py-2 focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+    <select id="quick-wfc-select" class="rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm px-3 sm:px-3.5 py-2 whitespace-nowrap max-w-[132px] sm:max-w-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
       <option value="Lega • Banyak Meja Kosong">WFC: Lega</option>
       <option value="Cukup Ramai • Masih Ada Spot">WFC: Cukup Ramai</option>
       <option value="Penuh • Hubungi WA">WFC: Penuh</option>
     </select>
 
-    <a href="{{ route('admin.reservations') }}" class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+    <a href="{{ route('admin.reservations') }}" class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-1.5 sm:gap-gutter-sm px-3.5 sm:px-gutter-lg py-2 sm:py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm sm:text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
       <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_seat</span>
-      <span>Catat Reservasi</span>
+      <span class="hidden sm:inline">Catat Reservasi</span>
+      <span class="sm:hidden">Reservasi</span>
     </a>
   </div>
 @endsection

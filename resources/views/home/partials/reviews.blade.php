@@ -1,5 +1,5 @@
 <!-- Section 5: Ulasan Pengunjung (#reviews) -->
-<section id="reviews" class="py-16 md:py-20 bg-light-surface-container-low border-b border-light-outline-variant">
+<section id="reviews" class="scroll-mt-24 py-16 md:py-20 bg-light-surface-container-low border-b border-light-outline-variant">
     <div class="max-w-6xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md nubek-reveal">
             <div>

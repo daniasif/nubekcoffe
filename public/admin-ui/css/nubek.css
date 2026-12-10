@@ -33,3 +33,13 @@
     animation: none;
   }
 }
+
+/* Single consistent dropdown arrow (remove Tailwind Forms duplicate SVG chevron) */
+select:not([multiple]) {
+  -webkit-appearance: auto !important;
+  -moz-appearance: auto !important;
+  appearance: auto !important;
+  background-image: none !important;
+  padding-right: 0.9rem !important;
+  white-space: nowrap;
+}

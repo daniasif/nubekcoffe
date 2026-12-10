@@ -480,8 +480,16 @@ option { background: var(--bg); color: var(--ink); }
 .anav { margin-bottom: 18px; }
 .admin-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; align-items: start; margin-top: 18px; }
 .admin-stack { display: grid; gap: 18px; }
-.admin-card { display: grid; gap: 14px; padding: 20px; align-items: stretch; }
-.admin-card h3 { font-size: 1.6rem; margin: 0; }
+.admin-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  gap: 14px;
+  padding: 20px;
+  align-items: stretch;
+}
+.admin-card h2,
+.admin-card h3 { font-size: 1.4rem; margin: 0; }
 .admin-inline { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .admin-inline input { flex: 1; min-width: 180px; }
 .admin-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 18px 0; }
@@ -999,7 +1007,9 @@ nav.stitch-nav {
 #ares, #amenu, #myres { display: grid; gap: 10px; }
 .view.admin.ui-scope .gal-preview,
 .view.admin.ui-scope .gal-thumb { border-radius: 12px; border-width: 1.5px; border-color: rgba(26, 26, 22, .16); }
+.stitch-shell h2,
 .stitch-shell h3,
+.account-shell .admin-card h2,
 .account-shell h3 {
   font-family: 'League Spartan', sans-serif;
   font-weight: 700;
@@ -1011,7 +1021,8 @@ nav.stitch-nav {
 .account-wrap .stats,
 .account-wrap .admin-grid { margin-top: 0; }
 .account-hero { margin: 0 !important; padding: 20px 24px; gap: 16px; }
-.account-hero h2 { font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em; }
+.account-hero h1,
+.account-hero h2 { font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em; margin: 0; }
 .account-ident { display: flex; align-items: center; gap: 14px; }
 .account-avatar {
   width: 52px;
@@ -1179,6 +1190,7 @@ body[data-view=akun]:has(.account-shell) footer .logo {
   font-size: .95rem;
   color: #5b5a50;
   text-decoration: none;
+  white-space: nowrap;
   transition: color .15s;
 }
 .pub-nav a:hover { color: #1a1a16; }
@@ -1208,6 +1220,8 @@ body[data-view=akun]:has(.account-shell) footer .logo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: 10px 22px;
   border-radius: 999px;
   border: 2px solid #1a1a16;
@@ -1402,6 +1416,7 @@ body[data-view=akun]:has(.account-shell) footer .logo {
   color: #285a19;
   margin-bottom: 4px;
 }
+.places-head h1,
 .places-head h2,
 .places-reserve h2 {
   font-family: Schoolbell, cursive;

@@ -136,7 +136,9 @@
 
             // Smooth-scroll to active section (/about, /menu, /gallery, /reviews, /location)
             const activeSection = @json($activeSection ?? null);
+            let spyLockUntil = 0;
             if (activeSection) {
+                spyLockUntil = Date.now() + 1200;
                 const target = document.getElementById(activeSection);
                 if (target) {
                     setTimeout(() => {
@@ -168,20 +170,33 @@
                     .map((id) => document.getElementById(id))
                     .filter(Boolean);
 
-                if ('IntersectionObserver' in window && spySections.length) {
-                    const spyObserver = new IntersectionObserver((entries) => {
-                        const visible = entries
-                            .filter((entry) => entry.isIntersecting)
-                            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-                        if (visible.length) {
-                            setActiveLink(visible[0].target.id);
+                const updateSpyByScroll = () => {
+                    if (Date.now() < spyLockUntil || !spySections.length) return;
+                    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48;
+                    if (atBottom) {
+                        setActiveLink(spySections[spySections.length - 1].id);
+                        return;
+                    }
+                    const threshold = Math.max(180, window.innerHeight * 0.42);
+                    let currentId = spySections[0].id;
+                    for (const sec of spySections) {
+                        if (sec.getBoundingClientRect().top <= threshold) {
+                            currentId = sec.id;
                         }
-                    }, {
-                        rootMargin: '-20% 0px -60% 0px',
-                        threshold: [0, 0.1, 0.25, 0.5]
-                    });
-                    spySections.forEach((sec) => spyObserver.observe(sec));
-                }
+                    }
+                    setActiveLink(currentId);
+                };
+
+                let spyTicking = false;
+                window.addEventListener('scroll', () => {
+                    if (!spyTicking) {
+                        spyTicking = true;
+                        requestAnimationFrame(() => {
+                            updateSpyByScroll();
+                            spyTicking = false;
+                        });
+                    }
+                }, { passive: true });
             }
 
             // Shared EN/ID Language Toggle synced across Landing & Public pages
@@ -201,28 +216,46 @@
             } catch (e) {}
 
             const LANDING_EN = {
+                'Kedai kopi rumahan di dalam gang tenang Denpasar Selatan. Tempat pas buat WFC, nugas santai, atau ngopi sore tanpa bising jalan raya.': 'A home-style coffee shop tucked in a quiet South Denpasar alley. Made for WFC, calm study sessions, or afternoon coffee away from traffic.',
                 'Lihat Menu': 'See Menu',
                 'Hubungi Kami': 'Contact Us',
+                'wfc-ready!': 'wfc-ready!',
+                'Wi-Fi stabil & colokan di tiap meja': 'Fast Wi-Fi & power outlets at every table',
+                'mulai 20K aja': 'starts at 20K',
+                'kopi, matcha & pastry fresh': 'fresh coffee, matcha & pastry',
+                'wfc-friendly • Gg. Sari Bunga No.7, Sanur Kaja • buka selasa–minggu (08:00–22:00) • kopi & matcha fresh • harga ramah di kantong •': 'wfc-friendly • Gg. Sari Bunga No.7, Sanur Kaja • open tue–sun (08:00–22:00) • fresh coffee & matcha • wallet-friendly prices •',
+                'Berawal dari rumah keluarga di sudut Gg. Sari Bunga No.7, Nubek Coffee hadir sebagai ruang singgah yang adem dan nggak bikin kantong jebol. Cocok buat kamu yang butuh fokus kerja remote atau sekadar rehat sore.': 'Starting from a family home at the corner of Gg. Sari Bunga No.7, Nubek Coffee is a calm neighborhood sanctuary that stays gentle on your wallet—ideal for remote work or a quiet afternoon break.',
+                'Harga Ramah di Kantong': 'Wallet-Friendly Prices',
+                'Racikan kopi susu aren, matcha premium, dan rice bowl harian mulai Rp 20.000 tanpa biaya tambahan tersembunyi.': 'Palm sugar iced coffee, premium matcha, and daily rice bowls starting from Rp 20,000 with zero hidden fees.',
+                'Suasana Tenang untuk WFC': 'Calm Atmosphere for WFC',
+                'Masuk gang membuat suara lalu lintas hilang. Tersedia ruang indoor ber-AC, meja kayu luas, dan courtyard rindang.': 'Tucked inside a quiet alley away from traffic. Featuring an air-conditioned room, wide wooden tables, and a shaded courtyard.',
+                'Kopi & Makanan Fresh': 'Fresh Coffee & Food',
+                'Biji kopi house-blend diseduh segar per pesanan, ditemani croissant hangat dan rice bowl rumahan yang dimasak saat dipesan.': 'House-blend beans brewed fresh to order, paired with warm croissants and home-cooked rice bowls made fresh.',
                 'Semua': 'All',
                 'Lihat Google Reviews': 'See Google Reviews',
                 'Tulis Ulasan': 'Write a Review',
                 'Catatan Akses Gang': 'Alley Access Note',
+                'Lokasi berada di dalam gang yang tenang. Disarankan menggunakan sepeda motor untuk parkir langsung di halaman kedai, atau parkir mobil di area depan gang lalu jalan kaki 1 menit.': 'Located inside a peaceful alley. Motorbikes can park right in our yard; cars can park near the alley entrance for a 1-minute walk.',
                 'Jam Operasional': 'Opening Hours',
+                'Lega • Banyak Meja Kosong': 'Plenty of seats • Many spots free',
+                'Cukup Ramai • Masih Ada Spot': 'Moderately busy • Spots available',
+                'Penuh • Hubungi WA': 'Full • Contact WhatsApp',
                 'Selasa – Jumat': 'Tuesday – Friday',
                 'Sabtu – Minggu': 'Saturday – Sunday',
                 'Senin': 'Monday',
                 'Tutup (Istirahat)': 'Closed (Rest Day)',
                 'Buka di Google Maps': 'Open in Google Maps',
                 'Ajukan Reservasi': 'Book a Spot',
+                'peta menuju nubek coffee': 'map to nubek coffee',
                 'Jelajahi': 'Explore',
                 'Ikuti Kami': 'Follow Us',
                 'Tanya Nubek': 'Ask Nubek',
+                'Menu Best Seller': 'Best Sellers',
+                'Arah Reservasi': 'Booking Guide',
+                'Jam & Lokasi': 'Hours & Location',
                 'Harga dalam ribuan Rupiah • Status stok & Best Seller diperbarui langsung dari Admin.': 'Prices in thousands of Rupiah • Stock status & Best Sellers updated live from Admin.',
                 'Sudut-sudut cozy untuk WFC dan racikan harian di Nubek Coffee.': 'Cozy corners for WFC and daily brews at Nubek Coffee.',
                 'Cerita jujur dari teman-teman yang sudah mampir ngopi & WFC di Sanur Kaja.': 'Honest stories from friends who stopped by for coffee & WFC in Sanur Kaja.',
-                'Harga Ramah di Kantong': 'Wallet-Friendly Prices',
-                'Suasana Tenang untuk WFC': 'Calm Atmosphere for WFC',
-                'Kopi & Makanan Fresh': 'Fresh Coffee & Food',
                 'Login / Akun': 'Login / Account',
             };
             const LANDING_ID = {
@@ -233,7 +266,23 @@
                 'Location': 'Lokasi',
                 'Book a spot': 'Pesan tempat',
                 'Story': 'Cerita',
+                'your cozy corner in sanur kaja': 'sudut nyamanmu di sanur kaja',
             };
+            const LANDING_EN_RX = [
+                [/^Buka Hari Ini\s*•\s*(.*)$/, 'Open Today • $1'],
+                [/^Tutup Sekarang\s*•\s*(.*)$/, 'Closed Now • $1'],
+            ];
+
+            function translateLandingValue(trimmed, targetLang) {
+                if (targetLang === 'en') {
+                    if (LANDING_EN[trimmed]) return LANDING_EN[trimmed];
+                    for (const [rx, rep] of LANDING_EN_RX) {
+                        if (rx.test(trimmed)) return trimmed.replace(rx, rep);
+                    }
+                    return null;
+                }
+                return LANDING_ID[trimmed] || null;
+            }
 
             function applyLandingLang(targetLang) {
                 const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -248,13 +297,22 @@
                     const trimmed = base.trim();
                     if (!trimmed) continue;
 
-                    let mapped;
-                    if (targetLang === 'en') {
-                        mapped = LANDING_EN[trimmed];
-                    } else {
-                        mapped = LANDING_ID[trimmed];
-                    }
+                    const mapped = translateLandingValue(trimmed, targetLang);
                     node.nodeValue = mapped ? base.replace(trimmed, () => mapped) : base;
+                }
+                const chatSub = document.getElementById('chatbot-subtitle');
+                if (chatSub) {
+                    chatSub.textContent = targetLang === 'en' ? 'Online • Menu & Reservations' : 'Online • Menu & Reservasi';
+                }
+                const chatWelcome = document.getElementById('chatbot-welcome');
+                if (chatWelcome) {
+                    chatWelcome.innerHTML = targetLang === 'en'
+                        ? 'Hi! Welcome to <strong>Nubek Coffee</strong> ☕<br>Looking for <strong>menu</strong> picks or <strong>table booking</strong> tips for WFC?'
+                        : 'Halo! Selamat datang di <strong>Nubek Coffee</strong> ☕<br>Mau tanya rekomendasi <strong>menu</strong>, atau butuh arahan <strong>reservasi meja</strong> untuk WFC?';
+                }
+                const chatInput = document.getElementById('chatbot-input');
+                if (chatInput) {
+                    chatInput.placeholder = targetLang === 'en' ? 'Ask about menu or reservations...' : 'Tanya menu atau reservasi...';
                 }
                 document.documentElement.lang = targetLang;
                 if (langBtn) langBtn.textContent = targetLang.toUpperCase();

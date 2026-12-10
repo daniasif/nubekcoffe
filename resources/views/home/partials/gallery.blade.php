@@ -1,5 +1,5 @@
 <!-- Section 4: Galeri (#gallery) — Smooth Auto-Sliding 3.5s Carousel -->
-<section id="gallery" class="py-16 md:py-20 border-b border-light-outline-variant">
+<section id="gallery" class="scroll-mt-24 py-16 md:py-20 border-b border-light-outline-variant">
     <div class="max-w-6xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md nubek-reveal">
             <div>

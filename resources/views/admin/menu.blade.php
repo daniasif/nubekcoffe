@@ -4,7 +4,7 @@
 @section('heading', 'Kelola Menu')
 
 @section('header-actions')
-  <button id="open-add-modal-btn" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+  <button id="open-add-modal-btn" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-1.5 sm:gap-gutter-sm px-3.5 sm:px-gutter-lg py-2 sm:py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm sm:text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
     <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
     <span>Tambah Menu</span>
   </button>
@@ -163,10 +163,10 @@
                     </div>
                   </div>
                 </td>
-                <td class="py-3.5 px-gutter-md font-body text-body-sm text-light-on-surface">${esc(m.category)}</td>
-                <td class="py-3.5 px-gutter-md font-mono text-mono-md text-light-on-surface tabular-nums">${esc(store.formatRupiah(m.price))}</td>
-                <td class="py-3.5 px-gutter-md">
-                  <button type="button" data-action="toggle-stock" data-id="${m.id}" role="switch" aria-checked="${m.available}" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full ${availBadge} font-label text-label-sm">
+                <td class="py-3.5 px-gutter-md font-body text-body-sm text-light-on-surface whitespace-nowrap">${esc(m.category)}</td>
+                <td class="py-3.5 px-gutter-md font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">${esc(store.formatRupiah(m.price))}</td>
+                <td class="py-3.5 px-gutter-md whitespace-nowrap">
+                  <button type="button" data-action="toggle-stock" data-id="${m.id}" role="switch" aria-checked="${m.available}" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full ${availBadge} font-label text-label-sm whitespace-nowrap">
                     <span class="w-2 h-2 rounded-full ${dotCls}"></span>
                     <span>${availLabel}</span>
                   </button>

@@ -9,7 +9,7 @@
         <div class="places-head">
             <div>
                 <span class="places-eyebrow">Sanur Kaja · WFC &amp; Hangout</span>
-                <h2>Our space</h2>
+                <h1>Our space</h1>
                 <p class="places-sub">Cozy corners, a shared table, a quiet area and an air-conditioned room. Click a photo to choose a spot.</p>
             </div>
             <span class="badge Confirmed" id="placesWfc">Lega • Banyak Meja Kosong</span>

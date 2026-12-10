@@ -8,7 +8,7 @@
             </div>
 
             <div class="pub-footer-links-col">
-                <h3>Jelajahi</h3>
+                <h3>Explore</h3>
                 <nav aria-label="Tautan Footer" class="pub-footer-links">
                     <a href="{{ route('home') }}">Home</a>
                     <a href="{{ route('about') }}">About</a>
@@ -22,7 +22,7 @@
             </div>
 
             <div class="pub-footer-social-col">
-                <h3>Ikuti Kami</h3>
+                <h3>Follow Us</h3>
                 <div class="pub-footer-socials">
                     <a href="https://instagram.com/nubekcoffee" target="_blank" rel="noopener noreferrer" aria-label="Instagram Nubek Coffee" title="Instagram @nubekcoffee" class="pub-social-btn">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

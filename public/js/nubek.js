@@ -268,7 +268,7 @@ function toast(t) {
   e.textContent = lang === 'id' ? trn(t) : t;
   e.classList.add('show');
   clearTimeout(toast.t);
-  toast.t = setTimeout(() => e.classList.remove('show'), 3200);
+  toast.t = setTimeout(() => e.classList.remove('show'), 2000);
 }
 
 /* menu */
@@ -324,11 +324,21 @@ function drawHours() {
   if ($('#wa')) $('#wa').href = 'https://wa.me/' + S.wa + '?text=' + encodeURIComponent('Halo Nubek, mau tanya akses masuk gang dan parkir.');
 }
 
+const WFC_EN = {
+  'Lega • Banyak Meja Kosong': 'Plenty of seats • Many spots free',
+  'Cukup Ramai • Masih Ada Spot': 'Moderately busy • Spots available',
+  'Penuh • Hubungi WA': 'Full • Contact WhatsApp',
+};
+function formatWfcText(rawWfc) {
+  if (!rawWfc) return '';
+  return lang === 'en' && WFC_EN[rawWfc] ? WFC_EN[rawWfc] : rawWfc;
+}
+
 /* reservation */
 function drawSpots() {
   const stageEl = $('#stage');
   const spotsEl = $('#spots');
-  if ($('#placesWfc') && S.wfc) $('#placesWfc').textContent = S.wfc;
+  if ($('#placesWfc') && S.wfc) $('#placesWfc').textContent = formatWfcText(S.wfc);
   if (!stageEl || !spotsEl) return;
   const sp = spots[S.spot];
   const thumbs = spots.filter((_, idx) => idx !== S.spot).slice(0, 3);
@@ -1373,6 +1383,7 @@ const CFG = {
 /* i18n: English is the source language; the ID dictionary is built from it */
 const ID = {
   "Write the meaning of “Nubek”, the origin of the shop and why you opened it. You can edit this from the admin panel.": "Tulis di sini arti kata “Nubek”, asal-usul kedai, dan alasan kamu membukanya. Bagian ini siap diisi dari panel admin.",
+  "Cozy corners, a shared table, a quiet area and an air-conditioned room. Click a photo to choose a spot.": "Tersedia sudut santai, meja komunal, area tenang, dan ruang ber-AC. Klik foto untuk memilih tempat.",
   "Cozy corners, a shared table, a quiet area and an air-conditioned room. Photos are samples. Click a photo to choose a spot.": "Ada sudut santai, meja komunal, area tenang, dan ruang ber-AC. Foto masih contoh. Klik foto untuk memilih tempat.",
   "Prices in thousands of rupiah. Sold Out and Best Seller labels are managed by the shop.": "Harga dalam ribuan rupiah. Status Sold Out dan Best Seller diatur kedai secara langsung.",
   "Pick your favorite corner, date and time. Capacity is checked hourly, so your table is safe.": "Pilih sudut favoritmu, tanggal, dan jam. Kapasitas dicek per jam, jadi mejamu aman.",
@@ -1638,6 +1649,11 @@ const ID = {
   "Preview reviews": "Pratinjau ulasan",
   "Preview gallery": "Pratinjau galeri",
   "Reservation history": "Riwayat reservasi",
+  "All": "Semua",
+  "Share your experience at Nubek Coffee...": "Bagikan pengalamanmu di Nubek Coffee...",
+  "your cozy corner in sanur kaja": "sudut nyamanmu di sanur kaja",
+  "Explore": "Jelajahi",
+  "Follow Us": "Ikuti Kami",
   "Active bookings": "Reservasi aktif",
   "Completed visits": "Kunjungan selesai",
   "Total bookings": "Total reservasi",
@@ -1735,6 +1751,7 @@ if ($('#lang')) {
     document.documentElement.lang = lang;
     try { localStorage.setItem('nubek_lang_v1', lang); } catch (e) {}
     saveState();
+    drawSpots();
     applyLang();
   };
 }
@@ -2030,7 +2047,7 @@ function drawMedia() {
       : cap.map((c, i) => `<div class="ph"><img src="${ph(i + 1, i == 4 ? 'cup' : 'room')}" alt="${c}"><span>${c}</span></div>`).join('');
   }
   if ($('#mosaic')) {
-    $('#mosaic').innerHTML = spots.map((s, i) => `<button type="button" class="ph clip" data-m="${i}"><img src="${esc(s.img)}" alt="${esc(s.n)}"><span class="cap">${esc(s.n)}${s.ac ? ' ❄ AC' : ''}</span></button>`).join('');
+    $('#mosaic').innerHTML = spots.map((s, i) => `<button type="button" class="ph" data-m="${i}"><img src="${esc(s.img)}" alt="${esc(s.n)}"><span class="cap">${esc(s.n)}${s.ac ? ' ❄ AC' : ''}</span></button>`).join('');
   }
 }
 if ($('#mosaic')) {
@@ -2048,14 +2065,16 @@ if ($('#mosaic')) {
 }
 
 function fx() {
-  $$('h2,.items li,.story>*,.hero .wrap>*').forEach(e => e.classList.add('rv'));
-  const io = new IntersectionObserver(es => es.forEach(x => {
-    if (x.isIntersecting) {
-      x.target.classList.add('in');
-      io.unobserve(x.target);
-    }
-  }), { threshold: .12 });
-  $$('.rv,.clip').forEach(e => io.observe(e));
+  if (document.body.dataset.view === 'home') {
+    $$('h2,.items li,.story>*,.hero .wrap>*').forEach(e => e.classList.add('rv'));
+    const io = new IntersectionObserver(es => es.forEach(x => {
+      if (x.isIntersecting) {
+        x.target.classList.add('in');
+        io.unobserve(x.target);
+      }
+    }), { threshold: .12 });
+    $$('.rv,.clip').forEach(e => io.observe(e));
+  }
   const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let last = scrollY;
   let v = 0;

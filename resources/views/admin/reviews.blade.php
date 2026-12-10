@@ -35,7 +35,7 @@
         <option value="high">Rating Tertinggi</option>
         <option value="low">Rating Terendah</option>
       </select>
-      <input id="revSearch" type="search" placeholder="Cari nama, menu, atau ulasan..." aria-label="Cari ulasan" class="min-w-[200px] rounded-lg border border-light-outline-variant bg-light-surface px-3.5 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      <input id="revSearch" type="search" placeholder="Cari nama, menu, atau ulasan..." aria-label="Cari ulasan" class="flex-1 min-w-[240px] rounded-lg border border-light-outline-variant bg-light-surface px-3.5 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
     </div>
   </div>
 

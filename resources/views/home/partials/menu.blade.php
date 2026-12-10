@@ -1,5 +1,5 @@
 <!-- Section 3: Katalog Menu (#menu) — Dotted-Leader Editorial List Style -->
-<section id="menu" class="py-16 md:py-20 border-b border-light-outline-variant">
+<section id="menu" class="scroll-mt-24 py-16 md:py-20 border-b border-light-outline-variant">
     <div class="max-w-6xl mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md nubek-reveal">
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">

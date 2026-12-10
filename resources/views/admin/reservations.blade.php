@@ -4,7 +4,7 @@
 @section('heading', 'Kelola Reservasi')
 
 @section('header-actions')
-  <button id="open-res-modal-btn" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+  <button id="open-res-modal-btn" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-1.5 sm:gap-gutter-sm px-3.5 sm:px-gutter-lg py-2 sm:py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm sm:text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
     <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
     <span>Input Reservasi</span>
   </button>
@@ -206,11 +206,11 @@
               <tr class="hover:bg-light-surface-container-low transition-colors">
                 <td class="py-3.5 px-gutter-lg min-w-[220px]">
                   <div class="flex flex-col">
-                    <span class="font-title text-title-md text-light-on-surface">${esc(r.name)} <span class="font-mono text-label-sm text-light-on-surface-variant">${esc(r.code)}</span></span>
-                    <span class="font-mono text-body-sm text-light-on-surface-variant tabular-nums">${esc(r.phone)}</span>
+                    <span class="font-title text-title-md text-light-on-surface">${esc(r.name)} <span class="font-mono text-label-sm text-light-on-surface-variant whitespace-nowrap">${esc(r.code)}</span></span>
+                    <span class="font-mono text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">${esc(r.phone)}</span>
                   </div>
                 </td>
-                <td class="py-3.5 px-gutter-md">
+                <td class="py-3.5 px-gutter-md whitespace-nowrap">
                   <div class="flex flex-col">
                     <span class="font-body text-body-sm text-light-on-surface font-bold">${esc(r.dateLabel)}</span>
                     <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">${esc(r.time)}</span>

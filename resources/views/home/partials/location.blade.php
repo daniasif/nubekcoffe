@@ -1,5 +1,5 @@
 <!-- Section 6: Lokasi & Jam Operasional (#location) -->
-<section id="location" class="py-16 md:py-20 bg-light-surface-container-low">
+<section id="location" class="scroll-mt-24 py-16 md:py-20 bg-light-surface-container-low">
     <div class="max-w-6xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         <div class="lg:col-span-6 flex flex-col gap-gutter-lg nubek-reveal">
             <div>
