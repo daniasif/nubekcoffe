@@ -15,91 +15,87 @@
             <button type="button" role="tab" aria-selected="true" data-cat="all" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface font-label text-label-lg transition-all duration-150 bg-transparent text-light-on-surface hover:bg-light-on-surface/10 aria-selected:bg-light-secondary aria-selected:text-light-on-secondary aria-selected:border-light-secondary aria-selected:hover:bg-light-secondary/90">
                 <span>Semua</span>
             </button>
-            <button type="button" role="tab" aria-selected="false" data-cat="coffee" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface font-label text-label-lg transition-all duration-150 bg-transparent text-light-on-surface hover:bg-light-on-surface/10 aria-selected:bg-light-secondary aria-selected:text-light-on-secondary aria-selected:border-light-secondary aria-selected:hover:bg-light-secondary/90">
-                <span>Coffee</span>
+            <button type="button" role="tab" aria-selected="false" data-cat="Espresso Based" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface font-label text-label-lg transition-all duration-150 bg-transparent text-light-on-surface hover:bg-light-on-surface/10 aria-selected:bg-light-secondary aria-selected:text-light-on-secondary aria-selected:border-light-secondary aria-selected:hover:bg-light-secondary/90">
+                <span>Espresso Based</span>
             </button>
-            <button type="button" role="tab" aria-selected="false" data-cat="non-coffee" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface font-label text-label-lg transition-all duration-150 bg-transparent text-light-on-surface hover:bg-light-on-surface/10 aria-selected:bg-light-secondary aria-selected:text-light-on-secondary aria-selected:border-light-secondary aria-selected:hover:bg-light-secondary/90">
-                <span>Non-Coffee</span>
+            <button type="button" role="tab" aria-selected="false" data-cat="Non Coffee" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface font-label text-label-lg transition-all duration-150 bg-transparent text-light-on-surface hover:bg-light-on-surface/10 aria-selected:bg-light-secondary aria-selected:text-light-on-secondary aria-selected:border-light-secondary aria-selected:hover:bg-light-secondary/90">
+                <span>Non Coffee</span>
             </button>
-            <button type="button" role="tab" aria-selected="false" data-cat="pastry" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface font-label text-label-lg transition-all duration-150 bg-transparent text-light-on-surface hover:bg-light-on-surface/10 aria-selected:bg-light-secondary aria-selected:text-light-on-secondary aria-selected:border-light-secondary aria-selected:hover:bg-light-secondary/90">
-                <span>Pastry &amp; Snack</span>
+            <button type="button" role="tab" aria-selected="false" data-cat="Signature" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface font-label text-label-lg transition-all duration-150 bg-transparent text-light-on-surface hover:bg-light-on-surface/10 aria-selected:bg-light-secondary aria-selected:text-light-on-secondary aria-selected:border-light-secondary aria-selected:hover:bg-light-secondary/90">
+                <span>Signature</span>
             </button>
-            <button type="button" role="tab" aria-selected="false" data-cat="main" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface font-label text-label-lg transition-all duration-150 bg-transparent text-light-on-surface hover:bg-light-on-surface/10 aria-selected:bg-light-secondary aria-selected:text-light-on-secondary aria-selected:border-light-secondary aria-selected:hover:bg-light-secondary/90">
-                <span>Main Course</span>
+            <button type="button" role="tab" aria-selected="false" data-cat="Rice Bowl" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface font-label text-label-lg transition-all duration-150 bg-transparent text-light-on-surface hover:bg-light-on-surface/10 aria-selected:bg-light-secondary aria-selected:text-light-on-secondary aria-selected:border-light-secondary aria-selected:hover:bg-light-secondary/90">
+                <span>Rice Bowl</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="Wok" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface font-label text-label-lg transition-all duration-150 bg-transparent text-light-on-surface hover:bg-light-on-surface/10 aria-selected:bg-light-secondary aria-selected:text-light-on-secondary aria-selected:border-light-secondary aria-selected:hover:bg-light-secondary/90">
+                <span>Wok</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="Snack" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface font-label text-label-lg transition-all duration-150 bg-transparent text-light-on-surface hover:bg-light-on-surface/10 aria-selected:bg-light-secondary aria-selected:text-light-on-secondary aria-selected:border-light-secondary aria-selected:hover:bg-light-secondary/90">
+                <span>Snack</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="Dessert" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface font-label text-label-lg transition-all duration-150 bg-transparent text-light-on-surface hover:bg-light-on-surface/10 aria-selected:bg-light-secondary aria-selected:text-light-on-secondary aria-selected:border-light-secondary aria-selected:hover:bg-light-secondary/90">
+                <span>Dessert</span>
             </button>
         </div>
 
         <!-- Dotted-Leader Two-Column Menu List -->
         <ul id="menu-ledger-list" class="grid grid-cols-1 md:grid-cols-2 gap-x-12 nubek-reveal">
-            <li data-category="coffee" class="menu-item flex items-center gap-3 py-4 border-b border-light-outline-variant">
-                <img src="{{ asset('admin-ui/images/menu_kopi_susu.jpg') }}" alt="Es Kopi Susu Nubek" class="w-11 h-11 rounded-full object-cover border-2 border-light-on-surface shrink-0">
+            <li data-category="Espresso Based" class="menu-item flex items-center gap-3 py-4 border-b border-light-outline-variant">
+                <img src="{{ asset('img/Espresso Based/Americano.jpg') }}" alt="Americano" class="w-11 h-11 rounded-full object-cover border-2 border-light-on-surface shrink-0">
                 <div class="flex-1 min-w-0 flex items-center gap-2">
-                    <span class="font-title text-title-md text-light-on-surface uppercase tracking-wide">Es Kopi Susu Nubek</span>
+                    <span class="font-title text-title-md text-light-on-surface uppercase tracking-wide">Americano</span>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0" title="Best Seller"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">workspace_premium</span>Best</span>
+                    <span class="flex-1 border-b-2 border-dotted border-light-outline-variant"></span>
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">23K</span>
+                </div>
+            </li>
+
+            <li data-category="Signature" class="menu-item flex items-center gap-3 py-4 border-b border-light-outline-variant">
+                <img src="{{ asset('img/Signature/Black Magic Woman.jpg') }}" alt="Black Magic Woman" class="w-11 h-11 rounded-full object-cover border-2 border-light-on-surface shrink-0">
+                <div class="flex-1 min-w-0 flex items-center gap-2">
+                    <span class="font-title text-title-md text-light-on-surface uppercase tracking-wide">Black Magic Woman</span>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0" title="Best Seller"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">workspace_premium</span>Best</span>
+                    <span class="flex-1 border-b-2 border-dotted border-light-outline-variant"></span>
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">30K</span>
+                </div>
+            </li>
+
+            <li data-category="Signature" class="menu-item flex items-center gap-3 py-4 border-b border-light-outline-variant">
+                <img src="{{ asset('img/Signature/Es Kopi Susu.jpg') }}" alt="Es Kopi Susu" class="w-11 h-11 rounded-full object-cover border-2 border-light-on-surface shrink-0">
+                <div class="flex-1 min-w-0 flex items-center gap-2">
+                    <span class="font-title text-title-md text-light-on-surface uppercase tracking-wide">Es Kopi Susu</span>
                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0" title="Best Seller"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">workspace_premium</span>Best</span>
                     <span class="flex-1 border-b-2 border-dotted border-light-outline-variant"></span>
                     <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">25K</span>
                 </div>
             </li>
 
-            <li data-category="coffee" class="menu-item flex items-center gap-3 py-4 border-b border-light-outline-variant">
+            <li data-category="Rice Bowl" class="menu-item flex items-center gap-3 py-4 border-b border-light-outline-variant">
+                <img src="{{ asset('img/Rice Bowl/Beef Nubek Sauce.jpg') }}" alt="Beef Nubek Sauce" class="w-11 h-11 rounded-full object-cover border-2 border-light-on-surface shrink-0">
                 <div class="flex-1 min-w-0 flex items-center gap-2">
-                    <span class="font-title text-title-md text-light-on-surface uppercase tracking-wide">Espresso / Americano</span>
+                    <span class="font-title text-title-md text-light-on-surface uppercase tracking-wide">Beef Nubek Sauce</span>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0" title="Best Seller"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">workspace_premium</span>Best</span>
                     <span class="flex-1 border-b-2 border-dotted border-light-outline-variant"></span>
-                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">20K</span>
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">48K</span>
                 </div>
             </li>
 
-            <li data-category="coffee" class="menu-item flex items-center gap-3 py-4 border-b border-light-outline-variant">
+            <li data-category="Wok" class="menu-item flex items-center gap-3 py-4 border-b border-light-outline-variant">
                 <div class="flex-1 min-w-0 flex items-center gap-2">
-                    <span class="font-title text-title-md text-light-on-surface uppercase tracking-wide">Cappuccino / Latte</span>
+                    <span class="font-title text-title-md text-light-on-surface uppercase tracking-wide">Fried Rice</span>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0" title="Best Seller"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">workspace_premium</span>Best</span>
+                    <span class="flex-1 border-b-2 border-dotted border-light-outline-variant"></span>
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">35K</span>
+                </div>
+            </li>
+
+            <li data-category="Snack" class="menu-item flex items-center gap-3 py-4 border-b border-light-outline-variant">
+                <img src="{{ asset('img/Snack/Tempe Mendoan.jpg') }}" alt="Tempe Mendoan" class="w-11 h-11 rounded-full object-cover border-2 border-light-on-surface shrink-0">
+                <div class="flex-1 min-w-0 flex items-center gap-2">
+                    <span class="font-title text-title-md text-light-on-surface uppercase tracking-wide">Tempe Mendoan</span>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0" title="Best Seller"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">workspace_premium</span>Best</span>
                     <span class="flex-1 border-b-2 border-dotted border-light-outline-variant"></span>
                     <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">27K</span>
-                </div>
-            </li>
-
-            <li data-category="coffee" class="menu-item flex items-center gap-3 py-4 border-b border-light-outline-variant">
-                <div class="flex-1 min-w-0 flex items-center gap-2">
-                    <span class="font-title text-title-md text-light-on-surface-variant uppercase tracking-wide line-through">Cold Brew Citrus</span>
-                    <span class="px-2 py-0.5 rounded-sm bg-light-error text-light-on-error font-label text-label-sm shrink-0">Sold out</span>
-                    <span class="flex-1 border-b-2 border-dotted border-light-outline-variant"></span>
-                    <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums line-through shrink-0">28K</span>
-                </div>
-            </li>
-
-            <li data-category="non-coffee" class="menu-item flex items-center gap-3 py-4 border-b border-light-outline-variant">
-                <img src="{{ asset('admin-ui/images/menu_matcha_latte.jpg') }}" alt="Uji Matcha Latte" class="w-11 h-11 rounded-full object-cover border-2 border-light-on-surface shrink-0">
-                <div class="flex-1 min-w-0 flex items-center gap-2">
-                    <span class="font-title text-title-md text-light-on-surface uppercase tracking-wide">Uji Matcha Latte</span>
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0" title="Best Seller"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">workspace_premium</span>Best</span>
-                    <span class="flex-1 border-b-2 border-dotted border-light-outline-variant"></span>
-                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">28K</span>
-                </div>
-            </li>
-
-            <li data-category="non-coffee" class="menu-item flex items-center gap-3 py-4 border-b border-light-outline-variant">
-                <div class="flex-1 min-w-0 flex items-center gap-2">
-                    <span class="font-title text-title-md text-light-on-surface uppercase tracking-wide">Hojicha Oat Latte</span>
-                    <span class="flex-1 border-b-2 border-dotted border-light-outline-variant"></span>
-                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">29K</span>
-                </div>
-            </li>
-
-            <li data-category="pastry" class="menu-item flex items-center gap-3 py-4 border-b border-light-outline-variant">
-                <img src="{{ asset('admin-ui/images/menu_butter_croissant.jpg') }}" alt="Butter Croissant" class="w-11 h-11 rounded-full object-cover border-2 border-light-on-surface shrink-0">
-                <div class="flex-1 min-w-0 flex items-center gap-2">
-                    <span class="font-title text-title-md text-light-on-surface uppercase tracking-wide">Butter Croissant</span>
-                    <span class="flex-1 border-b-2 border-dotted border-light-outline-variant"></span>
-                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">24K</span>
-                </div>
-            </li>
-
-            <li data-category="main" class="menu-item flex items-center gap-3 py-4 border-b border-light-outline-variant">
-                <img src="{{ asset('admin-ui/images/menu_chicken_katsu_don.jpg') }}" alt="Chicken Katsu Don" class="w-11 h-11 rounded-full object-cover border-2 border-light-on-surface shrink-0">
-                <div class="flex-1 min-w-0 flex items-center gap-2">
-                    <span class="font-title text-title-md text-light-on-surface uppercase tracking-wide">Chicken Katsu Don</span>
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0" title="Best Seller"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">workspace_premium</span>Best</span>
-                    <span class="flex-1 border-b-2 border-dotted border-light-outline-variant"></span>
-                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">38K</span>
                 </div>
             </li>
         </ul>

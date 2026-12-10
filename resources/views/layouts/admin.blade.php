@@ -60,9 +60,7 @@
       <div class="p-gutter-lg flex flex-col gap-gutter-xl">
         <div class="flex items-center justify-between gap-gutter-sm">
           <a href="{{ route('home') }}" class="flex items-center gap-gutter-sm">
-            <span class="px-2.5 py-1.5 rounded-lg bg-light-primary-container text-light-on-primary font-display font-extrabold tracking-tight text-title-md leading-none shrink-0">
-              NUBEK<sup class="text-[9px] ml-0.5">©</sup>
-            </span>
+            <img src="{{ asset('images/nubek-logo.png') }}" alt="Nubek Coffee" class="h-7 w-auto object-contain shrink-0">
             <span class="font-accent text-accent-sm text-light-primary-container">admin</span>
           </a>
           <button id="close-sidebar-btn" type="button" aria-label="Tutup navigasi admin" class="lg:hidden w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center">

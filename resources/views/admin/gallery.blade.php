@@ -41,13 +41,18 @@
       <div class="flex flex-col gap-gutter-xs">
         <label for="galPreset" class="font-label text-label-lg text-light-on-surface">Pilih Foto Kedai</label>
         <select id="galPreset" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-          <option value="/admin-ui/images/hero_cozy_cafe.jpg">Indoor WFC Corner</option>
-          <option value="/admin-ui/images/gallery_courtyard_seating.jpg">Courtyard Semi-Outdoor</option>
-          <option value="/admin-ui/images/about_pour_over.jpg">Manual Brew Bar</option>
-          <option value="/admin-ui/images/menu_kopi_susu.jpg">Es Kopi Susu</option>
-          <option value="/admin-ui/images/menu_matcha_latte.jpg">Matcha Latte</option>
-          <option value="/admin-ui/images/menu_butter_croissant.jpg">Butter Croissant</option>
-          <option value="/admin-ui/images/menu_chicken_katsu_don.jpg">Chicken Katsu Don</option>
+          <option value="/img/outmoment.jpg">Outdoor Garden</option>
+          <option value="/img/TEMPAT/indoorac2.jpeg">Indoor AC WFC Table</option>
+          <option value="/img/TEMPAT/indoorac1.jpeg">Indoor AC Lounge</option>
+          <option value="/img/TEMPAT/indoorac3.jpeg">Indoor AC Sofa Corner</option>
+          <option value="/img/TEMPAT/semioutdoor.jpeg">Semi-Outdoor Area</option>
+          <option value="/img/TEMPAT/outdoor lt2.jpeg">Outdoor Lantai 2</option>
+          <option value="/img/TEMPAT/ourdoortaman.jpeg">Outdoor Taman Malam</option>
+          <option value="/img/TEMPAT/outdoorkucink.jpeg">Outdoor Courtyard</option>
+          <option value="/img/storymenu.jpg">Story Menu &amp; Coffee</option>
+          <option value="/img/Signature/Es Kopi Susu.jpg">Es Kopi Susu Signature</option>
+          <option value="/img/Signature/Black Magic Woman.jpg">Black Magic Woman</option>
+          <option value="/img/Rice Bowl/Beef Nubek Sauce.jpg">Beef Nubek Sauce</option>
           <option value="custom">Upload gambar lokal di bawah</option>
         </select>
       </div>
@@ -59,7 +64,7 @@
       </div>
 
       <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface aspect-[16/10]">
-        <img id="galImgPreview" src="/admin-ui/images/hero_cozy_cafe.jpg" alt="Pratinjau foto" class="w-full h-full object-cover">
+        <img id="galImgPreview" src="/img/outmoment.jpg" alt="Pratinjau foto" class="w-full h-full object-cover">
       </div>
 
       <div class="flex flex-wrap items-center gap-2 pt-1">
@@ -135,10 +140,10 @@
         elTitle.value = '';
         elAlt.value = '';
         elStatus.value = 'Aktif';
-        elPreset.value = '/admin-ui/images/hero_cozy_cafe.jpg';
+        elPreset.value = '/img/outmoment.jpg';
         elFile.value = '';
         galCustomData = '';
-        elPreview.src = '/admin-ui/images/hero_cozy_cafe.jpg';
+        elPreview.src = '/img/outmoment.jpg';
         elFormTitle.textContent = 'Tambah Foto Galeri';
         elSubmit.textContent = 'Tambah Foto';
         elCancel.classList.add('hidden');
@@ -209,7 +214,7 @@
       }
 
       elPreview.addEventListener('error', function () {
-        elPreview.src = '/admin-ui/images/hero_cozy_cafe.jpg';
+        elPreview.src = '/img/outmoment.jpg';
         elMsg.className = 'font-body text-body-sm text-light-error';
         elMsg.textContent = 'Gagal memuat file gambar.';
       });

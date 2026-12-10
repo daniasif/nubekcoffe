@@ -5,11 +5,18 @@
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
                 Story
             </h2>
-            <p id="story-copy" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
-                Berawal dari rumah keluarga di sudut Gg. Sari Bunga No.7, Nubek Coffee hadir sebagai ruang singgah yang adem dan nggak bikin kantong jebol. Cocok buat kamu yang butuh fokus kerja remote atau sekadar rehat sore.
-            </p>
+            <div class="flex flex-col items-start gap-gutter-xs">
+                <p id="story-copy" class="font-body text-body-lg text-light-on-surface-variant text-pretty line-clamp-3">
+                    Didirikan pada 21 Desember 2019 di Jalan Hang Tuah No.63, nama "Nubek" diambil dari kata "kebun" yang dibalik—mengusung konsep kedai kopi bernuansa kebun di tengah kota dengan rumah sederhana yang sejuk dan segar. Dipilih di tengah meningkatnya permintaan kopi, Nubek Coffee hadir membawa karakter unik di Denpasar.
+                </p>
+                <button id="story-toggle" type="button" aria-expanded="false" aria-controls="story-copy" class="hidden inline-flex items-center gap-1 font-label text-label-lg text-light-primary hover:underline focus:outline-none">
+                    <span data-story-more>Baca selengkapnya</span>
+                    <span data-story-less class="hidden">Tampilkan lebih sedikit</span>
+                    <span class="material-symbols-outlined text-[18px] transition-transform duration-150" data-story-icon aria-hidden="true">expand_more</span>
+                </button>
+            </div>
             <div class="rounded-xl overflow-hidden border-2 border-light-on-surface shadow-[5px_5px_0_#1A1A16] mt-2">
-                <img src="{{ asset('admin-ui/images/about_pour_over.jpg') }}" alt="Penyajian kopi manual brew segar di Nubek Coffee" class="w-full h-56 object-cover transition-transform duration-500 hover:scale-[1.03]">
+                <img src="{{ asset('img/storymenu.jpg') }}" alt="Penyajian kopi manual brew segar di Nubek Coffee" loading="lazy" decoding="async" class="w-full h-56 object-cover transition-transform duration-500 hover:scale-[1.03]">
             </div>
         </div>
 

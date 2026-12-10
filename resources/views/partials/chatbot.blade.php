@@ -105,7 +105,7 @@
         function getBotReply(query) {
             const q = query.toLowerCase();
             if (q.includes('menu') || q.includes('kopi') || q.includes('matcha') || q.includes('makan') || q.includes('best seller')) {
-                return 'Best seller kami: Es Kopi Susu Nubek (25K), Uji Matcha Latte (28K), dan Chicken Katsu Don (38K). Ada juga Butter Croissant (24K) & Espresso/Americano (20K).';
+                return 'Best seller minuman kami: Americano (23K), Black Magic Woman (30K), dan Es Kopi Susu (25K). Untuk makanan favorit ada Beef Nubek Sauce (48K), Fried Rice (35K), dan Tempe Mendoan (27K)!';
             }
             if (q.includes('reservasi') || q.includes('booking') || q.includes('meja') || q.includes('wfc') || q.includes('spot')) {
                 return 'Untuk reservasi meja WFC/nongkrong, klik tombol "Book a spot" di atas atau hubungi WhatsApp kami di +62 812-3456-7890. Tersedia area indoor ber-AC & courtyard!';

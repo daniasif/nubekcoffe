@@ -149,10 +149,13 @@
       const watchItems = state.menu.filter((m) => !m.available).concat(state.menu.filter((m) => m.available && m.bestSeller)).slice(0, 4);
       stockEl.innerHTML = watchItems.map((m) => {
         const soldOut = !m.available;
+        const thumbHtml = m.image
+          ? `<img src="${esc(resolveImage(m.image))}" alt="${esc(m.name)}" class="w-10 h-10 rounded-md object-cover ${soldOut ? 'grayscale' : ''} border border-light-outline-variant shrink-0">`
+          : `<span class="w-10 h-10 rounded-md bg-light-surface-container border border-light-outline-variant flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">restaurant_menu</span></span>`;
         return `
           <div class="py-3 flex items-center justify-between gap-gutter-md">
             <div class="flex items-center gap-gutter-sm">
-              <img src="${esc(resolveImage(m.image))}" alt="${esc(m.name)}" class="w-10 h-10 rounded-md object-cover ${soldOut ? 'grayscale' : ''} border border-light-outline-variant shrink-0">
+              ${thumbHtml}
               <div>
                 <p class="font-title text-title-md text-light-on-surface">${esc(m.name)}</p>
                 <p class="font-body text-body-sm text-light-on-surface-variant">${esc(m.category)}${m.bestSeller ? ' • Best Seller' : ''}</p>

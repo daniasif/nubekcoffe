@@ -32,7 +32,7 @@
         <!-- Hero Photo + Editorial Zine Stickers -->
         <div class="lg:col-span-5 relative flex flex-col gap-gutter-md nubek-reveal">
             <div class="rounded-xl overflow-hidden border-2 border-light-on-surface shadow-[6px_6px_0_#1A1A16] bg-light-surface-container-lowest">
-                <img src="{{ asset('admin-ui/images/hero_cozy_cafe.jpg') }}" alt="Suasana cozy di dalam Nubek Coffee Sanur Kaja dengan pencahayaan hangat dan meja kayu untuk WFC" class="w-full h-72 md:h-80 object-cover transition-transform duration-500 hover:scale-[1.02]">
+                <img src="{{ asset('img/outmoment.jpg') }}" alt="Suasana cozy di dalam Nubek Coffee Sanur Kaja dengan pencahayaan hangat dan meja kayu untuk WFC" class="w-full h-72 md:h-80 object-cover transition-transform duration-500 hover:scale-[1.02]">
             </div>
             <div class="grid grid-cols-2 gap-gutter-md">
                 <div class="p-gutter-md rounded-lg bg-light-surface text-light-on-surface border-2 border-light-on-surface shadow-[4px_4px_0_#1A1A16] -rotate-1 transition-transform duration-150 hover:rotate-0">

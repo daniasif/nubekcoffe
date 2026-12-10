@@ -33,12 +33,12 @@
                         <span class="font-accent text-accent-sm text-light-primary">wfc friendly</span>
                     </div>
                     <p class="font-body text-body-md text-light-on-surface text-pretty">
-                        "Tempatnya tenang banget di dalam gang, cocok buat WFC pagi-pagi sambil minum matcha latte dan croissant hangat."
+                        "Tempatnya tenang banget di dalam gang, cocok buat WFC pagi-pagi sambil minum Americano dan ngemil Tempe Mendoan hangat."
                     </p>
                 </div>
                 <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
                     <span class="font-title text-title-md text-light-on-surface">Nadya Pratiwi</span>
-                    <span class="font-body text-body-sm text-light-on-surface-variant">Uji Matcha Latte</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Americano</span>
                 </footer>
             </article>
 
@@ -74,7 +74,7 @@
                 </div>
                 <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
                     <span class="font-title text-title-md text-light-on-surface">Sinta Dewi</span>
-                    <span class="font-body text-body-sm text-light-on-surface-variant">Chicken Katsu Don</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Beef Nubek Sauce</span>
                 </footer>
             </article>
         </div>

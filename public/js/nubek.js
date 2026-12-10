@@ -26,23 +26,23 @@ const today = iso(new Date());
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const spots = [
-  { n: 'Cozy Corner', d: 'Cushions and warm lights, great for chatting.', cap: 8, img: '/admin-ui/images/hero_cozy_cafe.jpg' },
-  { n: 'Quiet Area', d: 'Long table with power outlets, good for working.', cap: 12, img: '/admin-ui/images/about_pour_over.jpg' },
-  { n: 'Shared Table', d: 'Big table for small groups.', cap: 10, img: '/admin-ui/images/gallery_courtyard_seating.jpg' },
-  { n: 'AC Room', ac: 1, d: 'Enclosed air-conditioned room, cool and quiet. Great for work or small meetings.', cap: 10, img: '/admin-ui/images/hero_cozy_cafe.jpg' },
+  { n: 'Cozy Corner', d: 'Cushions and warm lights, great for chatting.', cap: 8, img: '/img/TEMPAT/outdoorkucink.jpeg' },
+  { n: 'Quiet Area', d: 'Long table with power outlets, good for working.', cap: 12, img: '/img/TEMPAT/outdoor lt2.jpeg' },
+  { n: 'Shared Table', d: 'Big table for small groups.', cap: 10, img: '/img/outmoment.jpg' },
+  { n: 'AC Room', ac: 1, d: 'Enclosed air-conditioned room, cool and quiet. Great for work or small meetings.', cap: 10, img: '/img/TEMPAT/indoorac1.jpeg' },
 ];
 
 const raw = {
   'Espresso Based': [['Espresso', 20], ['Americano', 23, 'b'], ['Piccolo', 27], ['Cappucino', 27], ['Latte', 27], ['Mocha', 30]],
   'Non Coffee': [['Chocolate', 28], ['Matcha', 28], ['Tea', 15], ['Lemon Tea', 18]],
   'Signature': [['Black Magic Woman', 30, 'b'], ['Black Orange', 30], ['Tonic Espresso', 30], ['Americano Lemonade', 30], ['Es Kopi Susu', 25, 'b'], ['Berry Candy', 25]],
-  'Rice Bowl': [['Beef Nubek Sauce', 48, 'b'], ['Chicken Nubek Sauce', 45], ['Spiced Honey Chicken', 45], ['Soy Garlic Chicken', 45], ['Crispy Chicken', 43], ['Saos Padang', 0]],
+  'Rice Bowl': [['Beef Nubek Sauce', 48, 'b'], ['Chicken Nubek Sauce', 45], ['Spiced Honey Chicken', 45], ['Soy Garlic Chicken', 45], ['Crispy Chicken Saos Padang', 43]],
   'Wok': [['Fried Rice', 35, 'b'], ['Fried Noodle', 35]],
   'Snack': [['Pisang Goreng Wijen', 25], ['Tempe Mendoan', 27, 'b'], ['French Fries', 25], ['Sistagor', 35]],
   'Dessert': [['Brownie', 35], ['Honey Butter Toast', 38]],
 };
 
-const defaultImgItems = ['Americano', 'Black Magic Woman', 'Es Kopi Susu', 'Beef Nubek Sauce', 'Fried Rice', 'Tempe Mendoan', 'Brownie'];
+const defaultImgItems = ['Americano', 'Black Magic Woman', 'Es Kopi Susu', 'Beef Nubek Sauce', 'Fried Rice', 'Tempe Mendoan'];
 const defaultRes = () => [
   { id: 1, u: 'seed', spot: 1, date: today, h: 12, g: 4, st: 'Confirmed', name: 'Guest' },
   { id: 2, u: 'seed', spot: 0, date: today, h: 19, g: 5, st: 'Pending', name: 'Guest' },
@@ -53,13 +53,13 @@ const defaultRevs = () => [
   { id: 3, name: 'Sekar', item: 'Es Kopi Susu', text: 'Perfectly sweet, easy to stay long in the cozy corner.', star: 4, status: 'published', date: today },
 ];
 const defaultGallery = () => [
-  { id: 1, title: 'Cozy Cafe Corner', cat: 'Interior', src: '/admin-ui/images/hero_cozy_cafe.jpg', status: 'active' },
-  { id: 2, title: 'Courtyard Seating', cat: 'Outdoor', src: '/admin-ui/images/gallery_courtyard_seating.jpg', status: 'active' },
-  { id: 3, title: 'Manual Brew Bar', cat: 'Coffee & Drink', src: '/admin-ui/images/about_pour_over.jpg', status: 'active' },
-  { id: 4, title: 'Es Kopi Susu Gula Aren', cat: 'Coffee & Drink', src: '/admin-ui/images/menu_kopi_susu.jpg', status: 'active' },
-  { id: 5, title: 'Uji Matcha Latte', cat: 'Coffee & Drink', src: '/admin-ui/images/menu_matcha_latte.jpg', status: 'active' },
-  { id: 6, title: 'Butter Croissant', cat: 'Food & Pastry', src: '/admin-ui/images/menu_butter_croissant.jpg', status: 'active' },
-  { id: 7, title: 'Chicken Katsu Don', cat: 'Food & Pastry', src: '/admin-ui/images/menu_chicken_katsu_don.jpg', status: 'archived' },
+  { id: 1, title: 'Outdoor Garden', cat: 'Outdoor', src: '/img/outmoment.jpg', status: 'active' },
+  { id: 2, title: 'Indoor AC WFC Table', cat: 'Interior', src: '/img/TEMPAT/indoorac2.jpeg', status: 'active' },
+  { id: 3, title: 'Indoor AC Lounge', cat: 'Interior', src: '/img/TEMPAT/indoorac1.jpeg', status: 'active' },
+  { id: 4, title: 'Semi-Outdoor Area', cat: 'Outdoor', src: '/img/TEMPAT/semioutdoor.jpeg', status: 'active' },
+  { id: 5, title: 'Outdoor Lantai 2', cat: 'Outdoor', src: '/img/TEMPAT/outdoor lt2.jpeg', status: 'active' },
+  { id: 6, title: 'Es Kopi Susu Signature', cat: 'Coffee & Drink', src: '/img/Signature/Es Kopi Susu.jpg', status: 'active' },
+  { id: 7, title: 'Beef Nubek Sauce', cat: 'Food', src: '/img/Rice Bowl/Beef Nubek Sauce.jpg', status: 'archived' },
 ];
 const normalizeWa = v => {
   const digits = String(v || '').replace(/\D/g, '');
@@ -130,7 +130,7 @@ const initialGallery = (unified && Array.isArray(unified.gallery) && unified.gal
       id: g.id,
       title: g.title || 'Galeri',
       cat: 'Interior',
-      src: (g.image || '').startsWith('assets/images/') ? '/admin-ui/images/' + g.image.slice('assets/images/'.length) : (g.image || '/admin-ui/images/hero_cozy_cafe.jpg'),
+      src: (g.image || '').startsWith('assets/images/') ? '/admin-ui/images/' + g.image.slice('assets/images/'.length) : (g.image || '/img/outmoment.jpg'),
       status: g.status === 'Aktif' ? 'active' : 'archived',
     }))
   : (Array.isArray(saved.gallery) && saved.gallery.length ? saved.gallery : defaultGallery());

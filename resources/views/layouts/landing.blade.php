@@ -73,10 +73,50 @@
                 heroWa.href = 'https://wa.me/' + cfg.waNumber + '?text=' + encodeURIComponent('Halo Nubek Coffee, saya ingin tanya menu atau meja.');
             }
 
-            // Sync Story copy if admin updated it
+            // Sync Story copy if admin updated it & handle "Show more" toggle
             const storyCopy = document.getElementById('story-copy');
+            const storyToggle = document.getElementById('story-toggle');
             if (storyCopy && cfg.story) {
                 storyCopy.textContent = cfg.story;
+            }
+
+            let storyExpanded = false;
+            function updateStoryClampUi() {
+                if (!storyCopy || !storyToggle) return;
+                const moreLabel = storyToggle.querySelector('[data-story-more]');
+                const lessLabel = storyToggle.querySelector('[data-story-less]');
+                const icon = storyToggle.querySelector('[data-story-icon]');
+
+                if (storyExpanded) {
+                    storyCopy.classList.remove('line-clamp-3');
+                    storyToggle.classList.remove('hidden');
+                    storyToggle.setAttribute('aria-expanded', 'true');
+                    if (moreLabel) moreLabel.classList.add('hidden');
+                    if (lessLabel) lessLabel.classList.remove('hidden');
+                    if (icon) icon.classList.add('rotate-180');
+                    return;
+                }
+
+                storyCopy.classList.add('line-clamp-3');
+                storyToggle.setAttribute('aria-expanded', 'false');
+                if (moreLabel) moreLabel.classList.remove('hidden');
+                if (lessLabel) lessLabel.classList.add('hidden');
+                if (icon) icon.classList.remove('rotate-180');
+
+                const hasOverflow = storyCopy.scrollHeight > storyCopy.clientHeight + 1;
+                storyToggle.classList.toggle('hidden', !hasOverflow);
+            }
+
+            if (storyToggle && storyCopy) {
+                storyToggle.addEventListener('click', () => {
+                    storyExpanded = !storyExpanded;
+                    updateStoryClampUi();
+                });
+                updateStoryClampUi();
+                window.addEventListener('resize', updateStoryClampUi);
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(updateStoryClampUi);
+                }
             }
 
             // Sync Location hours, WFC live status & IG
@@ -224,7 +264,9 @@
                 'mulai 20K aja': 'starts at 20K',
                 'kopi, matcha & pastry fresh': 'fresh coffee, matcha & pastry',
                 'wfc-friendly • Gg. Sari Bunga No.7, Sanur Kaja • buka selasa–minggu (08:00–22:00) • kopi & matcha fresh • harga ramah di kantong •': 'wfc-friendly • Gg. Sari Bunga No.7, Sanur Kaja • open tue–sun (08:00–22:00) • fresh coffee & matcha • wallet-friendly prices •',
-                'Berawal dari rumah keluarga di sudut Gg. Sari Bunga No.7, Nubek Coffee hadir sebagai ruang singgah yang adem dan nggak bikin kantong jebol. Cocok buat kamu yang butuh fokus kerja remote atau sekadar rehat sore.': 'Starting from a family home at the corner of Gg. Sari Bunga No.7, Nubek Coffee is a calm neighborhood sanctuary that stays gentle on your wallet—ideal for remote work or a quiet afternoon break.',
+                'Didirikan pada 21 Desember 2019 di Jalan Hang Tuah No.63, nama "Nubek" diambil dari kata "kebun" yang dibalik—mengusung konsep kedai kopi bernuansa kebun di tengah kota dengan rumah sederhana yang sejuk dan segar. Dipilih di tengah meningkatnya permintaan kopi, Nubek Coffee hadir membawa karakter unik di Denpasar.': 'Founded on December 21, 2019 at Jalan Hang Tuah No.63, the name "Nubek" comes from "kebun" (garden) spelled backwards—bringing a garden-style coffee shop to the city in a humble, cool, and refreshing home. Born from rising coffee demand, Nubek Coffee offers a distinct character in Denpasar.',
+                'Baca selengkapnya': 'Read more',
+                'Tampilkan lebih sedikit': 'Show less',
                 'Harga Ramah di Kantong': 'Wallet-Friendly Prices',
                 'Racikan kopi susu aren, matcha premium, dan rice bowl harian mulai Rp 20.000 tanpa biaya tambahan tersembunyi.': 'Palm sugar iced coffee, premium matcha, and daily rice bowls starting from Rp 20,000 with zero hidden fees.',
                 'Suasana Tenang untuk WFC': 'Calm Atmosphere for WFC',
@@ -316,6 +358,7 @@
                 }
                 document.documentElement.lang = targetLang;
                 if (langBtn) langBtn.textContent = targetLang.toUpperCase();
+                updateStoryClampUi();
             }
 
             if (langBtn) {

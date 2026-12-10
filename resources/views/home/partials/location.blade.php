@@ -17,7 +17,7 @@
                 <div class="flex flex-col gap-1">
                     <h3 class="font-title text-title-md text-light-on-surface">Catatan Akses Gang</h3>
                     <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
-                        Lokasi berada di dalam gang yang tenang. Disarankan menggunakan sepeda motor untuk parkir langsung di halaman kedai, atau parkir mobil di area depan gang lalu jalan kaki 1 menit.
+                        Lokasi berada di dalam gang yang tenang. Akses memadai untuk sepeda motor dan mobil. bisa masuk melalui Jl. Hang Tuah dan Jl Sedap Malam.
                     </p>
                 </div>
             </div>

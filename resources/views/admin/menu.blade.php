@@ -57,12 +57,22 @@
         <div class="flex flex-col gap-gutter-xs">
           <label for="menu-image-select" class="font-label text-label-lg text-light-on-surface">Foto Produk</label>
           <select id="menu-image-select" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            <option value="/admin-ui/images/menu_kopi_susu.jpg">Es Kopi Susu / Mocha / Black Orange</option>
-            <option value="/admin-ui/images/about_pour_over.jpg">Espresso / Americano / Signature Black</option>
-            <option value="/admin-ui/images/hero_cozy_cafe.jpg">Latte / Cappucino / Piccolo</option>
-            <option value="/admin-ui/images/menu_matcha_latte.jpg">Matcha / Lemon Tea / Berry Candy</option>
-            <option value="/admin-ui/images/menu_butter_croissant.jpg">Butter / Almond Croissant</option>
-            <option value="/admin-ui/images/menu_chicken_katsu_don.jpg">Chicken Katsu Don</option>
+            <option value="">Tanpa Foto</option>
+            <option value="/img/Espresso Based/Espresso.jpg">Espresso</option>
+            <option value="/img/Espresso Based/Americano.jpg">Americano</option>
+            <option value="/img/Espresso Based/Piccolo.jpg">Piccolo</option>
+            <option value="/img/picolo.jpg">Cappucino / Latte</option>
+            <option value="/img/Non-Coffee/Matcha.jpeg">Matcha</option>
+            <option value="/img/Non-Coffee/Tea.jpg">Tea</option>
+            <option value="/img/Non-Coffee/Lemon Tea.jpg">Lemon Tea</option>
+            <option value="/img/Signature/Black Magic Woman.jpg">Black Magic Woman</option>
+            <option value="/img/Signature/Es Kopi Susu.jpg">Es Kopi Susu</option>
+            <option value="/img/Signature/Tonic Espresso.jpg">Tonic Espresso</option>
+            <option value="/img/Rice Bowl/Beef Nubek Sauce.jpg">Beef Nubek Sauce</option>
+            <option value="/img/Wok/Fried Noodle.jpeg">Fried Noodle</option>
+            <option value="/img/Snack/Tempe Mendoan.jpg">Tempe Mendoan</option>
+            <option value="/img/Snack/French Fries.jpg">French Fries</option>
+            <option value="/img/Snack/Sistagor.jpeg">Sistagor</option>
           </select>
         </div>
 
@@ -149,11 +159,14 @@
               : 'bg-light-error-container text-light-on-error-container';
             const dotCls = m.available ? 'bg-light-secondary' : 'bg-light-error';
             const availLabel = m.available ? 'Tersedia' : 'Habis';
+            const thumbHtml = m.image
+              ? `<img src="${esc(resolveImage(m.image))}" alt="${esc(m.name)}" class="w-12 h-12 rounded-md object-cover border border-light-outline-variant shrink-0 ${m.available ? '' : 'grayscale'}">`
+              : `<span class="w-12 h-12 rounded-md bg-light-surface-container border border-light-outline-variant flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">restaurant_menu</span></span>`;
             return `
               <tr class="hover:bg-light-surface-container-low transition-colors">
                 <td class="py-3.5 px-gutter-lg min-w-[260px]">
                   <div class="flex items-center gap-gutter-md">
-                    <img src="${esc(resolveImage(m.image))}" alt="${esc(m.name)}" class="w-12 h-12 rounded-md object-cover border border-light-outline-variant shrink-0 ${m.available ? '' : 'grayscale'}">
+                    ${thumbHtml}
                     <div class="flex flex-col gap-0.5">
                       <div class="flex items-center gap-gutter-xs flex-wrap">
                         <span class="font-title text-title-md text-light-on-surface">${esc(m.name)}</span>
@@ -186,8 +199,9 @@
         if (item) {
           modalTitle.textContent = 'Edit Menu';
           editIdInput.value = String(item.id);
-          imgSelect.value = resolveImage(item.image) || defaultImage;
-          if (!imgSelect.value) imgSelect.value = defaultImage;
+          const resolvedImg = item.image ? resolveImage(item.image) : '';
+          imgSelect.value = resolvedImg;
+          if (imgSelect.value !== resolvedImg) imgSelect.value = defaultImage;
           nameInput.value = item.name;
           priceInput.value = String(item.price);
           catInput.value = item.category;

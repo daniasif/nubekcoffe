@@ -3,14 +3,19 @@
 
   const STORAGE_KEY = 'nubek_coffee_state_v3';
   const SESSION_KEY = 'nubek_coffee_session_v1';
+  const CATALOG_VERSION = 2;
+  const LEGACY_DEFAULT_STORY = 'Berawal dari rumah keluarga di sudut Gg. Sari Bunga No.7, Nubek Coffee hadir sebagai ruang singgah yang adem dan nggak bikin kantong jebol. Cocok buat kamu yang butuh fokus kerja remote atau sekadar rehat sore.';
 
   const DEFAULT_STATE = {
+    catalogVersion: CATALOG_VERSION,
     categories: [
       { id: 'espresso-based', name: 'Espresso Based' },
       { id: 'non-coffee', name: 'Non Coffee' },
       { id: 'signature', name: 'Signature' },
-      { id: 'pastry', name: 'Pastry & Snack' },
-      { id: 'main', name: 'Main Course' }
+      { id: 'rice-bowl', name: 'Rice Bowl' },
+      { id: 'wok', name: 'Wok' },
+      { id: 'snack', name: 'Snack' },
+      { id: 'dessert', name: 'Dessert' }
     ],
     menu: [
       // ESPRESSO BASED
@@ -20,7 +25,7 @@
         category: 'Espresso Based',
         price: 20000,
         description: 'Single / double shot house-blend pilihan',
-        image: '/admin-ui/images/about_pour_over.jpg',
+        image: '/img/Espresso Based/Espresso.jpg',
         bestSeller: false,
         available: true
       },
@@ -30,8 +35,8 @@
         category: 'Espresso Based',
         price: 23000,
         description: 'Espresso segar dengan air mineral dingin / panas',
-        image: '/admin-ui/images/about_pour_over.jpg',
-        bestSeller: false,
+        image: '/img/Espresso Based/Americano.jpg',
+        bestSeller: true,
         available: true
       },
       {
@@ -40,7 +45,7 @@
         category: 'Espresso Based',
         price: 27000,
         description: 'Ristretto kuat berpadu susu micro-foam hangat',
-        image: '/admin-ui/images/hero_cozy_cafe.jpg',
+        image: '/img/Espresso Based/Piccolo.jpg',
         bestSeller: false,
         available: true
       },
@@ -50,7 +55,7 @@
         category: 'Espresso Based',
         price: 27000,
         description: 'Espresso klasik dengan busa susu tebal nan lembut',
-        image: '/admin-ui/images/hero_cozy_cafe.jpg',
+        image: '/img/picolo.jpg',
         bestSeller: false,
         available: true
       },
@@ -60,8 +65,8 @@
         category: 'Espresso Based',
         price: 27000,
         description: 'Espresso seimbang dengan steamed fresh milk creamy',
-        image: '/admin-ui/images/hero_cozy_cafe.jpg',
-        bestSeller: true,
+        image: '',
+        bestSeller: false,
         available: true
       },
       {
@@ -70,7 +75,7 @@
         category: 'Espresso Based',
         price: 30000,
         description: 'Perpaduan espresso, cokelat pekat, dan susu segar',
-        image: '/admin-ui/images/menu_kopi_susu.jpg',
+        image: '',
         bestSeller: false,
         available: true
       },
@@ -81,7 +86,7 @@
         category: 'Non Coffee',
         price: 28000,
         description: 'Minuman cokelat kaya rasa, nikmat panas maupun dingin',
-        image: '/admin-ui/images/menu_kopi_susu.jpg',
+        image: '',
         bestSeller: false,
         available: true
       },
@@ -90,9 +95,9 @@
         name: 'Matcha',
         category: 'Non Coffee',
         price: 28000,
-        description: 'Matcha seremonial lembut dengan susu segar',
-        image: '/admin-ui/images/menu_matcha_latte.jpg',
-        bestSeller: true,
+        description: 'Matcha lembut berpadu susu segar yang creamy',
+        image: '/img/Non-Coffee/Matcha.jpeg',
+        bestSeller: false,
         available: true
       },
       {
@@ -101,7 +106,7 @@
         category: 'Non Coffee',
         price: 15000,
         description: 'Seduhan teh pilihan yang ringan dan menenangkan',
-        image: '/admin-ui/images/about_pour_over.jpg',
+        image: '/img/Non-Coffee/Tea.jpg',
         bestSeller: false,
         available: true
       },
@@ -111,7 +116,7 @@
         category: 'Non Coffee',
         price: 18000,
         description: 'Teh segar dengan perasan lemon asli yang menyegarkan',
-        image: '/admin-ui/images/menu_matcha_latte.jpg',
+        image: '/img/Non-Coffee/Lemon Tea.jpg',
         bestSeller: false,
         available: true
       },
@@ -121,8 +126,8 @@
         name: 'Black Magic Woman',
         category: 'Signature',
         price: 30000,
-        description: 'Racikan signature espresso gelap beraroma khas Nubek',
-        image: '/admin-ui/images/about_pour_over.jpg',
+        description: 'Racikan signature kopi gelap beraroma khas Nubek',
+        image: '/img/Signature/Black Magic Woman.jpg',
         bestSeller: true,
         available: true
       },
@@ -132,7 +137,7 @@
         category: 'Signature',
         price: 30000,
         description: 'Espresso dingin berpadu segarnya perasan jeruk manis',
-        image: '/admin-ui/images/menu_kopi_susu.jpg',
+        image: '',
         bestSeller: false,
         available: true
       },
@@ -142,7 +147,7 @@
         category: 'Signature',
         price: 30000,
         description: 'Espresso double shot di atas tonic water dingin berkilau',
-        image: '/admin-ui/images/about_pour_over.jpg',
+        image: '/img/Signature/Tonic Espresso.jpg',
         bestSeller: false,
         available: true
       },
@@ -152,7 +157,7 @@
         category: 'Signature',
         price: 30000,
         description: 'Kopi hitam segar dengan sentuhan lemonade citrus',
-        image: '/admin-ui/images/about_pour_over.jpg',
+        image: '',
         bestSeller: false,
         available: true
       },
@@ -162,7 +167,7 @@
         category: 'Signature',
         price: 25000,
         description: 'Kopi susu andalan Nubek dengan gula aren seimbang',
-        image: '/admin-ui/images/menu_kopi_susu.jpg',
+        image: '/img/Signature/Es Kopi Susu.jpg',
         bestSeller: true,
         available: true
       },
@@ -172,83 +177,214 @@
         category: 'Signature',
         price: 25000,
         description: 'Minuman signature berry manis-segar tanpa kopi',
-        image: '/admin-ui/images/menu_matcha_latte.jpg',
+        image: '',
         bestSeller: false,
         available: true
       },
-      // PASTRY & SNACK + MAIN COURSE (Stitch items preserved)
+      // RICE BOWL
       {
         id: 17,
-        name: 'Butter Croissant',
-        category: 'Pastry & Snack',
-        price: 24000,
-        description: 'Dipanggang hangat tiap pagi dengan butter Prancis',
-        image: '/admin-ui/images/menu_butter_croissant.jpg',
+        name: 'Beef Nubek Sauce',
+        category: 'Rice Bowl',
+        price: 48000,
+        description: 'Rice bowl daging sapi dengan saus spesial khas Nubek',
+        image: '/img/Rice Bowl/Beef Nubek Sauce.jpg',
         bestSeller: true,
         available: true
       },
       {
         id: 18,
-        name: 'Almond Croissant',
-        category: 'Pastry & Snack',
-        price: 26000,
-        description: 'Pastry cokelat & irisan almond panggang',
-        image: '/admin-ui/images/menu_butter_croissant.jpg',
+        name: 'Chicken Nubek Sauce',
+        category: 'Rice Bowl',
+        price: 45000,
+        description: 'Rice bowl ayam gurih dengan saus spesial khas Nubek',
+        image: '',
         bestSeller: false,
-        available: false
+        available: true
       },
       {
         id: 19,
-        name: 'Chicken Katsu Don',
-        category: 'Main Course',
-        price: 38000,
-        description: 'Nasi hangat, ayam katsu renyah & saus wijen',
-        image: '/admin-ui/images/menu_chicken_katsu_don.jpg',
+        name: 'Spiced Honey Chicken',
+        category: 'Rice Bowl',
+        price: 45000,
+        description: 'Ayam crispy dengan balutan madu berbumbu hangat',
+        image: '',
+        bestSeller: false,
+        available: true
+      },
+      {
+        id: 20,
+        name: 'Soy Garlic Chicken',
+        category: 'Rice Bowl',
+        price: 45000,
+        description: 'Ayam renyah dengan saus kecap bawang putih gurih',
+        image: '',
+        bestSeller: false,
+        available: true
+      },
+      {
+        id: 21,
+        name: 'Crispy Chicken Saos Padang',
+        category: 'Rice Bowl',
+        price: 43000,
+        description: 'Ayam goreng renyah disiram saos Padang pedas-gurih',
+        image: '',
+        bestSeller: false,
+        available: true
+      },
+      // WOK
+      {
+        id: 22,
+        name: 'Fried Rice',
+        category: 'Wok',
+        price: 35000,
+        description: 'Nasi goreng rumahan wangi wok dengan topping lengkap',
+        image: '',
         bestSeller: true,
+        available: true
+      },
+      {
+        id: 23,
+        name: 'Fried Noodle',
+        category: 'Wok',
+        price: 35000,
+        description: 'Mie goreng gurih dimasak fresh per pesanan',
+        image: '/img/Wok/Fried Noodle.jpeg',
+        bestSeller: false,
+        available: true
+      },
+      // SNACK
+      {
+        id: 24,
+        name: 'Pisang Goreng Wijen',
+        category: 'Snack',
+        price: 25000,
+        description: 'Pisang goreng renyah bertabur wijen hangat',
+        image: '',
+        bestSeller: false,
+        available: true
+      },
+      {
+        id: 25,
+        name: 'Tempe Mendoan',
+        category: 'Snack',
+        price: 27000,
+        description: 'Tempe mendoan hangat renyah dengan sambal kecap',
+        image: '/img/Snack/Tempe Mendoan.jpg',
+        bestSeller: true,
+        available: true
+      },
+      {
+        id: 26,
+        name: 'French Fries',
+        category: 'Snack',
+        price: 25000,
+        description: 'Kentang goreng renyah cocok teman ngopi atau WFC',
+        image: '/img/Snack/French Fries.jpg',
+        bestSeller: false,
+        available: true
+      },
+      {
+        id: 27,
+        name: 'Sistagor',
+        category: 'Snack',
+        price: 35000,
+        description: 'Sosis, kentang goreng, dan camilan mix dalam satu porsi',
+        image: '/img/Snack/Sistagor.jpeg',
+        bestSeller: false,
+        available: true
+      },
+      // DESSERT
+      {
+        id: 28,
+        name: 'Brownie',
+        category: 'Dessert',
+        price: 35000,
+        description: 'Fudgy chocolate brownie lembut teman minum kopi',
+        image: '',
+        bestSeller: false,
+        available: true
+      },
+      {
+        id: 29,
+        name: 'Honey Butter Toast',
+        category: 'Dessert',
+        price: 38000,
+        description: 'Roti panggang mentega madu hangat dan renyah',
+        image: '',
+        bestSeller: false,
         available: true
       }
     ],
     gallery: [
       {
         id: 1,
-        title: 'Courtyard Semi-Outdoor',
-        alt: 'Area duduk courtyard semi-outdoor di Nubek Coffee',
-        image: '/admin-ui/images/gallery_courtyard_seating.jpg',
+        title: 'Outdoor Garden',
+        alt: 'Suasana halaman kebun outdoor di Nubek Coffee',
+        image: '/img/outmoment.jpg',
         status: 'Aktif'
       },
       {
         id: 2,
-        title: 'Indoor WFC Corner',
-        alt: 'Suasana indoor WFC-friendly dengan Wi-Fi dan colokan',
-        image: '/admin-ui/images/hero_cozy_cafe.jpg',
+        title: 'Indoor AC WFC Table',
+        alt: 'Meja kayu panjang untuk WFC di ruang indoor ber-AC Nubek Coffee',
+        image: '/img/TEMPAT/indoorac2.jpeg',
         status: 'Aktif'
       },
       {
         id: 3,
-        title: 'Manual Brew Bar',
-        alt: 'Proses seduh manual pour-over di bar Nubek Coffee',
-        image: '/admin-ui/images/about_pour_over.jpg',
+        title: 'Indoor AC Lounge',
+        alt: 'Area duduk indoor ber-AC yang nyaman di Nubek Coffee',
+        image: '/img/TEMPAT/indoorac1.jpeg',
         status: 'Aktif'
       },
       {
         id: 4,
-        title: 'Es Kopi Susu',
-        alt: 'Es Kopi Susu andalan Nubek Coffee',
-        image: '/admin-ui/images/menu_kopi_susu.jpg',
+        title: 'Semi-Outdoor Area',
+        alt: 'Area duduk semi-outdoor di Nubek Coffee',
+        image: '/img/TEMPAT/semioutdoor.jpeg',
         status: 'Aktif'
       },
       {
         id: 5,
-        title: 'Matcha',
-        alt: 'Matcha dingin di atas tatakan kayu Nubek Coffee',
-        image: '/admin-ui/images/menu_matcha_latte.jpg',
+        title: 'Outdoor Lantai 2',
+        alt: 'Area duduk santai lantai 2 di Nubek Coffee',
+        image: '/img/TEMPAT/outdoor lt2.jpeg',
         status: 'Aktif'
       },
       {
         id: 6,
-        title: 'Butter Croissant Pagi',
-        alt: 'Croissant hangat pendamping kopi pagi di Nubek Coffee',
-        image: '/admin-ui/images/menu_butter_croissant.jpg',
+        title: 'Outdoor Taman Malam',
+        alt: 'Suasana taman outdoor Nubek Coffee di malam hari',
+        image: '/img/TEMPAT/ourdoortaman.jpeg',
+        status: 'Aktif'
+      },
+      {
+        id: 7,
+        title: 'Outdoor Courtyard',
+        alt: 'Area courtyard taman teduh di Nubek Coffee',
+        image: '/img/TEMPAT/outdoorkucink.jpeg',
+        status: 'Aktif'
+      },
+      {
+        id: 8,
+        title: 'Indoor AC Sofa Corner',
+        alt: 'Sudut sofa santai di ruang indoor ber-AC Nubek Coffee',
+        image: '/img/TEMPAT/indoorac3.jpeg',
+        status: 'Aktif'
+      },
+      {
+        id: 9,
+        title: 'Es Kopi Susu Signature',
+        alt: 'Es Kopi Susu andalan Nubek Coffee',
+        image: '/img/Signature/Es Kopi Susu.jpg',
+        status: 'Aktif'
+      },
+      {
+        id: 10,
+        title: 'Beef Nubek Sauce',
+        alt: 'Rice bowl Beef Nubek Sauce favorit di Nubek Coffee',
+        image: '/img/Rice Bowl/Beef Nubek Sauce.jpg',
         status: 'Arsip'
       }
     ],
@@ -258,9 +394,9 @@
         name: 'Nadya Pratiwi',
         date: '18 Nov 2026',
         rating: '5.0',
-        menu: 'Matcha',
+        menu: 'Americano',
         vibe: 'wfc friendly',
-        quote: 'Tempatnya tenang banget di dalam gang, cocok buat WFC pagi-pagi sambil minum Matcha dan croissant hangat.',
+        quote: 'Tempatnya tenang banget di dalam gang, cocok buat WFC pagi-pagi sambil minum Americano dan ngemil Tempe Mendoan hangat.',
         status: 'Tampil'
       },
       {
@@ -270,7 +406,7 @@
         rating: '5.0',
         menu: 'Es Kopi Susu',
         vibe: 'harga ramah',
-        quote: 'Es Kopi Susu-nya balance, nggak kemanisan. Area courtyard sore hari adem banget buat ngobrol santai.',
+        quote: 'Es Kopi Susu-nya balance, nggak kemanisan. Area kebun sore hari adem banget buat ngobrol santai.',
         status: 'Tampil'
       },
       {
@@ -278,9 +414,9 @@
         name: 'Sinta Dewi',
         date: '23 Nov 2026',
         rating: '5.0',
-        menu: 'Chicken Katsu Don',
+        menu: 'Beef Nubek Sauce',
         vibe: 'tenang & cozy',
-        quote: 'Hidden gem Sanur Kaja! Harga mahasiswa tapi rasanya niat banget. Colokan banyak dan Wi-Fi stabil buat meeting.',
+        quote: 'Hidden gem Sanur Kaja! Beef Nubek Sauce-nya juara, colokan banyak dan Wi-Fi stabil buat kerja.',
         status: 'Tampil'
       },
       {
@@ -288,9 +424,9 @@
         name: 'Bima Pratama',
         date: '25 Nov 2026',
         rating: '4.0',
-        menu: 'Butter Croissant',
+        menu: 'Tempe Mendoan',
         vibe: 'wfc friendly',
-        quote: 'Croissant-nya flaky dan masih hangat pas disajikan. Enak buat kerja siang karena musiknya pelan.',
+        quote: 'Tempe Mendoan-nya renyah dan masih hangat pas disajikan. Enak buat kerja siang karena suasananya sejuk.',
         status: 'Menunggu'
       },
       {
@@ -299,7 +435,7 @@
         date: '26 Nov 2026',
         rating: '5.0',
         menu: 'Black Magic Woman',
-        vibe: 'kopi & matcha juara',
+        vibe: 'kopi signature juara',
         quote: 'Baristanya ramah banget, rekomenin Black Magic Woman pas siang terik. Bakal balik lagi minggu depan.',
         status: 'Menunggu'
       }
@@ -391,7 +527,7 @@
       closedDates: ['2026-12-25'],
       holidayNote: 'Tutup setiap hari Senin. Selasa–Jumat buka 08:00–22:00 WITA, Sabtu–Minggu 08:00–23:00 WITA.',
       wfcStatus: 'Lega • Banyak Meja Kosong',
-      story: 'Berawal dari rumah keluarga di sudut Gg. Sari Bunga No.7, Nubek Coffee hadir sebagai ruang singgah yang adem dan nggak bikin kantong jebol. Cocok buat kamu yang butuh fokus kerja remote atau sekadar rehat sore.'
+      story: 'Didirikan pada 21 Desember 2019 di Jalan Hang Tuah No.63, nama "Nubek" diambil dari kata "kebun" yang dibalik. Mengusung konsep kedai kopi bernuansa kebun di tengah kota dengan rumah sederhana yang sejuk dan segar. Dipilih di tengah meningkatnya permintaan kopi, Nubek Coffee hadir membawa karakter unik di Denpasar.'
     }
   };
 
@@ -408,14 +544,24 @@
         return seed;
       }
       const parsed = JSON.parse(raw);
-      return {
-        categories: Array.isArray(parsed.categories) ? parsed.categories : clone(DEFAULT_STATE.categories),
-        menu: Array.isArray(parsed.menu) ? parsed.menu : clone(DEFAULT_STATE.menu),
-        gallery: Array.isArray(parsed.gallery) ? parsed.gallery : clone(DEFAULT_STATE.gallery),
-        reviews: Array.isArray(parsed.reviews) ? parsed.reviews : clone(DEFAULT_STATE.reviews),
+      const needsCatalogSync = !parsed.catalogVersion || parsed.catalogVersion < CATALOG_VERSION;
+      const mergedSettings = Object.assign(clone(DEFAULT_STATE.settings), parsed.settings || {});
+      if (!mergedSettings.story || mergedSettings.story === LEGACY_DEFAULT_STORY) {
+        mergedSettings.story = DEFAULT_STATE.settings.story;
+      }
+      const nextState = {
+        catalogVersion: CATALOG_VERSION,
+        categories: needsCatalogSync || !Array.isArray(parsed.categories) ? clone(DEFAULT_STATE.categories) : parsed.categories,
+        menu: needsCatalogSync || !Array.isArray(parsed.menu) ? clone(DEFAULT_STATE.menu) : parsed.menu,
+        gallery: needsCatalogSync || !Array.isArray(parsed.gallery) ? clone(DEFAULT_STATE.gallery) : parsed.gallery,
+        reviews: needsCatalogSync || !Array.isArray(parsed.reviews) ? clone(DEFAULT_STATE.reviews) : parsed.reviews,
         reservations: Array.isArray(parsed.reservations) ? parsed.reservations : clone(DEFAULT_STATE.reservations),
-        settings: Object.assign(clone(DEFAULT_STATE.settings), parsed.settings || {})
+        settings: mergedSettings
       };
+      if (needsCatalogSync) {
+        saveState(nextState);
+      }
+      return nextState;
     } catch (e) {
       return clone(DEFAULT_STATE);
     }

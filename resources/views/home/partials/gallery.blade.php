@@ -25,9 +25,9 @@
             <div id="carousel-track" class="nubek-carousel-track flex items-center" style="transform: translateX(0%);">
                 <figure data-slide-index="0" class="gallery-slide nubek-carousel-slide w-full md:w-1/3 shrink-0 px-2 md:px-3">
                     <div class="gallery-card rounded-xl overflow-hidden border-2 border-light-on-surface bg-light-surface-container-lowest flex flex-col transition-all duration-500">
-                        <img src="{{ asset('admin-ui/images/gallery_courtyard_seating.jpg') }}" alt="Area duduk courtyard semi-outdoor di Nubek Coffee" class="w-full h-64 md:h-72 object-cover">
+                        <img src="{{ asset('img/outmoment.jpg') }}" alt="Suasana halaman kebun outdoor di Nubek Coffee" class="w-full h-64 md:h-72 object-cover">
                         <figcaption class="gallery-caption px-gutter-md py-gutter-sm bg-light-surface-container-lowest border-t-2 border-light-on-surface flex items-center justify-between gap-gutter-sm">
-                            <span class="font-title text-title-md text-light-on-surface">Courtyard Semi-Outdoor</span>
+                            <span class="font-title text-title-md text-light-on-surface">Outdoor Garden</span>
                             <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0">01 / 05</span>
                         </figcaption>
                     </div>
@@ -35,9 +35,9 @@
 
                 <figure data-slide-index="1" class="gallery-slide nubek-carousel-slide w-full md:w-1/3 shrink-0 px-2 md:px-3">
                     <div class="gallery-card rounded-xl overflow-hidden border-2 border-light-on-surface bg-light-surface-container-lowest flex flex-col transition-all duration-500">
-                        <img src="{{ asset('admin-ui/images/hero_cozy_cafe.jpg') }}" alt="Suasana indoor WFC-friendly di Nubek Coffee" class="w-full h-64 md:h-72 object-cover">
+                        <img src="{{ asset('img/TEMPAT/indoorac2.jpeg') }}" alt="Meja kayu panjang untuk WFC di ruang indoor ber-AC Nubek Coffee" class="w-full h-64 md:h-72 object-cover">
                         <figcaption class="gallery-caption px-gutter-md py-gutter-sm bg-light-surface-container-lowest border-t-2 border-light-on-surface flex items-center justify-between gap-gutter-sm">
-                            <span class="font-title text-title-md text-light-on-surface">Indoor WFC Corner</span>
+                            <span class="font-title text-title-md text-light-on-surface">Indoor AC WFC Table</span>
                             <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0">02 / 05</span>
                         </figcaption>
                     </div>
@@ -45,9 +45,9 @@
 
                 <figure data-slide-index="2" class="gallery-slide nubek-carousel-slide w-full md:w-1/3 shrink-0 px-2 md:px-3">
                     <div class="gallery-card rounded-xl overflow-hidden border-2 border-light-on-surface bg-light-surface-container-lowest flex flex-col transition-all duration-500">
-                        <img src="{{ asset('admin-ui/images/about_pour_over.jpg') }}" alt="Proses seduh manual pour-over di bar Nubek Coffee" class="w-full h-64 md:h-72 object-cover">
+                        <img src="{{ asset('img/TEMPAT/indoorac1.jpeg') }}" alt="Area duduk indoor ber-AC yang nyaman di Nubek Coffee" class="w-full h-64 md:h-72 object-cover">
                         <figcaption class="gallery-caption px-gutter-md py-gutter-sm bg-light-surface-container-lowest border-t-2 border-light-on-surface flex items-center justify-between gap-gutter-sm">
-                            <span class="font-title text-title-md text-light-on-surface">Manual Brew Bar</span>
+                            <span class="font-title text-title-md text-light-on-surface">Indoor AC Lounge</span>
                             <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0">03 / 05</span>
                         </figcaption>
                     </div>
@@ -55,9 +55,9 @@
 
                 <figure data-slide-index="3" class="gallery-slide nubek-carousel-slide w-full md:w-1/3 shrink-0 px-2 md:px-3">
                     <div class="gallery-card rounded-xl overflow-hidden border-2 border-light-on-surface bg-light-surface-container-lowest flex flex-col transition-all duration-500">
-                        <img src="{{ asset('admin-ui/images/menu_kopi_susu.jpg') }}" alt="Es Kopi Susu Nubek dengan gula aren Bali" class="w-full h-64 md:h-72 object-cover">
+                        <img src="{{ asset('img/TEMPAT/semioutdoor.jpeg') }}" alt="Area duduk semi-outdoor di Nubek Coffee" class="w-full h-64 md:h-72 object-cover">
                         <figcaption class="gallery-caption px-gutter-md py-gutter-sm bg-light-surface-container-lowest border-t-2 border-light-on-surface flex items-center justify-between gap-gutter-sm">
-                            <span class="font-title text-title-md text-light-on-surface">Es Kopi Susu Nubek</span>
+                            <span class="font-title text-title-md text-light-on-surface">Semi-Outdoor Area</span>
                             <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0">04 / 05</span>
                         </figcaption>
                     </div>
@@ -65,9 +65,9 @@
 
                 <figure data-slide-index="4" class="gallery-slide nubek-carousel-slide w-full md:w-1/3 shrink-0 px-2 md:px-3">
                     <div class="gallery-card rounded-xl overflow-hidden border-2 border-light-on-surface bg-light-surface-container-lowest flex flex-col transition-all duration-500">
-                        <img src="{{ asset('admin-ui/images/menu_matcha_latte.jpg') }}" alt="Uji Matcha Latte dingin di atas tatakan kayu" class="w-full h-64 md:h-72 object-cover">
+                        <img src="{{ asset('img/TEMPAT/outdoor lt2.jpeg') }}" alt="Area duduk santai lantai 2 di Nubek Coffee" class="w-full h-64 md:h-72 object-cover">
                         <figcaption class="gallery-caption px-gutter-md py-gutter-sm bg-light-surface-container-lowest border-t-2 border-light-on-surface flex items-center justify-between gap-gutter-sm">
-                            <span class="font-title text-title-md text-light-on-surface">Uji Matcha Latte</span>
+                            <span class="font-title text-title-md text-light-on-surface">Outdoor Lantai 2</span>
                             <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0">05 / 05</span>
                         </figcaption>
                     </div>
