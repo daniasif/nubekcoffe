@@ -2,6 +2,8 @@
 
 @section('title', 'Nubek Coffee — Your Cozy Corner in Sanur Kaja')
 
+@section('view', 'home')
+
 @section('content')
     @include('home.partials.hero')
     @include('home.partials.story')

@@ -8,6 +8,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon/favicon-32x32.png') }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon/favicon-16x16.png') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('favicon/apple-touch-icon.png') }}">
+   
     <link rel="manifest" href="{{ asset('favicon/site.webmanifest') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,8 +17,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="stylesheet" href="{{ asset('css/nubek.css') }}">
 </head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+<body data-view="@yield('view')" class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
     <div class="min-h-screen flex flex-col">
         @include('partials.navbar')
 
@@ -81,6 +83,7 @@
 
     </script>
 
+    <script src="{{ asset('js/nubek.js') }}" defer></script>
     @stack('scripts')
 </body>
 </html>

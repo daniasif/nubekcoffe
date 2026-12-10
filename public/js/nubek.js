@@ -1313,6 +1313,7 @@ const ID = {
   "Reject": "Tolak",
   "Full": "Penuh",
   "Home": "Beranda",
+  "About": "Tentang",
   "Places": "Tempat",
   "Story": "Cerita",
   "Reviews": "Ulasan",
@@ -1606,29 +1607,63 @@ async function loadG() {
   ).join('');
 }
 
+
 function spyInit() {
-  if (document.body.dataset.view === 'home') {
-    const spy = new IntersectionObserver(es => es.forEach(x => {
-      if (x.isIntersecting) {
-        $$('.links a').forEach(a => {
-          const href = a.getAttribute('href') || '';
-          const hash = href.includes('#') ? '#' + href.split('#')[1] : '';
-          a.classList.toggle('act', hash === '#' + x.target.id);
-        });
+  const header = document.querySelector('header[data-active-section]');
+  if (!header) return;
+
+  const desktopLinks = document.querySelectorAll(
+    '[aria-label="Navigasi Utama"] [data-nav-section]'
+  );
+
+  const mobileLinks = document.querySelectorAll(
+    '[aria-label="Navigasi Mobile"] [data-nav-section]'
+  );
+
+  const allLinks = [...desktopLinks, ...mobileLinks];
+
+  function setActive(section) {
+    allLinks.forEach(link => {
+      const active = link.dataset.navSection === section;
+
+      link.classList.toggle('nav-active', active);
+
+      if (active) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
       }
-    }), { rootMargin: '-45% 0px -50% 0px' });
-    ['beranda', 'menu', 'cerita', 'review', 'lokasi'].forEach(i => {
-      const el = document.getElementById(i);
-      if (el) spy.observe(el);
     });
   }
-  if ($('#collage')) {
-    const slides = S.gallery.filter(g => g.status === 'active').slice(0, 3);
-    $('#collage').innerHTML = slides.length === 3
-      ? slides.map(g => `<div class="ph"><img src="${esc(g.src)}" alt="${esc(g.title)}"></div>`).join('')
-      : [1, 4, 2].map(i => `<div class="ph">${img(i, i == 4 ? 'cup' : 'room')}</div>`).join('');
-  }
+
+  // Active awal mengikuti route Laravel
+  setActive(header.dataset.activeSection || 'home');
+
+  // Pantau section saat berada di halaman Home
+  if (document.body.dataset.view !== 'home') return;
+
+  const sections = ['home', 'about', 'menu', 'gallery', 'reviews', 'location']
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+
+  if (!sections.length) return;
+
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries
+      .filter(entry => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+    if (visible.length) {
+      setActive(visible[0].target.id);
+    }
+  }, {
+    rootMargin: '-20% 0px -60% 0px',
+    threshold: [0, 0.1, 0.25, 0.5]
+  });
+
+  sections.forEach(section => observer.observe(section));
 }
+
 
 /* auth */
 let reg = false;

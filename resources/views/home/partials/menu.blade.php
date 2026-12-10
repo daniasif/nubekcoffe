@@ -12,19 +12,19 @@
 
         <!-- Category Filter Pills -->
         <div role="tablist" aria-label="Kategori Menu" class="flex flex-wrap items-center gap-gutter-sm nubek-reveal">
-            <button type="button" role="tab" aria-selected="true" data-cat="all" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-150">
+            <button type="button" role="tab" aria-selected="true" data-cat="all" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface font-label text-label-lg transition-all duration-150 bg-transparent text-light-on-surface hover:bg-light-on-surface/10 aria-selected:bg-light-secondary aria-selected:text-light-on-secondary aria-selected:border-light-secondary aria-selected:hover:bg-light-secondary/90">
                 <span>Semua</span>
             </button>
-            <button type="button" role="tab" aria-selected="false" data-cat="coffee" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface bg-transparent text-light-on-surface font-label text-label-lg transition-colors duration-150 hover:bg-light-surface-container">
+            <button type="button" role="tab" aria-selected="false" data-cat="coffee" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface font-label text-label-lg transition-all duration-150 bg-transparent text-light-on-surface hover:bg-light-on-surface/10 aria-selected:bg-light-secondary aria-selected:text-light-on-secondary aria-selected:border-light-secondary aria-selected:hover:bg-light-secondary/90">
                 <span>Coffee</span>
             </button>
-            <button type="button" role="tab" aria-selected="false" data-cat="non-coffee" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface bg-transparent text-light-on-surface font-label text-label-lg transition-colors duration-150 hover:bg-light-surface-container">
+            <button type="button" role="tab" aria-selected="false" data-cat="non-coffee" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface font-label text-label-lg transition-all duration-150 bg-transparent text-light-on-surface hover:bg-light-on-surface/10 aria-selected:bg-light-secondary aria-selected:text-light-on-secondary aria-selected:border-light-secondary aria-selected:hover:bg-light-secondary/90">
                 <span>Non-Coffee</span>
             </button>
-            <button type="button" role="tab" aria-selected="false" data-cat="pastry" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface bg-transparent text-light-on-surface font-label text-label-lg transition-colors duration-150 hover:bg-light-surface-container">
+            <button type="button" role="tab" aria-selected="false" data-cat="pastry" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface font-label text-label-lg transition-all duration-150 bg-transparent text-light-on-surface hover:bg-light-on-surface/10 aria-selected:bg-light-secondary aria-selected:text-light-on-secondary aria-selected:border-light-secondary aria-selected:hover:bg-light-secondary/90">
                 <span>Pastry &amp; Snack</span>
             </button>
-            <button type="button" role="tab" aria-selected="false" data-cat="main" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface bg-transparent text-light-on-surface font-label text-label-lg transition-colors duration-150 hover:bg-light-surface-container">
+            <button type="button" role="tab" aria-selected="false" data-cat="main" class="menu-tab px-gutter-lg py-2 rounded-full border-2 border-light-on-surface font-label text-label-lg transition-all duration-150 bg-transparent text-light-on-surface hover:bg-light-on-surface/10 aria-selected:bg-light-secondary aria-selected:text-light-on-secondary aria-selected:border-light-secondary aria-selected:hover:bg-light-secondary/90">
                 <span>Main Course</span>
             </button>
         </div>

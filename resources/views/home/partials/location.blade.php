@@ -43,8 +43,8 @@
 
             <div class="flex flex-wrap items-center gap-gutter-md">
                 <a href="https://maps.google.com/?q=Gg.+Sari+Bunga+No.7,+Sanur+Kaja,+Denpasar+Selatan" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg border-2 border-light-on-surface shadow-[4px_4px_0_#1A1A16] transition-transform duration-150 hover:-translate-y-0.5">
-                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
-                    <span>Buka di Google Maps</span>
+                    <span class="material-symbols-outlined text-[18px] text-light-on-primary" aria-hidden="true">map</span>
+                    <span class="text-light-on-primary">Buka di Google Maps</span>
                 </a>
                 <a href="{{ route('places') }}" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg border-2 border-light-on-surface hover:bg-light-secondary-container transition-colors duration-150">
                     <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_seat</span>

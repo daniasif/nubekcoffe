@@ -50,8 +50,8 @@
 
     <!-- Floating Action Button -->
     <button id="chatbot-toggle" type="button" aria-label="Buka asisten online Nubek" aria-expanded="false" class="nubek-chatbot-fab inline-flex items-center gap-2 px-4 py-3 rounded-full bg-light-primary text-light-on-primary border-2 border-light-on-surface shadow-[4px_4px_0_#1A1A16] font-label text-label-lg hover:-translate-y-0.5 transition-transform duration-150">
-        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat_bubble</span>
-        <span class="hidden sm:inline">Tanya Nubek</span>
+        <span class="material-symbols-outlined text-[20px] text-light-on-primary" aria-hidden="true">chat_bubble</span>
+        <span class="hidden sm:inline text-light-on-primary">Tanya Nubek</span>
     </button>
 </div>
 

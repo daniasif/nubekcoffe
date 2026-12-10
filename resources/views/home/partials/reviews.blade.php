@@ -16,8 +16,8 @@
                     <span>Lihat Google Reviews</span>
                 </a>
                 <a href="{{ route('login') }}" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full border-2 border-light-on-surface bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-150">
-                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rate_review</span>
-                    <span>Tulis Ulasan</span>
+                    <span class="material-symbols-outlined text-[18px] text-light-on-primary" aria-hidden="true">rate_review</span>
+                    <span class="text-light-on-primary">Tulis Ulasan</span>
                 </a>
             </div>
         </div>
