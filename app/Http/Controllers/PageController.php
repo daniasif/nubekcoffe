@@ -53,4 +53,28 @@ class PageController extends Controller
     {
         return view('admin.dashboard');
     }
+
+    /**
+     * Display the admin menu management page.
+     */
+    public function adminMenu(): View
+    {
+        return view('admin.menu');
+    }
+
+    /**
+     * Display the admin menu category management page.
+     */
+    public function adminCategories(): View
+    {
+        return view('admin.categories');
+    }
+
+    /**
+     * Display the admin reservation management page.
+     */
+    public function adminReservations(): View
+    {
+        return view('admin.reservations');
+    }
 }
