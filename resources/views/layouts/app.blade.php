@@ -31,6 +31,7 @@
             login: @json(route('login')),
             account: @json(route('account')),
             admin: @json(route('admin')),
+            adminDashboard: @json(route('admin.dashboard')),
             adminSettings: @json(route('admin.settings')),
             adminReviews: @json(route('admin.reviews')),
             adminGallery: @json(route('admin.gallery')),

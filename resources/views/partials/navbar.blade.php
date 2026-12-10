@@ -1,16 +1,17 @@
 <nav>
     <div class="wrap">
-        <a href="{{ route('home') }}#beranda" aria-label="Nubek"><span class="logo"></span></a>
+        <a href="{{ route('home') }}" aria-label="Nubek"><span class="logo"></span></a>
         <div class="links" id="links">
-            <a href="{{ route('home') }}#beranda">Home</a>
+            <a href="{{ route('home') }}">Home</a>
             <a href="{{ route('places') }}" class="{{ request()->routeIs('places') ? 'act' : '' }}">Places</a>
-            <a href="{{ route('home') }}#cerita">Story</a>
-            <a href="{{ route('home') }}#menu">Menu</a>
-            <a href="{{ route('home') }}#review">Reviews</a>
-            <a href="{{ route('home') }}#lokasi">Location</a>
+            <a href="{{ route('about') }}">Story</a>
+            <a href="{{ route('menu') }}">Menu</a>
+            <a href="{{ route('reviews') }}">Reviews</a>
+            <a href="{{ route('location') }}">Location</a>
         </div>
         <a class="btn g nv" href="{{ route('places') }}">Book a spot</a>
-        <button class="lang" id="lang" title="Language">EN</button>
+        <button class="lang" id="themeToggle" type="button" title="Toggle theme" aria-label="Toggle theme">☀</button>
+        <button class="lang" id="lang" type="button" title="Language">EN</button>
         <a id="navAcc" class="acc" href="{{ route('login') }}" aria-label="Sign in">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                 <circle cx="12" cy="8" r="4"/>

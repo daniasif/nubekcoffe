@@ -57,10 +57,38 @@
                     <h3>Quick links</h3>
                     <div class="account-links">
                         <a class="btn alt sm" href="{{ route('places') }}">Browse spaces</a>
-                        <a class="btn alt sm" href="{{ route('home') }}#menu">See the menu</a>
+                        <a class="btn alt sm" href="{{ route('menu') }}">See the menu</a>
                         <a class="btn alt sm" id="accWa" target="_blank" rel="noopener" href="#">Contact WhatsApp</a>
                     </div>
                 </div>
+
+                <form class="card form admin-card" id="accRevForm" novalidate>
+                    <h3>Write a review</h3>
+                    <div class="row">
+                        <label for="accRevMenu">
+                            <span>Menu item</span>
+                            <select id="accRevMenu"></select>
+                        </label>
+                        <label for="accRevStar">
+                            <span>Stars</span>
+                            <select id="accRevStar">
+                                <option value="5.0">5 ★</option>
+                                <option value="4.0">4 ★</option>
+                                <option value="3.0">3 ★</option>
+                                <option value="2.0">2 ★</option>
+                                <option value="1.0">1 ★</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label for="accRevText">
+                        <span>Your review</span>
+                        <textarea id="accRevText" rows="3" required placeholder="Share your experience at Nubek Coffee..."></textarea>
+                    </label>
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                        <button class="btn g sm" type="submit">Send review</button>
+                        <span class="msg" id="accRevMsg" role="status"></span>
+                    </div>
+                </form>
             </div>
         </div>
     </div>

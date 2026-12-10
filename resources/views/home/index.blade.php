@@ -1,17 +1,12 @@
-@extends('layouts.app')
+@extends('layouts.landing')
 
-@section('title', 'Nubek Coffee')
-@section('view', 'home')
+@section('title', 'Nubek Coffee — Your Cozy Corner in Sanur Kaja')
 
 @section('content')
     @include('home.partials.hero')
-    @include('home.partials.corners')
     @include('home.partials.story')
     @include('home.partials.menu')
+    @include('home.partials.gallery')
     @include('home.partials.reviews')
     @include('home.partials.location')
-@endsection
-
-@section('fab')
-    <a class="btn g fab" href="{{ route('places') }}" id="fab">Book</a>
 @endsection

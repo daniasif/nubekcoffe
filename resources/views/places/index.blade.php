@@ -6,8 +6,11 @@
 @section('content')
 <div class="view tempat">
     <div class="wrap" style="padding-bottom:40px">
-        <h2>Our space</h2>
-        <p style="max-width:56ch;color:var(--muted)">Cozy corners, a shared table, a quiet area and an air-conditioned room. Photos are samples. Click a photo to choose a spot.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <h2>Our space</h2>
+            <span class="badge Confirmed" id="placesWfc">Lega • Banyak Meja Kosong</span>
+        </div>
+        <p style="max-width:56ch;color:var(--muted)">Cozy corners, a shared table, a quiet area and an air-conditioned room. Click a photo to choose a spot.</p>
         <div class="mosaic" id="mosaic"></div>
     </div>
     <section id="reservasi" class="dark">

@@ -8,7 +8,7 @@
     <div class="auth">
         <div class="side">
             <div class="side-top">
-                <span class="side-badge">Nubek Coffee · Denpasar, Bali</span>
+                <span class="side-badge">Nubek Coffee · Sanur Kaja, Bali</span>
                 <div class="big2" role="img" aria-label="Nubek"></div>
             </div>
             <div class="side-copy">

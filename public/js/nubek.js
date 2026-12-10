@@ -6,12 +6,16 @@ const R = window.NUBEK_ROUTES || {
   login: '/login',
   account: '/account',
   admin: '/admin',
+  adminDashboard: '/admin/dashboard',
   adminSettings: '/admin/settings',
   adminReviews: '/admin/reviews',
   adminGallery: '/admin/gallery',
 };
 
 const STORE_KEY = 'nubek_demo_state_v1';
+const UNIFIED_KEY = 'nubek_coffee_state_v3';
+const UNIFIED_SESSION_KEY = 'nubek_coffee_session_v1';
+const THEME_KEY = 'nubek_theme_v1';
 const PENDING_KEY = 'nubek_pending_v1';
 const AUTH_REDIRECT_KEY = 'nubek_auth_redirect_v1';
 const FLASH_KEY = 'nubek_flash_v1';
@@ -22,10 +26,10 @@ const today = iso(new Date());
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const spots = [
-  { n: 'Cozy Corner', d: 'Cushions and warm lights, great for chatting.', cap: 8, art: [[8, 10, 40, 30], [55, 40, 36, 40]] },
-  { n: 'Quiet Area', d: 'Long table with power outlets, good for working.', cap: 12, art: [[6, 30, 88, 14], [14, 60, 30, 20], [56, 60, 30, 20]] },
-  { n: 'Shared Table', d: 'Big table for small groups.', cap: 10 },
-  { n: 'AC Room', ac: 1, d: 'Enclosed air-conditioned room, cool and quiet. Great for work or small meetings.', cap: 10 },
+  { n: 'Cozy Corner', d: 'Cushions and warm lights, great for chatting.', cap: 8, img: '/admin-ui/images/hero_cozy_cafe.jpg' },
+  { n: 'Quiet Area', d: 'Long table with power outlets, good for working.', cap: 12, img: '/admin-ui/images/about_pour_over.jpg' },
+  { n: 'Shared Table', d: 'Big table for small groups.', cap: 10, img: '/admin-ui/images/gallery_courtyard_seating.jpg' },
+  { n: 'AC Room', ac: 1, d: 'Enclosed air-conditioned room, cool and quiet. Great for work or small meetings.', cap: 10, img: '/admin-ui/images/hero_cozy_cafe.jpg' },
 ];
 
 const raw = {
@@ -49,13 +53,13 @@ const defaultRevs = () => [
   { id: 3, name: 'Sekar', item: 'Es Kopi Susu', text: 'Perfectly sweet, easy to stay long in the cozy corner.', star: 4, status: 'published', date: today },
 ];
 const defaultGallery = () => [
-  { id: 1, title: 'Cozy Cafe Corner', cat: 'Interior', src: '/assets/images/hero_cozy_cafe.jpg', status: 'active' },
-  { id: 2, title: 'Courtyard Seating', cat: 'Outdoor', src: '/assets/images/gallery_courtyard_seating.jpg', status: 'active' },
-  { id: 3, title: 'Manual Brew Bar', cat: 'Coffee & Drink', src: '/assets/images/about_pour_over.jpg', status: 'active' },
-  { id: 4, title: 'Es Kopi Susu Gula Aren', cat: 'Coffee & Drink', src: '/assets/images/menu_kopi_susu.jpg', status: 'active' },
-  { id: 5, title: 'Uji Matcha Latte', cat: 'Coffee & Drink', src: '/assets/images/menu_matcha_latte.jpg', status: 'active' },
-  { id: 6, title: 'Butter Croissant', cat: 'Food & Pastry', src: '/assets/images/menu_butter_croissant.jpg', status: 'active' },
-  { id: 7, title: 'Chicken Katsu Don', cat: 'Food & Pastry', src: '/assets/images/menu_chicken_katsu_don.jpg', status: 'archived' },
+  { id: 1, title: 'Cozy Cafe Corner', cat: 'Interior', src: '/admin-ui/images/hero_cozy_cafe.jpg', status: 'active' },
+  { id: 2, title: 'Courtyard Seating', cat: 'Outdoor', src: '/admin-ui/images/gallery_courtyard_seating.jpg', status: 'active' },
+  { id: 3, title: 'Manual Brew Bar', cat: 'Coffee & Drink', src: '/admin-ui/images/about_pour_over.jpg', status: 'active' },
+  { id: 4, title: 'Es Kopi Susu Gula Aren', cat: 'Coffee & Drink', src: '/admin-ui/images/menu_kopi_susu.jpg', status: 'active' },
+  { id: 5, title: 'Uji Matcha Latte', cat: 'Coffee & Drink', src: '/admin-ui/images/menu_matcha_latte.jpg', status: 'active' },
+  { id: 6, title: 'Butter Croissant', cat: 'Food & Pastry', src: '/admin-ui/images/menu_butter_croissant.jpg', status: 'active' },
+  { id: 7, title: 'Chicken Katsu Don', cat: 'Food & Pastry', src: '/admin-ui/images/menu_chicken_katsu_don.jpg', status: 'archived' },
 ];
 const normalizeWa = v => {
   const digits = String(v || '').replace(/\D/g, '');
@@ -110,24 +114,92 @@ function writeJSON(storage, key, val) {
 }
 
 const saved = readJSON(localStorage, STORE_KEY, {});
+const unified = readJSON(localStorage, UNIFIED_KEY, null);
+const unifiedSession = readJSON(localStorage, UNIFIED_SESSION_KEY, null);
+const unifiedCfg = (unified && unified.settings) ? unified.settings : {};
+
+function mapUnifiedStatusToDemo(st) {
+  if (st === 'Dikonfirmasi') return 'Confirmed';
+  if (st === 'Selesai') return 'Completed';
+  if (st === 'Dibatalkan') return 'Cancelled';
+  return 'Pending';
+}
+
+const initialGallery = (unified && Array.isArray(unified.gallery) && unified.gallery.length)
+  ? unified.gallery.map(g => ({
+      id: g.id,
+      title: g.title || 'Galeri',
+      cat: 'Interior',
+      src: (g.image || '').startsWith('assets/images/') ? '/admin-ui/images/' + g.image.slice('assets/images/'.length) : (g.image || '/admin-ui/images/hero_cozy_cafe.jpg'),
+      status: g.status === 'Aktif' ? 'active' : 'archived',
+    }))
+  : (Array.isArray(saved.gallery) && saved.gallery.length ? saved.gallery : defaultGallery());
+
+const initialRes = Array.isArray(saved.res) ? saved.res.map(r => ({ ...r, date: r.date || today })) : defaultRes();
+if (unified && Array.isArray(unified.reservations)) {
+  initialRes.forEach(r => {
+    const match = unified.reservations.find(ur => String(ur.id) === String(r.id));
+    if (match) r.st = mapUnifiedStatusToDemo(match.status);
+  });
+}
+
 const S = {
-  user: saved.user || null,
-  wa: normalizeWa(saved.wa) || '6281234567890',
-  ig: normalizeIg(saved.ig),
-  closed: Array.isArray(saved.closed) ? saved.closed : ['2026-12-25'],
-  story: typeof saved.story === 'string' ? saved.story : '',
-  hours: (saved.hours && typeof saved.hours.open === 'number' && typeof saved.hours.close === 'number')
-    ? saved.hours
-    : { open: 10, close: 22 },
-  wfc: ['lega', 'ramai', 'penuh'].includes(saved.wfc) ? saved.wfc : 'lega',
+  user: unifiedSession || saved.user || null,
+  wa: normalizeWa(unifiedCfg.waNumber || saved.wa) || '6281234567890',
+  ig: normalizeIg(unifiedCfg.igHandle || saved.ig),
+  closed: Array.isArray(unifiedCfg.closedDates)
+    ? unifiedCfg.closedDates
+    : (Array.isArray(saved.closed) ? saved.closed : ['2026-12-25']),
+  story: typeof unifiedCfg.story === 'string'
+    ? unifiedCfg.story
+    : (typeof saved.story === 'string' ? saved.story : ''),
+  hours: (unifiedCfg.openHour && unifiedCfg.closeHour)
+    ? { open: Number(unifiedCfg.openHour), close: Number(unifiedCfg.closeHour) }
+    : ((saved.hours && typeof saved.hours.open === 'number' && typeof saved.hours.close === 'number')
+      ? saved.hours
+      : { open: 8, close: 22 }),
+  wfc: unifiedCfg.wfcStatus || saved.wfc || 'Lega • Banyak Meja Kosong',
   spot: 0,
   slot: null,
   guests: 2,
   menu: [],
-  res: Array.isArray(saved.res) ? saved.res.map(r => ({ ...r, date: r.date || today })) : defaultRes(),
+  res: initialRes,
   revs: Array.isArray(saved.revs) ? saved.revs.map(normalizeRev) : defaultRevs(),
-  gallery: Array.isArray(saved.gallery) && saved.gallery.length ? saved.gallery : defaultGallery(),
+  gallery: initialGallery,
 };
+
+function syncUnifiedSession(user) {
+  writeJSON(localStorage, UNIFIED_SESSION_KEY, user || null);
+}
+function pushUnifiedReservation(item) {
+  const st = readJSON(localStorage, UNIFIED_KEY, null);
+  if (!st || !Array.isArray(st.reservations)) return;
+  st.reservations.unshift({
+    id: item.id,
+    code: '#RSV-' + String(item.id).slice(-3),
+    name: item.name || 'Guest',
+    phone: 'Online Member',
+    dateLabel: item.date,
+    dateIso: item.date,
+    time: pad(item.h) + ':00 WITA',
+    guests: item.g,
+    guestsLabel: item.g + ' Orang',
+    area: spots[item.spot] ? spots[item.spot].n : 'Cozy Corner',
+    note: item.note || '',
+    status: 'Menunggu',
+    source: 'member',
+  });
+  writeJSON(localStorage, UNIFIED_KEY, st);
+}
+function cancelUnifiedReservation(id) {
+  const st = readJSON(localStorage, UNIFIED_KEY, null);
+  if (!st || !Array.isArray(st.reservations)) return;
+  const target = st.reservations.find(ur => String(ur.id) === String(id));
+  if (target) {
+    target.status = 'Dibatalkan';
+    writeJSON(localStorage, UNIFIED_KEY, st);
+  }
+}
 
 const savedMenuFlags = saved.menuFlags || {};
 for (const c in raw) {
@@ -249,11 +321,13 @@ function drawHours() {
 function drawSpots() {
   const stageEl = $('#stage');
   const spotsEl = $('#spots');
+  if ($('#placesWfc') && S.wfc) $('#placesWfc').textContent = S.wfc;
   if (!stageEl || !spotsEl) return;
   const sp = spots[S.spot];
-  stageEl.innerHTML = `<div class="ph stage">${img(S.spot, 'room', sp.n)}</div><div class="thumbs">${[0, 1, 2].map(j => `<div class="ph">${img(S.spot + j + 1, j == 1 ? 'cup' : 'room')}</div>`).join('')}</div>`;
+  const thumbs = spots.filter((_, idx) => idx !== S.spot).slice(0, 3);
+  stageEl.innerHTML = `<div class="ph stage"><img src="${esc(sp.img)}" alt="${esc(sp.n)}"></div><div class="thumbs">${thumbs.map(t => `<div class="ph"><img src="${esc(t.img)}" alt="${esc(t.n)}"></div>`).join('')}</div>`;
   spotsEl.innerHTML = spots.map((s, i) =>
-    `<button type="button" class="spot" aria-pressed="${i == S.spot}" data-i="${i}"><div class="ph art">${img(i, 'room', s.n)}</div><div><b>${s.n}${s.ac ? ' ❄ AC' : ''}</b><span>${s.d}<br>Capacity ${s.cap} guests</span></div></button>`
+    `<button type="button" class="spot" aria-pressed="${i == S.spot}" data-i="${i}"><div class="ph art"><img src="${esc(s.img)}" alt="${esc(s.n)}"></div><div><b>${s.n}${s.ac ? ' ❄ AC' : ''}</b><span>${s.d}<br>Capacity ${s.cap} guests</span></div></button>`
   ).join('');
 }
 if ($('#spots')) {
@@ -338,7 +412,7 @@ function submitRes() {
     drawSlots();
     return;
   }
-  S.res.push({
+  const newRes = {
     id: Date.now(),
     u: S.user.mail,
     name: S.user.name,
@@ -348,7 +422,9 @@ function submitRes() {
     g: S.guests,
     st: 'Pending',
     note: $('#rnote').value,
-  });
+  };
+  S.res.push(newRes);
+  pushUnifiedReservation(newRes);
   saveState();
   S.slot = null;
   drawSlots();
@@ -397,7 +473,7 @@ function sync() {
     a.classList.toggle('in', !!u);
     const accI = $('#accI');
     if (accI) accI.textContent = u ? u.name[0].toUpperCase() : '';
-    a.href = u ? (ad ? R.admin : R.account) : R.login;
+    a.href = u ? (ad ? (R.adminDashboard || R.admin) : R.account) : R.login;
     a.setAttribute('aria-label', u ? 'Account: ' + u.name : 'Sign in');
     a.title = a.getAttribute('aria-label');
   }
@@ -453,7 +529,7 @@ function drawAcc() {
           <span class="badge ${r.st}">${r.st}</span>
           <div class="tog">
             ${r.st == 'Pending' || r.st == 'Confirmed' ? `<button type="button" data-x="${r.id}">${confirming ? 'Confirm cancel' : 'Cancel'}</button>` : ''}
-            ${r.st == 'Completed' ? `<a class="btn g sm" href="${R.home}#review">Write a review</a>` : ''}
+            ${r.st == 'Completed' ? `<a class="btn g sm" href="#accRevForm">Write a review</a>` : ''}
             ${r.st == 'Cancelled' ? `<a class="btn alt sm" href="${R.places}">Book again</a>` : ''}
           </div>
         </div>`;
@@ -483,11 +559,62 @@ if ($('#accProfileForm')) {
       return;
     }
     S.user.name = name;
+    syncUnifiedSession(S.user);
     saveState();
     sync();
     msg.className = 'msg ok';
     msg.textContent = 'Name updated';
     toast('Name updated');
+  };
+}
+if ($('#accRevMenu')) {
+  const unifiedMenu = (readJSON(localStorage, UNIFIED_KEY, null) || {}).menu;
+  const names = Array.isArray(unifiedMenu) && unifiedMenu.length ? unifiedMenu.map(m => m.name) : S.menu.map(m => m.n);
+  $('#accRevMenu').innerHTML = names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+}
+if ($('#accRevForm')) {
+  $('#accRevForm').onsubmit = e => {
+    e.preventDefault();
+    if (!S.user) return;
+    const quote = $('#accRevText').value.replace(/[<>]/g, '').trim();
+    const msg = $('#accRevMsg');
+    if (!quote) {
+      msg.className = 'msg';
+      msg.textContent = 'Please write your review.';
+      return;
+    }
+    const menuName = $('#accRevMenu').value || 'Es Kopi Susu';
+    const rating = $('#accRevStar').value || '5.0';
+    const st = readJSON(localStorage, UNIFIED_KEY, null);
+    if (st && Array.isArray(st.reviews)) {
+      st.reviews.unshift({
+        id: Date.now(),
+        name: S.user.name,
+        date: today,
+        rating,
+        menu: menuName,
+        vibe: 'ulasan member',
+        quote,
+        status: 'Menunggu',
+        reply: '',
+      });
+      writeJSON(localStorage, UNIFIED_KEY, st);
+    }
+    S.revs.unshift({
+      id: Date.now(),
+      name: S.user.name,
+      item: menuName,
+      text: quote,
+      star: Math.round(Number(rating)) || 5,
+      status: 'published',
+      date: today,
+      reply: '',
+    });
+    saveState();
+    $('#accRevText').value = '';
+    msg.className = 'msg ok';
+    msg.textContent = 'Review submitted for moderation';
+    toast('Review sent, thank you!');
   };
 }
 if ($('#myres')) {
@@ -504,6 +631,7 @@ if ($('#myres')) {
       const target = S.res.find(r => r.id == id);
       if (target) {
         target.st = 'Cancelled';
+        cancelUnifiedReservation(id);
         saveState();
         drawAcc();
         drawAdmin();
@@ -516,6 +644,7 @@ if ($('#myres')) {
 if ($('#logout')) {
   $('#logout').onclick = () => {
     S.user = null;
+    syncUnifiedSession(null);
     saveState();
     sync();
     location.href = R.home;
@@ -1504,6 +1633,13 @@ const ID = {
   "Book again": "Pesan lagi",
   "No reservations match this filter.": "Tidak ada reservasi yang cocok dengan filter.",
   "Reservation cancelled": "Reservasi dibatalkan",
+  "Menu item": "Menu pilihan",
+  "Your review": "Ulasan kamu",
+  "Write a review": "Tulis ulasan",
+  "Send review": "Kirim ulasan",
+  "Please write your review.": "Silakan tulis ulasan kamu.",
+  "Review submitted for moderation": "Ulasan terkirim untuk ditinjau admin",
+  "Toggle theme": "Ganti tema",
 };
 
 const RX = [
@@ -1775,6 +1911,7 @@ if ($('#auForm')) {
       mail,
       role: ad ? 'admin' : 'user',
     };
+    syncUnifiedSession(S.user);
     saveState();
     sync();
     const pending = readJSON(sessionStorage, PENDING_KEY, null);
@@ -1782,7 +1919,7 @@ if ($('#auForm')) {
     if (ad) {
       writeJSON(sessionStorage, PENDING_KEY, null);
       writeJSON(sessionStorage, AUTH_REDIRECT_KEY, null);
-      location.href = (redir && redir.ret && redir.ret.includes('/admin')) ? redir.ret : R.admin;
+      location.href = (redir && redir.ret && redir.ret.includes('/admin')) ? redir.ret : (R.adminDashboard || R.admin);
       return;
     }
     if (pending) {
@@ -1790,7 +1927,7 @@ if ($('#auForm')) {
       writeJSON(sessionStorage, AUTH_REDIRECT_KEY, null);
       if (pending.type === 'reservation') {
         if (left(pending.spot, pending.date, pending.h) >= pending.g) {
-          S.res.push({
+          const newPendingRes = {
             id: Date.now(),
             u: S.user.mail,
             name: S.user.name,
@@ -1800,7 +1937,9 @@ if ($('#auForm')) {
             g: pending.g,
             st: 'Pending',
             note: pending.note || '',
-          });
+          };
+          S.res.push(newPendingRes);
+          pushUnifiedReservation(newPendingRes);
           saveState();
           writeJSON(sessionStorage, FLASH_KEY, {
             toast: 'Reservation sent',
@@ -1869,7 +2008,7 @@ function drawMedia() {
       : cap.map((c, i) => `<div class="ph"><img src="${ph(i + 1, i == 4 ? 'cup' : 'room')}" alt="${c}"><span>${c}</span></div>`).join('');
   }
   if ($('#mosaic')) {
-    $('#mosaic').innerHTML = spots.map((s, i) => `<button type="button" class="ph clip" data-m="${i}"><img src="${ph(i, 'room')}" alt="${s.n}"><span class="cap">${s.n}${s.ac ? ' ❄ AC' : ''}</span></button>`).join('');
+    $('#mosaic').innerHTML = spots.map((s, i) => `<button type="button" class="ph clip" data-m="${i}"><img src="${esc(s.img)}" alt="${esc(s.n)}"><span class="cap">${esc(s.n)}${s.ac ? ' ❄ AC' : ''}</span></button>`).join('');
   }
 }
 if ($('#mosaic')) {
@@ -1939,7 +2078,7 @@ function guardRoute() {
     return false;
   }
   if (v === 'masuk' && S.user) {
-    location.replace(S.user.role === 'admin' ? R.admin : R.account);
+    location.replace(S.user.role === 'admin' ? (R.adminDashboard || R.admin) : R.account);
     return false;
   }
   return true;
@@ -1967,6 +2106,26 @@ function handleFlash() {
   }
   if (flash.toast) toast(flash.toast);
 }
+
+/* Light-first theme toggle */
+(function initTheme() {
+  let theme = 'light';
+  try {
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') theme = 'dark';
+  } catch (e) {}
+  document.documentElement.dataset.theme = theme;
+  const btn = $('#themeToggle');
+  if (btn) {
+    btn.textContent = theme === 'dark' ? '☾' : '☀';
+    btn.onclick = () => {
+      theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = theme;
+      btn.textContent = theme === 'dark' ? '☾' : '☀';
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+    };
+  }
+})();
 
 if (guardRoute()) {
   drawMenu();

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 
 class PageController extends Controller
 {
@@ -11,7 +12,47 @@ class PageController extends Controller
      */
     public function home(): View
     {
-        return view('home.index');
+        return view('home.index', ['activeSection' => 'home']);
+    }
+
+    /**
+     * Display the landing page scrolled to the About section.
+     */
+    public function about(): View
+    {
+        return view('home.index', ['activeSection' => 'about']);
+    }
+
+    /**
+     * Display the landing page scrolled to the Menu section.
+     */
+    public function menu(): View
+    {
+        return view('home.index', ['activeSection' => 'menu']);
+    }
+
+    /**
+     * Display the landing page scrolled to the Gallery section.
+     */
+    public function gallery(): View
+    {
+        return view('home.index', ['activeSection' => 'gallery']);
+    }
+
+    /**
+     * Display the landing page scrolled to the Reviews section.
+     */
+    public function reviews(): View
+    {
+        return view('home.index', ['activeSection' => 'reviews']);
+    }
+
+    /**
+     * Display the landing page scrolled to the Location section.
+     */
+    public function location(): View
+    {
+        return view('home.index', ['activeSection' => 'location']);
     }
 
     /**
@@ -39,11 +80,43 @@ class PageController extends Controller
     }
 
     /**
-     * Display the admin panel page.
+     * Redirect the base /admin entry route to the unified admin dashboard.
      */
-    public function admin(): View
+    public function admin(): RedirectResponse
     {
-        return view('admin.index');
+        return redirect()->route('admin.dashboard');
+    }
+
+    /**
+     * Display the Nubek Coffee admin dashboard page.
+     */
+    public function adminDashboard(): View
+    {
+        return view('admin.dashboard');
+    }
+
+    /**
+     * Display the admin menu management page.
+     */
+    public function adminMenu(): View
+    {
+        return view('admin.menu');
+    }
+
+    /**
+     * Display the admin menu category management page.
+     */
+    public function adminCategories(): View
+    {
+        return view('admin.categories');
+    }
+
+    /**
+     * Display the admin reservation management page.
+     */
+    public function adminReservations(): View
+    {
+        return view('admin.reservations');
     }
 
     /**
