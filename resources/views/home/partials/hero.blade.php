@@ -19,10 +19,10 @@
 
             <div class="flex flex-wrap items-center gap-gutter-md">
                 <a href="#menu" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface text-light-on-surface font-label text-label-lg border-2 border-light-on-surface shadow-[4px_4px_0_#1A1A16] transition-transform duration-150 hover:-translate-y-0.5">
-                    <span>Lihat Menu</span>
-                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span>
+                    <span class="text-light-on-surface">Lihat Menu</span>
+                    <span class="material-symbols-outlined text-[18px] text-light-on-surface" aria-hidden="true">arrow_downward</span>
                 </a>
-                <a id="hero-wa-btn" href="https://wa.me/6281234567890?text=Halo%20Nubek%20Coffee%2C%20saya%20ingin%20tanya%20menu%20atau%20meja." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-transparent text-light-on-primary font-label text-label-lg border-2 border-light-on-primary transition-colors duration-150 hover:bg-light-surface hover:text-light-on-surface">
+                <a id="hero-wa-btn" href="https://wa.me/6281234567890?text=Halo%20Nubek%20Coffee%2C%20saya%20ingin%20tanya%20menu%20atau%20meja." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-transparent text-light-on-primary font-label text-label-lg border-2 border-light-on-primary transition-all duration-150 hover:bg-light-on-primary/15 active:bg-light-on-primary/25">
                     <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
                     <span>Hubungi Kami</span>
                 </a>

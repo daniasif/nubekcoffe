@@ -144,6 +144,135 @@
                     }, 100);
                 }
             }
+
+            // Scroll-spy active section in Landing Navbar (integrated from Dania's update)
+            const headerEl = document.querySelector('header[data-active-section]');
+            if (headerEl) {
+                const spyLinks = document.querySelectorAll('[data-nav-section]');
+                const setActiveLink = (section) => {
+                    spyLinks.forEach((link) => {
+                        const isMatch = link.dataset.navSection === section;
+                        link.classList.toggle('text-light-on-surface', isMatch);
+                        link.classList.toggle('underline', isMatch);
+                        link.classList.toggle('decoration-2', isMatch);
+                        link.classList.toggle('underline-offset-4', isMatch);
+                        link.classList.toggle('text-light-on-surface-variant', !isMatch);
+                        if (isMatch) link.setAttribute('aria-current', 'page');
+                        else link.removeAttribute('aria-current');
+                    });
+                };
+
+                setActiveLink(headerEl.dataset.activeSection || 'home');
+
+                const spySections = ['home', 'about', 'menu', 'gallery', 'reviews', 'location']
+                    .map((id) => document.getElementById(id))
+                    .filter(Boolean);
+
+                if ('IntersectionObserver' in window && spySections.length) {
+                    const spyObserver = new IntersectionObserver((entries) => {
+                        const visible = entries
+                            .filter((entry) => entry.isIntersecting)
+                            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+                        if (visible.length) {
+                            setActiveLink(visible[0].target.id);
+                        }
+                    }, {
+                        rootMargin: '-20% 0px -60% 0px',
+                        threshold: [0, 0.1, 0.25, 0.5]
+                    });
+                    spySections.forEach((sec) => spyObserver.observe(sec));
+                }
+            }
+
+            // Shared EN/ID Language Toggle synced across Landing & Public pages
+            const LANG_KEY = 'nubek_lang_v1';
+            const langBtn = document.getElementById('lang');
+            let currentLang = 'id';
+            try {
+                const savedLang = localStorage.getItem(LANG_KEY);
+                if (savedLang === 'en' || savedLang === 'id') {
+                    currentLang = savedLang;
+                } else {
+                    const demoSaved = JSON.parse(localStorage.getItem('nubek_demo_state_v1') || '{}');
+                    if (demoSaved && (demoSaved.lang === 'en' || demoSaved.lang === 'id')) {
+                        currentLang = demoSaved.lang;
+                    }
+                }
+            } catch (e) {}
+
+            const LANDING_EN = {
+                'Lihat Menu': 'See Menu',
+                'Hubungi Kami': 'Contact Us',
+                'Semua': 'All',
+                'Lihat Google Reviews': 'See Google Reviews',
+                'Tulis Ulasan': 'Write a Review',
+                'Catatan Akses Gang': 'Alley Access Note',
+                'Jam Operasional': 'Opening Hours',
+                'Selasa – Jumat': 'Tuesday – Friday',
+                'Sabtu – Minggu': 'Saturday – Sunday',
+                'Senin': 'Monday',
+                'Tutup (Istirahat)': 'Closed (Rest Day)',
+                'Buka di Google Maps': 'Open in Google Maps',
+                'Ajukan Reservasi': 'Book a Spot',
+                'Jelajahi': 'Explore',
+                'Ikuti Kami': 'Follow Us',
+                'Tanya Nubek': 'Ask Nubek',
+                'Harga dalam ribuan Rupiah • Status stok & Best Seller diperbarui langsung dari Admin.': 'Prices in thousands of Rupiah • Stock status & Best Sellers updated live from Admin.',
+                'Sudut-sudut cozy untuk WFC dan racikan harian di Nubek Coffee.': 'Cozy corners for WFC and daily brews at Nubek Coffee.',
+                'Cerita jujur dari teman-teman yang sudah mampir ngopi & WFC di Sanur Kaja.': 'Honest stories from friends who stopped by for coffee & WFC in Sanur Kaja.',
+                'Harga Ramah di Kantong': 'Wallet-Friendly Prices',
+                'Suasana Tenang untuk WFC': 'Calm Atmosphere for WFC',
+                'Kopi & Makanan Fresh': 'Fresh Coffee & Food',
+                'Login / Akun': 'Login / Account',
+            };
+            const LANDING_ID = {
+                'Home': 'Beranda',
+                'About': 'Tentang',
+                'Gallery': 'Galeri',
+                'Reviews': 'Ulasan',
+                'Location': 'Lokasi',
+                'Book a spot': 'Pesan tempat',
+                'Story': 'Cerita',
+            };
+
+            function applyLandingLang(targetLang) {
+                const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                let node;
+                while ((node = walker.nextNode())) {
+                    const parentName = node.parentNode ? node.parentNode.nodeName : '';
+                    if (/^(SCRIPT|STYLE)$/.test(parentName)) continue;
+                    if (node.__origVal === undefined) {
+                        node.__origVal = node.nodeValue;
+                    }
+                    const base = node.__origVal;
+                    const trimmed = base.trim();
+                    if (!trimmed) continue;
+
+                    let mapped;
+                    if (targetLang === 'en') {
+                        mapped = LANDING_EN[trimmed];
+                    } else {
+                        mapped = LANDING_ID[trimmed];
+                    }
+                    node.nodeValue = mapped ? base.replace(trimmed, () => mapped) : base;
+                }
+                document.documentElement.lang = targetLang;
+                if (langBtn) langBtn.textContent = targetLang.toUpperCase();
+            }
+
+            if (langBtn) {
+                applyLandingLang(currentLang);
+                langBtn.addEventListener('click', () => {
+                    currentLang = currentLang === 'id' ? 'en' : 'id';
+                    try {
+                        localStorage.setItem(LANG_KEY, currentLang);
+                        const demo = JSON.parse(localStorage.getItem('nubek_demo_state_v1') || '{}');
+                        demo.lang = currentLang;
+                        localStorage.setItem('nubek_demo_state_v1', JSON.stringify(demo));
+                    } catch (e) {}
+                    applyLandingLang(currentLang);
+                });
+            }
         });
     </script>
 

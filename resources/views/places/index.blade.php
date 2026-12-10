@@ -4,19 +4,22 @@
 @section('view', 'tempat')
 
 @section('content')
-<div class="view tempat">
-    <div class="wrap" style="padding-bottom:40px">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-            <h2>Our space</h2>
+<div class="view tempat ui-scope">
+    <div class="wrap places-intro">
+        <div class="places-head">
+            <div>
+                <span class="places-eyebrow">Sanur Kaja · WFC &amp; Hangout</span>
+                <h2>Our space</h2>
+                <p class="places-sub">Cozy corners, a shared table, a quiet area and an air-conditioned room. Click a photo to choose a spot.</p>
+            </div>
             <span class="badge Confirmed" id="placesWfc">Lega • Banyak Meja Kosong</span>
         </div>
-        <p style="max-width:56ch;color:var(--muted)">Cozy corners, a shared table, a quiet area and an air-conditioned room. Click a photo to choose a spot.</p>
         <div class="mosaic" id="mosaic"></div>
     </div>
-    <section id="reservasi" class="dark">
+    <section id="reservasi" class="places-reserve">
         <div class="wrap">
             <h2>Reserve a spot</h2>
-            <p style="max-width:56ch;opacity:.85">Pick your favorite corner, date and time. Capacity is checked hourly, so your table is safe.</p>
+            <p class="places-sub">Pick your favorite corner, date and time. Capacity is checked hourly, so your table is safe.</p>
             <div class="rgrid">
                 <div>
                     <div id="stage"></div>

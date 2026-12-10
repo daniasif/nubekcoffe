@@ -8,6 +8,9 @@ it('renders the landing page and section routes with landing layout and sections
     $response->assertSuccessful()
         ->assertSee('css/landing.css', false)
         ->assertSee('admin-ui/js/store.js', false)
+        ->assertSee('images/nubek-logo.png', false)
+        ->assertSee('id="lang"', false)
+        ->assertSee('data-nav-section="home"', false)
         ->assertSee('Gg. Sari Bunga No.7, Sanur Kaja')
         ->assertSee($expectedText);
 })->with([
@@ -26,6 +29,9 @@ it('renders places, login, and customer account pages with shared app layout', f
         ->assertSee('data-view="'.$expectedView.'"', false)
         ->assertSee('css/nubek.css', false)
         ->assertSee('js/nubek.js', false)
+        ->assertSee('images/nubek-logo.png', false)
+        ->assertSee('id="lang"', false)
+        ->assertDontSee('id="themeToggle"', false)
         ->assertSee('Tuesday–Sunday · Gg. Sari Bunga No.7, Sanur Kaja')
         ->assertSee($expectedText);
 })->with([

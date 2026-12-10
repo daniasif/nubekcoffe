@@ -238,7 +238,14 @@ function saveState() {
 }
 
 let tab = 'Espresso Based';
-let lang = saved.lang === 'id' ? 'id' : 'en';
+let lang = 'en';
+try {
+  const sharedLang = localStorage.getItem('nubek_lang_v1');
+  if (sharedLang === 'id' || sharedLang === 'en') lang = sharedLang;
+  else if (saved.lang === 'id') lang = 'id';
+} catch (e) {
+  if (saved.lang === 'id') lang = 'id';
+}
 
 function ph(i, k) {
   const P = [
@@ -476,6 +483,18 @@ function sync() {
     a.href = u ? (ad ? (R.adminDashboard || R.admin) : R.account) : R.login;
     a.setAttribute('aria-label', u ? 'Account: ' + u.name : 'Sign in');
     a.title = a.getAttribute('aria-label');
+  }
+  if ($('#pubMobileBtn') && $('#pubMobileDrawer')) {
+    $('#pubMobileBtn').onclick = () => {
+      const hidden = $('#pubMobileDrawer').hasAttribute('hidden');
+      if (hidden) $('#pubMobileDrawer').removeAttribute('hidden');
+      else $('#pubMobileDrawer').setAttribute('hidden', '');
+      $('#pubMobileBtn').setAttribute('aria-expanded', String(hidden));
+    };
+  }
+  if ($('#pubNavAccMob')) {
+    $('#pubNavAccMob').href = u ? (ad ? (R.adminDashboard || R.admin) : R.account) : R.login;
+    $('#pubNavAccMob').textContent = u ? (ad ? 'Admin Dashboard' : 'Akun Saya (' + u.name + ')') : 'Login / Akun';
   }
   if ($('#authnote')) {
     $('#authnote').textContent = u ? '' : 'Please sign in to complete your reservation.';
@@ -1442,9 +1461,11 @@ const ID = {
   "Reject": "Tolak",
   "Full": "Penuh",
   "Home": "Beranda",
+  "About": "Tentang",
   "Places": "Tempat",
   "Story": "Cerita",
   "Reviews": "Ulasan",
+  "Gallery": "Galeri",
   "Location": "Lokasi",
   "Book": "Reservasi",
   "Sign in": "Masuk",
@@ -1712,6 +1733,7 @@ if ($('#lang')) {
     lang = lang == 'en' ? 'id' : 'en';
     $('#lang').textContent = lang.toUpperCase();
     document.documentElement.lang = lang;
+    try { localStorage.setItem('nubek_lang_v1', lang); } catch (e) {}
     saveState();
     applyLang();
   };
@@ -2107,24 +2129,10 @@ function handleFlash() {
   if (flash.toast) toast(flash.toast);
 }
 
-/* Light-first theme toggle */
+/* Uniform Light Theme */
 (function initTheme() {
-  let theme = 'light';
-  try {
-    const savedTheme = localStorage.getItem(THEME_KEY);
-    if (savedTheme === 'dark') theme = 'dark';
-  } catch (e) {}
-  document.documentElement.dataset.theme = theme;
-  const btn = $('#themeToggle');
-  if (btn) {
-    btn.textContent = theme === 'dark' ? '☾' : '☀';
-    btn.onclick = () => {
-      theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = theme;
-      btn.textContent = theme === 'dark' ? '☾' : '☀';
-      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
-    };
-  }
+  document.documentElement.dataset.theme = 'light';
+  try { localStorage.setItem(THEME_KEY, 'light'); } catch (e) {}
 })();
 
 if (guardRoute()) {
